@@ -4,6 +4,14 @@
  * ServerDownBanner can surface it without coupling individual components.
  */
 
+/**
+ * [30.11 · owner «сегодня отключаем Heroku … поставить во все места уведомления о технических работах (на 2 языках)»]
+ * Planned maintenance: the Heroku backend was stopped on 30.11, the move to Hetzner starts on 01.12. While true, the global
+ * ServerDownBanner is shown on every page right away (no failed request needed) and the market research page explains the
+ * locked form by the maintenance. Set back to false after the move.
+ */
+export const PLANNED_MAINTENANCE = true;
+
 export function emitBackendDown(): void {
   if (typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent("backend-unavailable"));

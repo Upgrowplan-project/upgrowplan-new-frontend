@@ -2,25 +2,41 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { PLANNED_MAINTENANCE } from "@/lib/backendStatus";
 
+// [30.11] two texts: planned maintenance (PLANNED_MAINTENANCE — the server move) and an unexpected outage
+// (a page saw the backend down — no promised date: the old «back online September 1st» outlived its maintenance).
 const MESSAGES = {
   en: {
-    title: "Server maintenance in progress",
-    body: "Our backend services are temporarily unavailable. The site and blog work as usual. Generation features (business plans, market research, financial models) will be back online September 1st.",
+    planned: {
+      title: "Server maintenance: we are moving our servers",
+      body: "Sign-in, your account, market research, the financial model and the request forms are temporarily unavailable. We expect everything back on December 1–2. The site and the blog work as usual. Questions: info@upgrowplan.com",
+    },
+    outage: {
+      title: "Server maintenance in progress",
+      body: "Our backend services are temporarily unavailable. The site and blog work as usual. Please try again a little later.",
+    },
     dismiss: "Got it",
   },
   ru: {
-    title: "Технические работы на сервере",
-    body: "Серверные сервисы временно недоступны. Сайт и блог работают в обычном режиме. Функции генерации (бизнес-планы, исследование рынка, финансовые модели) вернутся 1 сентября.",
+    planned: {
+      title: "Технические работы: переносим серверы",
+      body: "Вход, личный кабинет, исследование рынка, финансовая модель и формы заявок временно не работают. Ожидаем, что всё заработает 1–2 декабря. Сайт и блог работают как обычно. Вопросы: info@upgrowplan.com",
+    },
+    outage: {
+      title: "Технические работы на сервере",
+      body: "Серверные сервисы временно недоступны. Сайт и блог работают в обычном режиме. Попробуйте, пожалуйста, чуть позже.",
+    },
     dismiss: "Понятно",
   },
 };
 
 export default function ServerDownBanner() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(PLANNED_MAINTENANCE);
   const pathname = usePathname();
   const locale = pathname?.startsWith("/ru") ? "ru" : "en";
   const t = MESSAGES[locale];
+  const m = PLANNED_MAINTENANCE ? t.planned : t.outage;
 
   useEffect(() => {
     const handler = () => setVisible(true);
@@ -53,8 +69,8 @@ export default function ServerDownBanner() {
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         <span style={{ fontSize: 18 }}>🔧</span>
         <div>
-          <strong>{t.title}.</strong>{" "}
-          <span style={{ opacity: 0.85 }}>{t.body}</span>
+          <strong>{m.title}.</strong>{" "}
+          <span style={{ opacity: 0.85 }}>{m.body}</span>
         </div>
       </div>
       <button

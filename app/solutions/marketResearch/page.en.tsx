@@ -1,6 +1,7 @@
 "use client";
 
 import { wakeUserService } from "./wakeResearchServices";
+import { PLANNED_MAINTENANCE } from "@/lib/backendStatus";
 import { useState, useEffect, useRef } from "react";
 import Header from "../../../components/Header";
 import Grade from "../../../components/Grade";
@@ -2489,9 +2490,13 @@ export default function MarketResearchPage() {
               <FiAlertCircle size={24} color="#856404" />
               {healthUnreachable && !healthStatus?.all_ready ? (
                 <div>
-                  <strong style={{ color: '#856404', fontSize: '0.95rem' }}>The research service does not respond</strong>
+                  <strong style={{ color: '#856404', fontSize: '0.95rem' }}>
+                    {PLANNED_MAINTENANCE ? "Server maintenance: we are moving our servers" : "The research service does not respond"}
+                  </strong>
                   <p style={{ margin: '0.25rem 0 0', color: '#856404', fontSize: '0.9rem' }}>
-                    The form will open as soon as it answers — the page checks by itself. You can also come back a little later.
+                    {PLANNED_MAINTENANCE
+                      ? "Market research is temporarily unavailable. We expect it back on December 1–2 — the form will open by itself. Questions: info@upgrowplan.com"
+                      : "The form will open as soon as it answers — the page checks by itself. You can also come back a little later."}
                   </p>
                 </div>
               ) : healthWarmingUp ? (
