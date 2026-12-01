@@ -25,6 +25,7 @@ import { SeoAnalyticsDashboard } from "../components/SeoAnalyticsDashboard";
 import { GeoVisibilityDashboard } from "../components/GeoVisibilityDashboard";
 import { UsersDashboard } from "../components/UsersDashboard";
 import { ProvidersDashboard } from "../components/ProvidersDashboard";
+import { ServerHealthPanel } from "../components/ServerHealthPanel";
 import { Service, MonitoringData } from "../types/monitoring";
 
 import Header from "@/components/Header";
@@ -321,6 +322,9 @@ export const MonitoringDashboard: React.FC = () => {
           )}
         </div>
       )}
+
+      {/* [01.12.2026] Параметры сервера Hetzner — над списком сервисов */}
+      <ServerHealthPanel />
 
       {/* Status-first service list */}
       <Card className="border-0 shadow-sm mb-4">
