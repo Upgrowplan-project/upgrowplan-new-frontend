@@ -10,7 +10,7 @@
  * ServerDownBanner is shown on every page right away (no failed request needed) and the market research page explains the
  * locked form by the maintenance. Set back to false after the move.
  */
-export const PLANNED_MAINTENANCE = true;
+export const PLANNED_MAINTENANCE = false; // 01.12: backend moved to Hetzner (mrs / dra / users-api / monitoring-api / blog-api / finmodel-api .upgrowplan.com)
 
 export function emitBackendDown(): void {
   if (typeof window !== "undefined") {

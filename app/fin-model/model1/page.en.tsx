@@ -127,7 +127,7 @@ export default function FinModelPage() {
     try {
       const API_URL = process.env.NODE_ENV === "development" 
         ? "http://localhost:8088/api/finance/calculate"
-        : "https://upgrowplan-backend-9736a5b5c447.herokuapp.com/api/finance/calculate";
+        : "https://finmodel-api.upgrowplan.com/api/finance/calculate";
         
       const resp = await fetch(
         API_URL,
