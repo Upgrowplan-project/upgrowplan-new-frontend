@@ -3,6 +3,49 @@ import type { Metadata } from "next";
 const SITE_URL = "https://www.upgrowplan.com";
 const SITE_NAME = "Upgrowplan";
 
+// ─── Title / description length (01.12.2026 · owner «Б сначала»; Bing Webmaster «Title too long»,
+// «Meta Description too long or too short» on /blog/online-english-school-market-2026-competitor-analysis: 86 / 217 chars).
+// Bing: title about 65 chars, description 25–160 (text of the Bing SEO report). Google: no hard limit, truncated to the device
+// width; site name at the start or end after a delimiter; generated descriptions are fine when readable and page-specific
+// (developers.google.com/search/docs/appearance/title-link, …/snippet). Prod 01.12: 74 of 114 pages over 65, 44 over 160, 24 empty.
+export const TITLE_TEMPLATE = `%s | ${SITE_NAME}`;
+export const TITLE_MAX = 65;
+export const DESCRIPTION_MIN = 25;
+export const DESCRIPTION_MAX = 160;
+const TITLE_SUFFIX_LENGTH = TITLE_TEMPLATE.length - "%s".length;
+
+/** Title for Metadata: with the « | Upgrowplan» template while it fits 65 chars, the bare title otherwise. */
+export function fitTitle(title: string): string | { absolute: string } {
+  return title.length + TITLE_SUFFIX_LENGTH > TITLE_MAX ? { absolute: title } : title;
+}
+
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–", laquo: "«", raquo: "»", hellip: "…" };
+
+/** HTML or plain post text → one line of plain text. */
+export function plainText(value: string | null | undefined): string {
+  return (value || "")
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e: string) => {
+      if (e[0] !== "#") return ENTITIES[e.toLowerCase()] ?? m;
+      const code = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : m;
+    })
+    .replace(/\*\*|__/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** First candidate with at least 25 chars (else the first non-empty one), cut to 160 chars on a word boundary with «…». */
+export function fitDescription(...candidates: (string | null | undefined)[]): string {
+  const texts = candidates.map(plainText).filter(Boolean);
+  const text = texts.find((t) => t.length >= DESCRIPTION_MIN) ?? texts[0] ?? "";
+  if (text.length <= DESCRIPTION_MAX) return text;
+  const cut = text.slice(0, DESCRIPTION_MAX - 1);
+  const space = cut.lastIndexOf(" ");
+  return (space >= DESCRIPTION_MIN ? cut.slice(0, space) : cut).replace(/[\s,;:.—–-]+$/, "") + "…";
+}
+
 function buildOgImageUrl(title: string, description: string, locale: string): string {
   const params = new URLSearchParams({ title, description, locale });
   return `${SITE_URL}/api/og?${params.toString()}`;
@@ -29,7 +72,7 @@ export function buildMetadata({
 }: PageMetaInput): Metadata {
   const isRu = locale === "ru";
   const pageTitle = isRu ? title.ru : title.en;
-  const pageDescription = isRu ? description.ru : description.en;
+  const pageDescription = fitDescription(isRu ? description.ru : description.en);
   const canonicalUrl = `${SITE_URL}${path}`;
   const enUrl = `${SITE_URL}${enPath}`;
   const ruUrl = `${SITE_URL}${ruPath}`;
@@ -39,7 +82,7 @@ export function buildMetadata({
   const titleValue =
     path === "/" || path === "/ru"
       ? { absolute: pageTitle }
-      : pageTitle;
+      : fitTitle(pageTitle);
 
   return {
     title: titleValue,
@@ -103,8 +146,9 @@ export const pageMeta = {
       ru: "О Upgrowplan — ИИ-платформа бизнес-планирования, Хайфа",
     },
     description: {
-      en: "Upgrowplan is an AI business planning platform (PlanMaster) from Haifa, Israel, founded 2024 by solo founder Denis Naletov; first module — MarketSense AI market research (beta).",
-      ru: "Upgrowplan — ИИ-платформа бизнес-планирования (PlanMaster) из Хайфы, основана в 2024 году Денисом Налетовым; первый модуль — исследование рынка MarketSense AI (бета).",
+      // 01.12: shortened by hand to ≤ 160 (was 177 / 166) so the automatic cut does not drop «(beta)» from the facts sheet
+      en: "Upgrowplan: AI business planning platform (PlanMaster) from Haifa, Israel, founded 2024 by solo founder Denis Naletov. First module: MarketSense AI (beta).",
+      ru: "Upgrowplan — ИИ-платформа бизнес-планирования (PlanMaster) из Хайфы, основана в 2024 году Денисом Налетовым; первый модуль — MarketSense AI (бета).",
     },
     enPath: "/about",
     ruPath: "/ru/about",

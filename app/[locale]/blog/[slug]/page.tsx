@@ -6,6 +6,19 @@ import { JsonLd } from "@/components/JsonLd";
 import Header from "@/components/Header";
 import FormattedPostContent from "@/components/FormattedPostContent";
 import { applyInternalLinks } from "@/lib/blog/internalLinks";
+import { fitDescription, fitTitle } from "@/lib/seo/metadata";
+import type { BilingualPost } from "../../../blog/staticPosts";
+
+// [01.12.2026] One description rule for the page head and the Article markup: the field of the page language, then the text the
+// page actually shows (a one-language post shows the other language's text — 24 pages had an empty description), then the other
+// language's field; 25–160 chars (lib/seo/metadata.ts).
+function postDescription(post: BilingualPost, isRu: boolean): string {
+  const shown = isRu ? (post.messageRu || post.bodyRu || post.messageEn || post.bodyEn)
+                     : (post.messageEn || post.bodyEn || post.messageRu || post.bodyRu);
+  return isRu
+    ? fitDescription(post.metaDescriptionRu, post.descriptionRu, shown, post.metaDescriptionEn, post.descriptionEn)
+    : fitDescription(post.metaDescriptionEn, post.descriptionEn, shown, post.metaDescriptionRu, post.descriptionRu);
+}
 
 const ARTICLE_BODY_CSS = `
 .article-body { color:#0f172a; font-size:1.05rem; line-height:1.75; }
@@ -50,15 +63,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const isRu = params.locale === "ru";
   const title = (isRu ? post.titleRu : post.titleEn) || post.titleEn || post.titleRu || "Blog";
   const seoTitle = (isRu ? post.metaTitleRu : post.metaTitleEn) || title;
-  const description = (isRu
-    ? (post.metaDescriptionRu || post.descriptionRu)
-    : (post.metaDescriptionEn || post.descriptionEn)) || "";
+  const description = postDescription(post, isRu);
   const enUrl = `${SITE_URL}/blog/${params.slug}`;
   const ruUrl = `${SITE_URL}/ru/blog/${params.slug}`;
   // Canonical must match the actual served URL (no /en/ prefix — middleware 301-redirects /en/* → /*)
   const canonicalUrl = isRu ? ruUrl : enUrl;
   return {
-    title: seoTitle,
+    title: fitTitle(seoTitle),
     description,
     alternates: {
       canonical: canonicalUrl,
@@ -114,7 +125,7 @@ export default async function BlogPostLocalePage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: title,
-    description,
+    description: postDescription(post, isRu),
     inLanguage: isRu ? "ru" : "en",
     image: { "@type": "ImageObject", url: ogImageUrl, width: 1200, height: 630 },
     author: { "@type": "Person", name: author },

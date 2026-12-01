@@ -7,6 +7,7 @@ import MobileNavWrapper from "@/components/MobileNavLayout";
 import AOSWrapper from "./AOSWrapper";
 import AnalyticsBeacon from "@/components/AnalyticsBeacon";
 import ServerDownBanner from "@/components/ServerDownBanner";
+import { TITLE_TEMPLATE } from "@/lib/seo/metadata";
 
 // CSS here covers ALL pages including English routes (non-prefixed /solutions/... etc.)
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
   title: {
     default:
       "Upgrowplan — AI Business Plan Generator & Market Research",
-    template: "%s | Upgrowplan",
+    template: TITLE_TEMPLATE,
   },
   description:
     "AI business plan generator that validates before it generates: synthetic-respondent testing, live market research, Python financial model — UNIDO/EBRD, verified.",
