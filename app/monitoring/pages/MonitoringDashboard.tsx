@@ -236,7 +236,10 @@ export const MonitoringDashboard: React.FC = () => {
     { key: "emails", label: "Мониторинг почты", icon: "✉️" },
   ];
 
-  const HealthSection: React.FC = () => (
+  // [01.12.2026 · owner «мигает каждую секунду»] a render function, not a component declared inside the dashboard: as
+  // <HealthSection /> it was a NEW component type on every render, so each 5 s socket snapshot remounted the whole tab and
+  // ServerHealthPanel lost its data (spinner) and fetched again (prod log 01.12 16:41–16:42: 4 requests every 5 s instead of 2 per 60 s).
+  const renderHealthSection = () => (
     <div>
       {/* KPI cards (shadcn-style) */}
       <Row className="g-3 mb-4">
@@ -431,7 +434,7 @@ export const MonitoringDashboard: React.FC = () => {
         return <ProvidersDashboard />;
       case "health":
       default:
-        return <HealthSection />;
+        return renderHealthSection();
     }
   };
 
