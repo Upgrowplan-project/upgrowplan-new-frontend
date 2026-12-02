@@ -280,7 +280,8 @@ interface InterpretResult {
   status: "ok" | "invalid" | "failed";
   interpretations: ResearchObjectOption[];
   errors: ValidationIssue[];
-  service_note?: string | null; // [22.11 · Ш4.2] service note (channel on someone else's platform) — code text with a source
+  service_note?: string | null;
+  creator?: boolean; // [02.12 · владелец «а»] группа К (канал на YouTube): окно спрашивает «кто ведёт канал» // [22.11 · Ш4.2] service note (channel on someone else's platform) — code text with a source
 }
 const CUSTOM_OBJECT_MAX = 150;
 
@@ -591,6 +592,7 @@ export default function MarketResearchPage() {
       setObjectFailed(false);
       setObjectChecked(false);
       setObjectSig(null);
+      setChannelOwner(null);
     }
   }, [formData, objectSig]);
   const [objectChoice, setObjectChoice] = useState<{
@@ -602,7 +604,11 @@ export default function MarketResearchPage() {
     busy: boolean;
     error: string | null;
     note: string | null;
+    creator: boolean;
+    owner: "" | "person" | "organization";
   } | null>(null);
+  // [02.12 · владелец «а»] группа К: ответ окна «кто ведёт канал» → channel_owner запроса
+  const [channelOwner, setChannelOwner] = useState<"person" | "organization" | null>(null);
   const [isResearchPaused, setIsResearchPaused] = useState(false);
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [submitAttempted, setSubmitAttempted] = useState(false);
@@ -1415,7 +1421,8 @@ export default function MarketResearchPage() {
 
     // [07.11 · владелец] объект подтверждён ДО старта (чекбокс + окно); сбой разбора — пометка window_failed
     await launchResearch(objectConfirmed
-      ? { ...requestData, research_object: objectConfirmed, research_object_status: "confirmed" }
+      ? { ...requestData, research_object: objectConfirmed, research_object_status: "confirmed",
+          ...(channelOwner ? { channel_owner: channelOwner } : {}) }
       : { ...requestData, research_object_status: "window_failed" }, industryStr);
   };
 
@@ -1427,6 +1434,7 @@ export default function MarketResearchPage() {
     setValidationErrors([]);
     let options: ResearchObjectOption[] = [];
     let note: string | null = null;
+    let creator = false;
     let invalid = false;
     try {
       const interpResp = await marketResearchFetch(`${API_BASE}/api/v1/research/interpret`, {
@@ -1442,6 +1450,7 @@ export default function MarketResearchPage() {
         } else if (interp.status === "ok") {
           options = interp.interpretations || [];
           note = interp.service_note || null;
+          creator = Boolean(interp.creator);
         }
       }
     } catch (interpErr) {
@@ -1454,7 +1463,7 @@ export default function MarketResearchPage() {
       return;
     }
     if (options.length > 0) {
-      setObjectChoice({ requestData, industryStr, options, selected: 0, custom: "", busy: false, error: null, note });
+      setObjectChoice({ requestData, industryStr, options, selected: 0, custom: "", busy: false, error: null, note, creator, owner: "" });
       return;
     }
     setObjectFailed(true);   // сбой разбора — старт разблокирован, исследование с пометкой window_failed
@@ -1464,6 +1473,10 @@ export default function MarketResearchPage() {
   // [06.11] object confirmation: the chosen option or an own variant (≤ 150 chars, parsed by the same model, no second window)
   const confirmResearchObject = async () => {
     if (!objectChoice) return;
+    if (objectChoice.creator && !objectChoice.owner) {
+      setObjectChoice({ ...objectChoice, error: "Choose who runs the channel." });
+      return;
+    }
     const custom = objectChoice.custom.trim();
     let chosen: ResearchObjectOption | null = null;
     if (objectChoice.selected === -1) {
@@ -1501,6 +1514,7 @@ export default function MarketResearchPage() {
     }
     // [07.11] подтверждение разблокирует старт; запуск — кнопкой «Начать исследование»
     setObjectConfirmed(chosen);
+    setChannelOwner(objectChoice.creator && objectChoice.owner ? objectChoice.owner : null);
     setObjectSig(JSON.stringify(formData));
     setObjectChoice(null);
   };
@@ -2223,6 +2237,22 @@ export default function MarketResearchPage() {
                 </span>
               </span>
             </label>
+            {objectChoice.creator && (
+              // [02.12 · владелец «а»] группа К: кто ведёт канал — от ответа зависит, считать ли редакции и студии конкурентами
+              <fieldset style={{ border: "1px solid #e2e8f0", borderRadius: "8px", padding: "10px 12px", margin: "8px 0 0" }}>
+                <legend style={{ fontWeight: 600, fontSize: "0.92rem", padding: "0 4px" }}>Who runs your channel?</legend>
+                <p style={{ margin: "0 0 6px", color: "#64748b", fontSize: "0.82rem" }}>This decides who counts as a competitor: solo creators only, or editorial teams and studios too.</p>
+                {([["person", "I do — a solo creator"], ["organization", "An editorial team or studio — a team, several hosts or shows"]] as const).map(([v, lbl]) => (
+                  <label key={v} style={{ display: "flex", gap: "8px", alignItems: "flex-start", padding: "4px 0", cursor: "pointer",
+                    fontSize: "0.9rem" }}>
+                    <input type="radio" name="channel-owner" checked={objectChoice.owner === v}
+                      onChange={() => setObjectChoice({ ...objectChoice, owner: v, error: null })}
+                      style={{ marginTop: "3px", flexShrink: 0 }} />
+                    <span>{lbl}</span>
+                  </label>
+                ))}
+              </fieldset>
+            )}
             {objectChoice.error && (
               <p role="alert" style={{ color: "#b91c1c", fontSize: "0.9rem", margin: "4px 0 0" }}>{objectChoice.error}</p>
             )}
@@ -3194,7 +3224,7 @@ export default function MarketResearchPage() {
                       onChange={(e) => {
                         setObjectChecked(e.target.checked);
                         if (e.target.checked) { wakeUserService(); void runObjectInterpretation(); }
-                        else { setObjectConfirmed(null); setObjectFailed(false); setObjectSig(null); }
+                        else { setObjectConfirmed(null); setObjectFailed(false); setObjectSig(null); setChannelOwner(null); }
                       }}
                       style={{ marginTop: "3px", flexShrink: 0 }} />
                     <span>
