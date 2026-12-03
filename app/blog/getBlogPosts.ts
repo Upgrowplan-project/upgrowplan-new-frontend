@@ -458,10 +458,19 @@ function enrichPosts(basePosts: BilingualPost[]): BilingualPost[] {
   });
 
   const byId = new Map<number, BilingualPost>(enriched.map((post) => [post.id, post]));
+  // RU twins (1001–1016) live only in code: Blob holds the EN half of each pair, so without
+  // this fallback the pair never merged on prod and /ru/blog/* showed the English text.
+  // A code twin is merged only when its own URL already redirects to the EN post — otherwise
+  // it is a live page of its own and merging would publish the same text under two URLs.
+  const ruTwinById = new Map<number, BilingualPost>(staticPostsRuBilingual.map((post) => [post.id, post]));
+  const redirectedTwin = (ruId: number, enSlug?: string) => {
+    const twin = ruTwinById.get(ruId);
+    return twin?.slug && enSlug && BLOG_SLUG_REDIRECTS[twin.slug] === enSlug ? twin : undefined;
+  };
 
   for (const { enId, ruId } of mirroredLocalePairs) {
     const enPost = byId.get(enId);
-    const ruPost = byId.get(ruId);
+    const ruPost = byId.get(ruId) ?? redirectedTwin(ruId, enPost?.slug);
     if (!enPost || !ruPost) continue;
 
     enPost.titleRu ||= ruPost.titleRu;
