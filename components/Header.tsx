@@ -47,7 +47,7 @@ const SOLUTIONS_ITEMS = {
   ],
   ru: [
     { label: "Бизнес-план", href: "/solutions/plan" },
-    { label: "Анализ рынка", href: "/ru/solutions/marketResearch/descriptionPage" },
+    { label: "Анализ рынка", href: "/solutions/marketResearch/descriptionPage" },
     { label: "Business Pulse", href: "/solutions/businessPulse" },
     { label: "Focus Lab", href: "/solutions/synthetic-customer-research" },
     { label: "Релокация", href: "/solutions/openAbroad" },
