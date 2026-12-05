@@ -52,6 +52,11 @@ function trackAiBot(request: NextRequest, event: NextFetchEvent, pathname: strin
 
 export function middleware(request: NextRequest, event: NextFetchEvent) {
   const pathname = request.nextUrl.pathname;
+  const rewriteToEnglish = (url: URL) => {
+    const headers = new Headers(request.headers);
+    headers.set('x-upgrowplan-internal-en-rewrite', '1');
+    return NextResponse.rewrite(url, { request: { headers } });
+  };
 
   // Trailing slash → canonical path (301 Permanent Redirect)
   // Prevents GSC "Redirect error" from implicit Next.js 308 trailing-slash redirects
@@ -66,6 +71,9 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
   // /en or /en/* → redirect to canonical path without /en prefix
   // (keeps URLs clean: /blog not /en/blog)
   if (pathname === '/en' || pathname.startsWith('/en/')) {
+    if (request.headers.get('x-upgrowplan-internal-en-rewrite') === '1') {
+      return NextResponse.next();
+    }
     const cleanPath = pathname === '/en' ? '/' : pathname.replace(/^\/en/, '');
     const url = new URL(`${cleanPath}${request.nextUrl.search}`, request.url);
     const response = NextResponse.redirect(url, { status: 301 });
@@ -92,7 +100,7 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
     if (langParam === 'en') {
       const url = request.nextUrl.clone();
       url.pathname = '/en';
-      const response = NextResponse.rewrite(url);
+      const response = rewriteToEnglish(url);
       response.cookies.set('NEXT_LOCALE', 'en', { path: '/', maxAge: 31536000 });
       return response;
     }
@@ -111,7 +119,7 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
     // Default: rewrite / → /en → app/[locale]/page.tsx with locale="en"
     const url = request.nextUrl.clone();
     url.pathname = '/en';
-    return NextResponse.rewrite(url);
+    return rewriteToEnglish(url);
   }
 
   // All other non-prefixed paths (e.g. /blog, /about, /solutions/planMaster)
@@ -119,7 +127,7 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
   // Browser URL stays unchanged (no redirect), canonical URLs remain clean
   const url = request.nextUrl.clone();
   url.pathname = `/en${pathname}`;
-  return NextResponse.rewrite(url);
+  return rewriteToEnglish(url);
 }
 
 export const config = {

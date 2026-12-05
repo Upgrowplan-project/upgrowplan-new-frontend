@@ -158,8 +158,6 @@ const nextConfig = {
   async redirects() {
     return [
       // ── locale ──────────────────────────────────────────────────────────
-      { source: "/en", destination: "/", permanent: true },
-      { source: "/en/:path*", destination: "/:path*", permanent: true },
       { source: "/ru/monitoring", destination: "/monitoring", permanent: false },
       { source: "/ru/monitoring/:path*", destination: "/monitoring/:path*", permanent: false },
 
