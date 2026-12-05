@@ -11,4 +11,9 @@ if [ -n "$_PY" ] && [ -f "tools/secret_scan.py" ]; then
 else
   echo "[secret-scan] WARNING: python or tools/secret_scan.py not found - scan skipped"
 fi
+# [SITEMAP-LASTMOD] 05.12.2026: staged page files -> today's <lastmod> in public/sitemap-0.xml (re-staged), so Google
+# (sitemap) and Bing (monitoring IndexNow re-sends changed lastmod) learn about edits without manual requests.
+if [ -n "$_PY" ] && [ -f "tools/sitemap_lastmod.py" ]; then
+  "$_PY" tools/sitemap_lastmod.py --staged || echo "[sitemap-lastmod] WARNING: failed - sitemap lastmod NOT updated, run it by hand"
+fi
 exit 0

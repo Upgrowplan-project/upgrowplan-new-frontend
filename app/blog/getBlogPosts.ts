@@ -478,6 +478,7 @@ function enrichPosts(basePosts: BilingualPost[]): BilingualPost[] {
     enPost.messageRu ||= ruPost.messageRu;
     enPost.category ||= ruPost.category;
     enPost.author ||= ruPost.author;
+    enPost.updatedAt ||= ruPost.updatedAt;
 
     ruPost.titleEn ||= enPost.titleEn;
     ruPost.descriptionEn ||= enPost.descriptionEn;

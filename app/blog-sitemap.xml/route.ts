@@ -14,7 +14,9 @@ export async function GET() {
       const slug = p.slug!;
       const enUrl = `${SITE_URL}/blog/${slug}`;
       const ruUrl = `${SITE_URL}/ru/blog/${slug}`;
-      const lastmod = p.createdAt ? p.createdAt.slice(0, 10) : new Date().toISOString().slice(0, 10);
+      // [05.12.2026] Last edit, not creation: an edited post must tell Google (and IndexNow in monitoring) it changed
+      const changed = p.updatedAt || p.createdAt;
+      const lastmod = changed ? changed.slice(0, 10) : new Date().toISOString().slice(0, 10);
 
       return `
   <url>
