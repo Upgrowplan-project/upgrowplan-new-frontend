@@ -2,6 +2,7 @@ import Link from "next/link";
 import Header from "../../components/Header";
 import {
   ALTERNATIVE_SLUGS,
+  CHECKED_AT_LABEL,
   TOOLS,
   UPGROWPLAN,
   enPath,
@@ -22,7 +23,7 @@ const UI = {
     badge: "ALTERNATIVES",
     h1: (n: string) => `${n} alternatives`,
     lead: (n: string, d: string) =>
-      `Five tools to consider instead of ${n} — what each one does, its plans and prices, and who it fits. Every price was checked on ${d} on the tool's own website; each card links to its source.`,
+      `Five tools to consider instead of ${n} — what each one does, its plans and prices, and who it fits. Every price was checked on the tool's own website (${d}); each card links to its source.`,
     whatIs: (n: string) => `What ${n} is`,
     table: "Quick comparison",
     cols: ["Tool", "Free plan", "Paid plans", "Trial / refund", "Best for"],
@@ -46,12 +47,15 @@ const UI = {
     article: "Competitor analysis example: 18 AI business plan generators, prices from $11.58 to $149",
     faq: "Frequently asked questions",
     home: "Home",
+    // [05.12.2026 · owner «ок 1»] trademark / independence notice
+    legal: (d: string) =>
+      `All product names on this page are trademarks of their respective owners. Upgrowplan is not affiliated with, endorsed by or sponsored by any of these companies. Plans and prices are taken from each tool's own website (checked ${d}); they may have changed since — please confirm on the tool's site before you buy.`,
   },
   ru: {
     badge: "АЛЬТЕРНАТИВЫ",
     h1: (n: string) => `Альтернативы ${n}`,
     lead: (n: string, d: string) =>
-      `Пять сервисов, которые можно взять вместо ${n}: что делает каждый, тарифы и цены, кому подходит. Все цены проверены ${d} на сайтах самих сервисов; в каждой карточке — ссылка на источник.`,
+      `Пять сервисов, которые можно взять вместо ${n}: что делает каждый, тарифы и цены, кому подходит. Все цены проверены на сайтах самих сервисов (${d}); в каждой карточке — ссылка на источник.`,
     whatIs: (n: string) => `Что такое ${n}`,
     table: "Сравнение коротко",
     cols: ["Сервис", "Бесплатный тариф", "Платные тарифы", "Пробный период / возврат", "Кому подходит"],
@@ -75,6 +79,8 @@ const UI = {
     article: "Анализ конкурентов — пример: 18 ИИ-генераторов бизнес-планов, цены от $11,58 до $149",
     faq: "Частые вопросы",
     home: "Главная",
+    legal: (d: string) =>
+      `Все названия продуктов на этой странице — товарные знаки их владельцев. Upgrowplan не связан с этими компаниями, не одобрен и не спонсируется ими. Тарифы и цены взяты с сайтов самих сервисов (проверено ${d}); с тех пор они могли измениться — уточните на сайте сервиса перед оплатой.`,
   },
 };
 
@@ -104,7 +110,7 @@ function ToolCard({ tool, locale, date }: { tool: Tool; locale: Locale; date: st
         <a href={tool.sourceUrl} rel="nofollow noopener" target="_blank" style={{ color: "#1e6078" }}>
           {tool.sourceLabel}
         </a>
-        , {t.checked} {date}
+        , {t.checked} {tool.checkedLabel?.[locale] ?? CHECKED_AT_LABEL[locale]}
       </p>
     </article>
   );
@@ -252,6 +258,7 @@ export default function AlternativesPage({ slug, locale }: { slug: AlternativeSl
                 </div>
               ))}
             </div>
+            <p style={{ fontSize: "0.82rem", lineHeight: 1.6, color: "#64748b", margin: "2rem 0 0" }}>{t.legal(date)}</p>
           </div>
         </section>
       </main>

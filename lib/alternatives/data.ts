@@ -20,6 +20,9 @@ export interface Tool {
   // Cheapest paid plan, USD per month: when paying monthly / per month when paying yearly (null = not shown on the site)
   fromMonthly: number | null;
   fromYearly: number | null;
+  // [05.12.2026] Own check date when this tool was re-checked after CHECKED_AT (monthly price check, founder-agent prices.py)
+  checkedAt?: string;
+  checkedLabel?: L;
   whatItIs: L;
   plans: L[];
   trial: L;
@@ -63,15 +66,17 @@ export const TOOLS: Record<string, Tool> = {
     sourceUrl: "https://planarmory.com/",
     sourceLabel: "planarmory.com",
     free: true,
-    fromMonthly: 39,
+    fromMonthly: 29,
     fromYearly: null,
+    checkedAt: "2026-12-05",
+    checkedLabel: { en: "5 Dec 2026", ru: "05.12.2026" }, // Pro $39 → $29/month on planarmory.com (price check 05.12)
     whatItIs: {
       en: "AI business plan generator: you answer 14 simple questions and get a 30+ page plan with 9 sections and 5-year financial projections in about 60 seconds. PDF and Word export; the Pro plan adds marketing plans with a content calendar.",
       ru: "ИИ-генератор бизнес-плана: ответы на 14 простых вопросов — и примерно за 60 секунд план на 30+ страниц из 9 разделов с финансовым прогнозом на 5 лет. Выгрузка в PDF и Word; в тарифе Pro — ещё маркетинговый план с календарём публикаций.",
     },
     plans: [
       { en: "Free — $0: 1 business plan (2-section preview), 1 marketing plan preview", ru: "Free — $0: 1 бизнес-план (предпросмотр 2 разделов), предпросмотр маркетингового плана" },
-      { en: "Pro — $39/month: unlimited plans, 5-year financials, PDF downloads; 20% off when billed yearly", ru: "Pro — $39 в месяц: без ограничения числа планов, прогноз на 5 лет, PDF; при оплате за год скидка 20%" },
+      { en: "Pro — $29/month: unlimited plans, 5-year financials, PDF downloads; 20% off when billed yearly", ru: "Pro — $29 в месяц: без ограничения числа планов, прогноз на 5 лет, PDF; при оплате за год скидка 20%" },
     ],
     trial: { en: "Free plan, no credit card", ru: "Бесплатный тариф без банковской карты" },
     bestFor: {
@@ -236,20 +241,24 @@ export function pageText(slug: AlternativeSlug, locale: Locale) {
   const alts = alternativesFor(slug);
   const low = cheapest(alts);
   const freeOnes = alts.filter((t) => t.free).map((t) => t.name);
-  const date = CHECKED_AT_LABEL[locale];
+  // A tool re-checked later keeps its own date on its card; page sentences show the range, never an older-than-true date
+  const latest = [target, ...alts]
+    .filter((t) => t.checkedAt && t.checkedLabel && t.checkedAt > CHECKED_AT)
+    .sort((a, b) => (a.checkedAt! < b.checkedAt! ? 1 : -1))[0];
+  const date = latest ? `${CHECKED_AT_LABEL[locale]} – ${latest.checkedLabel![locale]}` : CHECKED_AT_LABEL[locale];
 
   const title = ru
     ? `Альтернативы ${target.name}: 5 сервисов и цены (ноябрь 2026)`
     : `${target.name} Alternatives: 5 Tools & Prices (Nov 2026)`;
   const description = ru
-    ? `Чем заменить ${target.name}: ${alts.map((t) => t.name).join(", ")} и Upgrowplan — что делает каждый и цены с их сайтов на ${date}.`
+    ? `Чем заменить ${target.name}: ${alts.map((t) => t.name).join(", ")} и Upgrowplan — что делает каждый и цены с их сайтов (${date}).`
     : `Alternatives to ${target.name}: ${alts.map((t) => t.name).join(", ")} and Upgrowplan — what each does and prices checked on their sites (${date}).`;
 
   const faqs: FaqItem[] = ru
     ? [
         {
           question: `Какая самая дешёвая альтернатива ${target.name}?`,
-          answer: `Среди сервисов на этой странице самый низкий платный тариф у ${low.tool.name}: $${low.price} в месяц${low.tool.fromYearly === low.price ? " при оплате за год" : ""} (по сайту ${new URL(low.tool.sourceUrl).hostname} на ${date}). Для сравнения: ${target.name} — ${priceLabel(target, "ru")}.`,
+          answer: `Среди сервисов на этой странице самый низкий платный тариф у ${low.tool.name}: $${low.price} в месяц${low.tool.fromYearly === low.price ? " при оплате за год" : ""} (по сайту ${new URL(low.tool.sourceUrl).hostname}; проверено ${date}). Для сравнения: ${target.name} — ${priceLabel(target, "ru")}.`,
         },
         {
           question: `Есть ли бесплатная альтернатива ${target.name}?`,
@@ -263,13 +272,13 @@ export function pageText(slug: AlternativeSlug, locale: Locale) {
         },
         {
           question: "Насколько свежие эти цены?",
-          answer: `Все цены и тарифы проверены ${date} на сайтах самих сервисов; ссылка на страницу-источник — в каждой карточке. Цены и акции меняются часто — перед оплатой сверьтесь с сайтом.`,
+          answer: `Все цены и тарифы проверены на сайтах самих сервисов (${date}); ссылка на страницу-источник — в каждой карточке. Цены и акции меняются часто — перед оплатой сверьтесь с сайтом.`,
         },
       ]
     : [
         {
           question: `What is the cheapest alternative to ${target.name}?`,
-          answer: `Among the tools on this page, the lowest paid plan is ${low.tool.name} at $${low.price}/month${low.tool.fromYearly === low.price ? " billed yearly" : ""} (per ${new URL(low.tool.sourceUrl).hostname} as of ${date}). For comparison, ${target.name} is ${priceLabel(target, "en")}.`,
+          answer: `Among the tools on this page, the lowest paid plan is ${low.tool.name} at $${low.price}/month${low.tool.fromYearly === low.price ? " billed yearly" : ""} (per ${new URL(low.tool.sourceUrl).hostname}; checked ${date}). For comparison, ${target.name} is ${priceLabel(target, "en")}.`,
         },
         {
           question: `Is there a free alternative to ${target.name}?`,
@@ -283,7 +292,7 @@ export function pageText(slug: AlternativeSlug, locale: Locale) {
         },
         {
           question: "How current are these prices?",
-          answer: `All plans and prices were checked on ${date} on each tool's own website; every card links to its source page. Prices and promotions change often — confirm on the site before you pay.`,
+          answer: `All plans and prices were checked on each tool's own website (${date}); every card links to its source page. Prices and promotions change often — confirm on the site before you pay.`,
         },
       ];
 
