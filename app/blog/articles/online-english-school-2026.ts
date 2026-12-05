@@ -6,7 +6,7 @@ export const onlineEnglishSchoolPost: BilingualPost = {
   category: "Market Research",
   author: "Denis Naletov",
   createdAt: "2026-08-14T10:00:00.000Z",
-  updatedAt: "2026-12-05T00:00:00.000Z",
+  updatedAtEn: "2026-12-05T00:00:00.000Z", // the RU version was not changed 05.12
 
   titleEn: "Competitor Analysis Example: 21 Online English Schools in 2026, Prices from $20 to $899/month",
   titleRu: "Рынок онлайн-школ английского 2026: 21 конкурент, цены от $20 до $899 в месяц",

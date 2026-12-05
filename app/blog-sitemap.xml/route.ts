@@ -14,14 +14,16 @@ export async function GET() {
       const slug = p.slug!;
       const enUrl = `${SITE_URL}/blog/${slug}`;
       const ruUrl = `${SITE_URL}/ru/blog/${slug}`;
-      // [05.12.2026] Last edit, not creation: an edited post must tell Google (and IndexNow in monitoring) it changed
-      const changed = p.updatedAt || p.createdAt;
-      const lastmod = changed ? changed.slice(0, 10) : new Date().toISOString().slice(0, 10);
+      // [05.12.2026] Last edit of each language version, not creation: an edited page must tell Google (and IndexNow
+      // in monitoring) it changed; readers still see createdAt on the page.
+      const day = (d?: string) => (d ? d.slice(0, 10) : new Date().toISOString().slice(0, 10));
+      const lastmodEn = day(p.updatedAtEn || p.createdAt);
+      const lastmodRu = day(p.updatedAtRu || p.createdAt);
 
       return `
   <url>
     <loc>${enUrl}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <lastmod>${lastmodEn}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
@@ -30,7 +32,7 @@ export async function GET() {
   </url>
   <url>
     <loc>${ruUrl}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <lastmod>${lastmodRu}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>

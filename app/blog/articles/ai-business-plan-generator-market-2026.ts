@@ -9,7 +9,8 @@ export const aiBusinessPlanMarketPost: BilingualPost = {
   category: "Исследование рынка",
   author: "Denis Naletov",
   createdAt: "2026-09-30T10:00:00.000Z",
-  updatedAt: "2026-12-05T00:00:00.000Z",
+  updatedAtEn: "2026-12-05T00:00:00.000Z",
+  updatedAtRu: "2026-12-05T00:00:00.000Z",
   titleEn: "Competitor Analysis Example: 18 AI Business Plan Generators, Prices from $11.58 to $149",
   titleRu: "Анализ конкурентов — пример: 18 ИИ-генераторов бизнес-планов, цены от $11,58 до $149",
   descriptionEn:

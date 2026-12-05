@@ -28,8 +28,11 @@ export interface BilingualPost {
     messageRu: string;
     messageEn: string;
     createdAt: string;
-    // [05.12.2026] Дата последней правки содержимого — идёт в <lastmod> карты блога (иначе Google не узнаёт о правке)
-    updatedAt?: string;
+    // [05.12.2026 · владелец: «читателю — исходная дата публикации, Google — максимум правильных обновлений»]
+    // Дата последней существенной правки КАЖДОЙ языковой версии: только в <lastmod> карты блога и в dateModified
+    // разметки Article. На странице читатель по-прежнему видит createdAt.
+    updatedAtEn?: string;
+    updatedAtRu?: string;
     mediaUrl?: string;
     forwardAuthor?: string;
 
@@ -1150,7 +1153,7 @@ SOM — сколько рыбы вы способны поймать с учет
     },
     {
         id: 1005,
-        updatedAt: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
+        updatedAtRu: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
         slug: "how-upgrowplan-works-rag",
         titleRu: "Как работает Upgrowplan: RAG, агент поиска и изоляция ИИ от контекста",
         descriptionRu: "Несколько принципов, которые гарантируют качество бизнес-плана на уровне «можно нести в банк»: RAG-архитектура, Python-финмоделирование, Skeptic Agent и температура модели до 0.2.",
@@ -1187,7 +1190,7 @@ SOM — сколько рыбы вы способны поймать с учет
     },
     {
         id: 1004,
-        updatedAt: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
+        updatedAtRu: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
         slug: "ai-adolescence-risks",
         titleRu: "ИИ пошёл прыщами: пять рисков подросткового возраста технологий",
         descriptionRu: "Дарио Амодеи предлагает точную метафору: современный ИИ ведёт себя как подросток — дури много, самоконтроля нет. Пять ключевых рисков, о которых он пишет.",
@@ -1249,7 +1252,7 @@ SOM — сколько рыбы вы способны поймать с учет
     },
     {
         id: 1003,
-        updatedAt: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
+        updatedAtRu: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
         slug: "ecommerce-moved",
         titleRu: "E-commerce переехал: TikTok Shop, YouTube и Instagram — где теперь живут продажи",
         descriptionRu: "Раньше было просто: зашёл на сайт, посмотрел каталог, не купил. Теперь иначе: листаешь видео, залип, купил, сам не понял как. Разбираем новый e-commerce.",
@@ -1314,7 +1317,7 @@ PS Кто-то покупал в Тик-Токе? Или может дети?`,
     },
     {
         id: 1002,
-        updatedAt: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
+        updatedAtRu: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
         slug: "marketing-quotes-founders",
         titleRu: "Цитаты великих о маркетинге: Друкер, Котлер, Годин и другие",
         descriptionRu: "Собрал цитаты действительно специалистов — основателей науки маркетинга. Что говорили Питер Друкер, Филип Котлер, Seth Godin, Gary Vaynerchuk и David Ogilvy.",
@@ -1375,7 +1378,7 @@ PS Кто-то покупал в Тик-Токе? Или может дети?`,
     },
     {
         id: 1001,
-        updatedAt: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
+        updatedAtRu: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
         slug: "crocs-brandsories",
         titleRu: "Crocs: история «дебильной обуви из будущего» — как странный продукт стал глобальным трендом",
         descriptionRu: "Как обувь для яхтсменов превратилась в поп-культурный феномен. История Crocs: материал который никто не хотел, съёмки в «Идиократии» и дефицит как маркетинговый инструмент.",
@@ -1416,7 +1419,7 @@ PS Есть у кого Crocs? Удобные или нелепые?`,
     },
     {
         id: 1008,
-        updatedAt: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
+        updatedAtRu: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
         slug: "5-answers-client-says-expensive",
         titleRu: "5 ответов, если клиент говорит «Дорого!»",
         descriptionRu: "Как реагировать на возражение по цене? 5 работающих подходов: от акцента на качестве и ценности до готовности уйти. И главное — почему «дорого» почти никогда не про деньги.",
@@ -1463,7 +1466,7 @@ PS Есть у кого Crocs? Удобные или нелепые?`,
     },
     {
         id: 1009,
-        updatedAt: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
+        updatedAtRu: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
         slug: "netflix-brandsory",
         titleRu: "Netflix: как штраф в 40$ перевернул телевидение",
         descriptionRu: "История Netflix от аренды DVD до мирового лидера стриминга. Три ключевых пивота: стриминг в 2007-м, собственный контент в 2013-м (Карточный домик) и технологический рывок с CDN-сетью.",
@@ -1543,7 +1546,7 @@ Summary:
     },
     {
         id: 1011,
-        updatedAt: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
+        updatedAtRu: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
         slug: "gde-tsennik-introvert",
         titleRu: "Где ценник? Почему отсутствие цены отсекает самых платёжеспособных клиентов",
         descriptionRu: "Живя в Израиле, я постоянно задаюсь вопросом: почему в магазинах нет цен? Разбираю как это работает для экстравертов и почему 30-50% интровертов просто уходят не купив.",
@@ -1588,7 +1591,7 @@ Summary:
     },
     {
         id: 1012,
-        updatedAt: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
+        updatedAtRu: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
         slug: "ai-bubble-gigants-race",
         titleRu: "Пузырь ИИ: куда приведёт гонка гигантов и кто заплатит за вычисления?",
         descriptionRu: "OpenAI, Nvidia, Microsoft, Oracle — их инвестиции ходят по кругу. Bloomberg назвал это «пузырём ИИ». Разбираем экономику: почему в итоге заплатим мы, и три возможных сценария на 1–3 года.",
@@ -1641,7 +1644,7 @@ Bloomberg назвал это «пузырём ИИ» — и, пожалуй, н
     },
     {
         id: 1013,
-        updatedAt: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
+        updatedAtRu: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
         slug: "pivot-business-strategy",
         titleRu: "Когда бизнесу нужен поворот: что такое pivot и как это сделали Slack, Instagram и YouTube",
         descriptionRu: "Pivot — это не провал, а осознанный разворот. Slack родился из провальной онлайн-игры, Instagram — из сервиса геолокации, YouTube — из сайта знакомств. Когда и как решаться на пивот.",
@@ -1677,7 +1680,7 @@ PS А знакомой своей я пивот не стал предлагат
     },
     {
         id: 1014,
-        updatedAt: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
+        updatedAtRu: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
         slug: "informal-metrics-memes-kfactor",
         titleRu: "Неформальные метрики современного общества: мем, K-фактор, индекс Кардашьян и Warhol",
         descriptionRu: "В мире бизнеса мы считаем прибыль и клики. Но есть и другие единицы: мем (Докинз, 1976), K-фактор вирусности, Warhol (15 минут славы), индекс Кардашьян и emotional units в LLM.",
@@ -1721,7 +1724,7 @@ Emotional units — в искусственном интеллекте неко�
     },
     {
         id: 1015,
-        updatedAt: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
+        updatedAtRu: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
         slug: "dyson-5127-prototypes",
         titleRu: "Раздражение инженера Дайсона: 5 127 прототипов и пылесос, который изменил мир",
         descriptionRu: "В 1978 году у Джеймса Дайсона сломался пылесос. 5 лет и 5 127 прототипов спустя — родился бренд Dyson. История о том, как неудачи сужают зону, где может находиться решение.",
@@ -1752,7 +1755,7 @@ Emotional units — в искусственном интеллекте неко�
     },
     {
         id: 1016,
-        updatedAt: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
+        updatedAtRu: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
         slug: "planned-obsolescence-business",
         titleRu: "Параметризация товаров: за, против и сбоку — почему техника ломается после гарантии",
         descriptionRu: "Почему техника выходит из строя сразу после гарантии? Это не случайность — это параметризация (planned obsolescence). От картеля ламп Phoebus 1920-х до Apple и принтеров Canon.",

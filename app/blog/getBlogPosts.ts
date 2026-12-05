@@ -478,7 +478,7 @@ function enrichPosts(basePosts: BilingualPost[]): BilingualPost[] {
     enPost.messageRu ||= ruPost.messageRu;
     enPost.category ||= ruPost.category;
     enPost.author ||= ruPost.author;
-    enPost.updatedAt ||= ruPost.updatedAt;
+    enPost.updatedAtRu ||= ruPost.updatedAtRu; // the RU page shows the twin's text — its edit date is the RU one
 
     ruPost.titleEn ||= enPost.titleEn;
     ruPost.descriptionEn ||= enPost.descriptionEn;

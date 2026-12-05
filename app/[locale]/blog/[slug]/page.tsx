@@ -118,6 +118,8 @@ export default async function BlogPostLocalePage({ params }: Props) {
   const url = `${SITE_URL}${isRu ? "/ru" : ""}/blog/${params.slug}`;
   const author = post.author || "Upgrowplan team";
   const datePublished = post.createdAt.slice(0, 10);
+  // [05.12.2026] Readers see datePublished (below the title); Google also gets the real last edit of this language version
+  const dateModified = ((isRu ? post.updatedAtRu : post.updatedAtEn) || post.createdAt).slice(0, 10);
 
   const ogImageUrl = `${SITE_URL}/api/og?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}&locale=${locale}`;
 
@@ -136,7 +138,7 @@ export default async function BlogPostLocalePage({ params }: Props) {
     },
     mainEntityOfPage: url,
     datePublished,
-    dateModified: datePublished,
+    dateModified,
   };
 
   let customJsonLd: unknown = null;
@@ -146,6 +148,14 @@ export default async function BlogPostLocalePage({ params }: Props) {
       customJsonLd = typeof localizedJsonLd === "string" ? JSON.parse(localizedJsonLd) : localizedJsonLd;
     } catch {
       customJsonLd = null;
+    }
+  }
+  // Hand-written JSON-LD of long-form articles: the Article node gets the same dateModified (publication date untouched)
+  if (customJsonLd && typeof customJsonLd === "object") {
+    const root = customJsonLd as { "@graph"?: unknown[] } & Record<string, unknown>;
+    const nodes = (Array.isArray(root["@graph"]) ? root["@graph"] : [root]) as Record<string, unknown>[];
+    for (const n of nodes) {
+      if (n && n["@type"] === "Article" && dateModified > datePublished) n.dateModified = dateModified;
     }
   }
 
