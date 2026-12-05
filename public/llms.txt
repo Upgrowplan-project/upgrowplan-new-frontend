@@ -23,7 +23,7 @@ Key facts for accurate citation:
 - [Contact](https://www.upgrowplan.com/contacts): Reach the Upgrowplan team.
 
 ## Tools
-- [MarketSense — AI Market Research](https://www.upgrowplan.com/solutions/marketResearch/descriptionPage): Competitor mapping, market sizing, pricing trends from 50+ sources in ~15 minutes.
+- [MarketSense — AI Market Research](https://www.upgrowplan.com/solutions/marketResearch/descriptionPage): Competitor mapping, market sizing, pricing trends from 50+ sources in ~15 minutes. The page lists three real market research examples (Milan coffee shop, online English schools, AI business plan generators).
 - [PlanMaster — Business Plan Generator](https://www.upgrowplan.com/ai-business-plan-generator): UNIDO/EBRD business plans with verified financials.
 - [Synth Focus Lab — Virtual Focus Groups](https://www.upgrowplan.com/solutions/synthFocusLab): AI synthetic respondents for concept, pricing, and messaging testing.
 - [Synthetic Customer Research](https://www.upgrowplan.com/solutions/synthetic-customer-research): Test demand and objections on virtual buyers built from real market patterns.
@@ -37,13 +37,13 @@ Key facts for accurate citation:
 - [How to write a business plan for investors (UNIDO)](https://www.upgrowplan.com/blog/how-to-write-business-plan-investors-unido): Investor-plan structure and methodology.
 - [AI market research vs traditional research](https://www.upgrowplan.com/blog/ai-market-research-vs-traditional): How AI-driven research compares on speed, cost, and depth.
 - [How Upgrowplan's RAG architecture works](https://www.upgrowplan.com/blog/how-upgrowplan-rag-works): Technical explanation of the validation pipeline.
-- [Opening a coffee shop in Milan (2026): the competitive landscape by the numbers](https://www.upgrowplan.com/blog/opening-coffee-shop-milan-2026-competition): 10 real competitors mapped (reviews, price tiers, ratings); street price €2.50–€3.50 for espresso + cornetto. Bottom-up first-year SOM ≈ €35K–€50K for one new café; SAM ≈ €553K, TAM ≈ €11.1M (estimate, with confidence levels).
+- [Coffee shop market analysis example: Milan 2026 — 10 competitors, prices and market size](https://www.upgrowplan.com/blog/opening-coffee-shop-milan-2026-competition): 10 real competitors mapped (reviews, price tiers, ratings); street price €2.50–€3.50 for espresso + cornetto. Bottom-up first-year SOM ≈ €35K–€50K for one new café; SAM ≈ €553K, TAM ≈ €11.1M (estimate, with confidence levels).
 - [The entrepreneur's rose-colored glasses: 5 stress-test metrics before your business plan](https://www.upgrowplan.com/blog/entrepreneur-rose-tinted-glasses-5-stress-test-metrics): DSCR, LTV/CAC, runway, safety margin, cash gap — and how to build a "Hell Scenario" version of your financial model before meeting investors.
-- [Online English school market: competitor analysis 2026](https://www.upgrowplan.com/blog/online-english-school-market-2026-competitor-analysis): Global EdTech ELL market ($16B TAM), 30× price gap between FluentU ($29.99/mo) and Ginseng ($899/mo), pricing of 21 competitors mapped.
+- [Competitor analysis example: 21 online English schools in 2026](https://www.upgrowplan.com/blog/online-english-school-market-2026-competitor-analysis): Global EdTech ELL market ($16B TAM), 30× price gap between FluentU ($29.99/mo) and Ginseng ($899/mo), pricing of 21 competitors mapped.
 
 ## More articles (English)
 - [The Meat Proxy: When a Human Becomes the Middleware Between AIs](https://www.upgrowplan.com/blog/meat-proxy-ai-workflow)
-- [AI Business Plan Software Market 2026: Competitors & Pricing](https://www.upgrowplan.com/blog/ai-business-plan-generator-market-research-2026)
+- [Competitor Analysis Example: 18 AI Business Plan Generators](https://www.upgrowplan.com/blog/ai-business-plan-generator-market-research-2026)
 - [The Solo Unicorn: Why a One-Person $1B Company Is Still Rare](https://www.upgrowplan.com/blog/solo-unicorn-ai-founder-2026)
 - [ТАМы, САМы и СОМы: как ловить недоступных рыбов](https://www.upgrowplan.com/blog/tam-sam-som-market-sizing)
 - [Кожаные против навайбкоженных: некролог классического консалтинга](https://www.upgrowplan.com/blog/ai-replacing-classic-consulting)
@@ -75,10 +75,10 @@ Key facts for accurate citation:
 
 ## Статьи на русском (Russian-language articles)
 - [Мясной прокси: когда человек становится посредником между ИИ](https://www.upgrowplan.com/ru/blog/meat-proxy-ai-workflow)
-- [Рынок ИИ-сервисов для бизнес-планов: конкуренты и цены в 2026 году](https://www.upgrowplan.com/ru/blog/ai-business-plan-generator-market-research-2026)
+- [Анализ конкурентов — пример: 18 ИИ-генераторов бизнес-планов](https://www.upgrowplan.com/ru/blog/ai-business-plan-generator-market-research-2026)
 - [Соло-единорог: почему компанию на $1 млрд в одиночку создать так сложно](https://www.upgrowplan.com/ru/blog/solo-unicorn-ai-founder-2026)
 - [Рынок онлайн-школ английского 2026: верифицированные цены и анализ конкурентов](https://www.upgrowplan.com/ru/blog/online-english-school-market-2026-competitor-analysis)
-- [Кофейный рынок Милана 2026 — конкуренты и цифры](https://www.upgrowplan.com/ru/blog/opening-coffee-shop-milan-2026-competition)
+- [Анализ рынка кофейни: пример исследования (Милан, 2026)](https://www.upgrowplan.com/ru/blog/opening-coffee-shop-milan-2026-competition)
 - [5 метрик стресс-теста финмодели предпринимателя — DSCR, Runway, LTV/CAC](https://www.upgrowplan.com/ru/blog/entrepreneur-rose-tinted-glasses-5-stress-test-metrics)
 - [ТАМы, САМы и СОМы: как ловить недоступных рыбов](https://www.upgrowplan.com/ru/blog/tam-sam-som-market-sizing)
 - [Кожаные против навайбкоженных: некролог классического консалтинга](https://www.upgrowplan.com/ru/blog/ai-replacing-classic-consulting)

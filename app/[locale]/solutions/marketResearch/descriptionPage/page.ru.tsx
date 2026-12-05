@@ -3,6 +3,7 @@
 import { useMemo, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Header from "../../../../../components/Header";
+import MarketResearchExamples from "../../../../../components/MarketResearchExamples";
 import { sendContactRequest, CONTACT_FAIL } from "@/lib/contact";
 
 function AccessCodeModal({
@@ -500,6 +501,8 @@ export default function MarketResearchDescriptionPage() {
             </div>
           </div>
         </section>
+
+        <MarketResearchExamples locale="ru" />
 
         <section
           className="py-5"

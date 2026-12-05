@@ -7,7 +7,7 @@ export const onlineEnglishSchoolPost: BilingualPost = {
   author: "Denis Naletov",
   createdAt: "2026-08-14T10:00:00.000Z",
 
-  titleEn: "Online English School Market 2026: 21 Competitors Mapped, Prices from $20 to $899/month",
+  titleEn: "Competitor Analysis Example: 21 Online English Schools in 2026, Prices from $20 to $899/month",
   titleRu: "Рынок онлайн-школ английского 2026: 21 конкурент, цены от $20 до $899 в месяц",
 
   descriptionEn:
@@ -15,11 +15,11 @@ export const onlineEnglishSchoolPost: BilingualPost = {
   descriptionRu:
     "ИИ-исследование рынка выявило 21 конкурента в глобальном сегменте онлайн-образования по английскому языку. Верифицированные цены, боли аудитории и реальный размер рынка.",
 
-  metaTitleEn: "Online English School Market 2026: Verified Pricing & Competitor Analysis",
+  metaTitleEn: "Online English School Competitor Analysis Example (2026)",
   metaTitleRu: "Рынок онлайн-школ английского 2026: верифицированные цены и анализ конкурентов",
 
   metaDescriptionEn:
-    "21 competitors mapped. Verified prices: FluentU $29.99/mo, Ginseng English $499–$899/mo. Digital ELL market: $16B in 2026. Full breakdown of online English learning — who's in it, what they charge, what students hate.",
+    "A competitor analysis example with verified prices: 21 online English schools from $20 to $899 a month, and a digital English-learning market of $16B in 2026.",
   metaDescriptionRu:
     "21 конкурент. Верифицированные цены: FluentU $29,99/мес, Ginseng English $499–$899/мес. Рынок digital ELL: $16 млрд в 2026. Полный разбор онлайн-школ английского: кто, сколько берёт, на что жалуются.",
 
@@ -281,7 +281,7 @@ export const onlineEnglishSchoolPost: BilingualPost = {
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Online English School Market 2026: 21 Competitors Mapped, Prices from $20 to $899/month",
+        "headline": "Competitor Analysis Example: 21 Online English Schools in 2026, Prices from $20 to $899/month",
         "description": "AI market research mapped 21 competitors in the global online English education market. Verified pricing: FluentU $29.99/mo, Ginseng English $499–$899/mo. Market size: $16B TAM (Mordor Intelligence, 2026).",
         "author": { "@type": "Person", "name": "Denis Naletov" },
         "publisher": {

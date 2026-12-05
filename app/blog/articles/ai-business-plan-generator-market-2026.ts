@@ -9,18 +9,18 @@ export const aiBusinessPlanMarketPost: BilingualPost = {
   category: "Исследование рынка",
   author: "Denis Naletov",
   createdAt: "2026-09-30T10:00:00.000Z",
-  titleEn: "AI Business Plan Generators: 18 Competitors and a $79 Price Point",
-  titleRu: "ИИ-генераторы бизнес-планов: 18 конкурентов и чек $79",
+  titleEn: "Competitor Analysis Example: 18 AI Business Plan Generators, Prices from $11.58 to $149",
+  titleRu: "Анализ конкурентов — пример: 18 ИИ-генераторов бизнес-планов, цены от $11,58 до $149",
   descriptionEn:
     "A MarketSense test-mode research example maps AI business-plan software, competitor pricing, and a carefully qualified first-year market estimate.",
   descriptionRu:
     "Пример исследования MarketSense в тестовом режиме: конкуренты ИИ-сервисов для бизнес-планирования, цены и осторожная оценка рынка на первый год.",
-  metaTitleEn: "AI Business Plan Software Market 2026: Competitors & Pricing",
-  metaTitleRu: "Рынок ИИ-сервисов для бизнес-планов: конкуренты и цены в 2026 году",
+  metaTitleEn: "Competitor Analysis Example: 18 AI Business Plan Generators",
+  metaTitleRu: "Анализ конкурентов — пример: 18 ИИ-генераторов бизнес-планов",
   metaDescriptionEn:
-    "MarketSense mapped 18 direct competitors. Observed one-time prices ranged from $11.58 to $149; the $79 first-year SOM assumes 1,000 buyers. See what the test research does — and does not — prove.",
+    "Competitor analysis example by MarketSense AI: 18 AI business plan tools, one-time prices $11.58–$149 (median $79), and what it means for a new entrant.",
   metaDescriptionRu:
-    "MarketSense выявил 18 прямых конкурентов. Разовые цены — от $11,58 до $149; SOM в $79 тыс. предполагает 1 000 покупателей. Что исследование подтверждает, а что — нет.",
+    "Пример анализа конкурентов от MarketSense AI: 18 ИИ-сервисов для бизнес-планов, разовые цены от $11,58 до $149 (медиана $79) и что это значит для нового игрока.",
   messageEn: "",
   messageRu: "",
   bodyEn: `
@@ -168,7 +168,7 @@ export const aiBusinessPlanMarketPost: BilingualPost = {
     "@graph": [
       {
         "@type": "Article",
-        headline: "AI Business Plan Generators: 18 Competitors and a $79 Price Point",
+        headline: "Competitor Analysis Example: 18 AI Business Plan Generators, Prices from $11.58 to $149",
         description: "A MarketSense test-mode research example maps competitors and pricing in AI business-plan software and explains the assumptions behind a $79,000 first-year SOM.",
         author: { "@type": "Person", name: "Denis Naletov" },
         publisher: { "@type": "Organization", name: "Upgrowplan", url: "https://www.upgrowplan.com" },
