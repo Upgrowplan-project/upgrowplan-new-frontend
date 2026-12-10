@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 function uuid(): string {
@@ -52,13 +52,32 @@ function analyticsUrl(raw: string, keepUtm: boolean): string | null {
  * Anonymous pageview beacon → this site's /api/track (queued, sent to monitoring once a day — app/api/analytics/flush).
  * No cookies, no PII. Fires on every route change. Best-effort: failures are swallowed silently.
  */
+// [10.12.2026 · owner «да»: свои визиты не должны попадать в цифры сайта] Open any page with ?internal=on once —
+// this browser stops sending pageviews (stored in localStorage); ?internal=off undoes it. Testers are NOT marked.
+const INTERNAL_KEY = "up_internal";
+
+export function readInternalMode(search: string, storage: Pick<Storage, "getItem" | "setItem" | "removeItem">): boolean {
+  try {
+    const q = new URLSearchParams(search).get("internal");
+    if (q === "on") storage.setItem(INTERNAL_KEY, "1");
+    if (q === "off") storage.removeItem(INTERNAL_KEY);
+    return storage.getItem(INTERNAL_KEY) === "1";
+  } catch {
+    return false; // storage blocked (private mode) → count as a normal visitor
+  }
+}
+
 export default function AnalyticsBeacon() {
   const pathname = usePathname();
+  const [internal, setInternal] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     // Не считаем просмотры самого дашборда мониторинга.
     if (pathname && pathname.includes("/monitoring")) return;
+    const isInternal = readInternalMode(window.location.search, window.localStorage);
+    setInternal(isInternal);
+    if (isInternal) return;
 
     try {
       const visitorId = getId(window.localStorage, "up_vid");
@@ -108,5 +127,17 @@ export default function AnalyticsBeacon() {
     }
   }, [pathname]);
 
-  return null;
+  if (!internal) return null;
+  return (
+    <a
+      href="?internal=off"
+      title="Your visits from this browser are not counted. Click to count them again."
+      style={{
+        position: "fixed", right: 8, bottom: 8, zIndex: 9999, padding: "2px 8px", borderRadius: 6,
+        background: "rgba(15,23,42,0.75)", color: "#fff", fontSize: 11, textDecoration: "none",
+      }}
+    >
+      internal · not counted
+    </a>
+  );
 }
