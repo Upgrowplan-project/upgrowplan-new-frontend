@@ -10,14 +10,7 @@ import { marketResearchFetch } from "./apiFetch";
 import { ACCOUNT_AFTER_MIN, minutesSince } from "./reportAge";
 import { monitoringFetch } from "../../monitoring/lib/api";
 import BetaRunsPanel from "./BetaRunsPanel";
-import {
-  FiBarChart2,
-  FiCheck,
-  FiAlertCircle,
-  FiDownload,
-  FiFile,
-  FiRefreshCw,
-} from "react-icons/fi";
+import { FiBarChart2, FiCheck, FiAlertCircle, FiDownload, FiFile, FiRefreshCw, FiUpload } from "react-icons/fi";
 import { FaGoogleDrive } from "react-icons/fa";
 
 // Google OAuth client for the "Add to Google Drive" action (browser-side upload via Drive API).
@@ -1181,6 +1174,88 @@ export default function MarketResearchPage() {
     },
     { value: "brand_awareness" as ResearchGoal, label: "Узнаваемость бренда" },
   ];
+
+  // [16.12 · владелец «пользователь отмечает (для кого), при профессиональном подходе — скачать / загрузить бриф»] бриф клиента →
+  // поля формы (MRS /research/brief/parse: два прочтения модели, в форму — совпавшее и только из вариантов этой формы); файл не хранится
+  const isProRole = formData.requesterRole === "client" || formData.requesterRole === "investor";
+  const [briefBusy, setBriefBusy] = useState(false);
+  const [briefText, setBriefText] = useState("");
+  const [briefResult, setBriefResult] = useState<{ ok: boolean; filled: string[]; missing: string[]; note: string } | null>(null);
+  const BRIEF_LABELS: Record<string, string> = { product_name: "название", product_description: "что продаёт", country: "страна", region: "город", business_type: "тип бизнеса", product_type: "отрасль", localization: "рынок", research_goals: "цели", offering_type: "тип предложения", offering_sub_type: "как продаёте", price_segment: "ценовой сегмент", capacity_limit: "пропускная способность", capacity_value: "мощность (число)", purchase_frequency_per_month: "частота покупки", planned_customers_value: "число клиентов", planned_customers_period: "период клиентов", planned_avg_check: "средний чек", target_audience_description: "целевая аудитория", competitors: "конкуренты" };
+  const BRIEF_REQUIRED = ["product_name", "product_description", "business_type", "product_type", "localization", "country", "offering_type", "research_goals"];
+  const briefOptions = () => {
+    const pick = (arr: { value: string; label: string }[]) => arr.map(({ value, label }) => ({ value, label }));
+    return {
+      product_type: pick(productTypeOptions), business_type: pick(businessTypeOptions), localization: pick(localizationOptions),
+      offering_type: pick(offeringTypeOptions), offering_sub_type: pick(Object.values(offeringSubTypeOptions).flat()),
+      price_segment: pick(priceSegmentOptions), capacity_limit: pick(capacityLimitOptions),
+      planned_customers_period: [{ value: "day", label: "в день" }, { value: "month", label: "в месяц" }, { value: "year", label: "в год" }], research_goals: pick(researchGoalOptions),
+    };
+  };
+  const applyBrief = async (file: File | null) => {
+    setBriefBusy(true);
+    setBriefResult(null);
+    try {
+      let body: Record<string, unknown> = { options: briefOptions() };
+      if (file) {
+        const b64 = await new Promise<string>((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(String(r.result).split(",")[1] || "");
+          r.onerror = () => reject(r.error);
+          r.readAsDataURL(file);
+        });
+        body = { ...body, filename: file.name, content_b64: b64 };
+      } else {
+        body = { ...body, text: briefText };
+      }
+      const resp = await fetch(`${API_BASE}/api/v1/research/brief/parse`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        setBriefResult({ ok: false, filled: [], missing: [], note: data?.detail?.error_ru || `Ошибка разбора брифа: HTTP ${resp.status}` });
+        return;
+      }
+      if (!data.looks_like_brief) {
+        setBriefResult({ ok: false, filled: [], missing: [], note: "Текст не похож на бриф бизнеса — поля формы не изменены." });
+        return;
+      }
+      const f = (data.fields || {}) as Record<string, any>;
+      const s = (v: unknown) => (v === undefined || v === null ? undefined : String(v));
+      setFormData((prev) => ({
+        ...prev,
+        ...(f.product_name ? { productName: f.product_name } : {}),
+        ...(f.product_description ? { productDescription: f.product_description } : {}),
+        ...(f.country ? { country: f.country } : {}),
+        ...(f.region ? { region: f.region } : {}),
+        ...(f.business_type ? { businessTypes: [f.business_type as BusinessType] } : {}),
+        ...(f.product_type ? { productTypes: [f.product_type as ProductType] } : {}),
+        ...(f.localization ? { localization: f.localization as Localization } : {}),
+        ...(Array.isArray(f.research_goals) && f.research_goals.length ? { researchGoals: f.research_goals as ResearchGoal[] } : {}),
+        ...(f.offering_type ? { offeringType: f.offering_type as OfferingType } : {}),
+        ...(f.offering_sub_type ? { offeringSubType: f.offering_sub_type as OfferingSubType } : {}),
+        ...(f.price_segment ? { priceSegment: f.price_segment as PriceSegment } : {}),
+        ...(f.capacity_limit ? { capacityLimit: f.capacity_limit } : {}),
+        ...(f.capacity_value !== undefined ? { capacityValue: s(f.capacity_value) as string } : {}),
+        ...(f.purchase_frequency_per_month !== undefined ? { purchaseFrequency: s(f.purchase_frequency_per_month) as string } : {}),
+        ...(f.planned_customers_value !== undefined ? { plannedCustomersFirstYear: s(f.planned_customers_value) as string,
+            plannedCustomersPeriod: s(f.planned_customers_period) || prev.plannedCustomersPeriod } : {}),
+        ...(f.planned_avg_check !== undefined ? { plannedAvgCheck: s(f.planned_avg_check) as string } : {}),
+        ...(f.target_audience_description ? { targetAudience: f.target_audience_description } : {}),
+        ...(Array.isArray(f.competitors) && f.competitors.length ? { competitors: f.competitors.join(", ") } : {}),
+      }));
+      setBriefResult({
+        ok: true,
+        filled: Object.keys(f).map((k) => BRIEF_LABELS[k] || k),
+        missing: BRIEF_REQUIRED.filter((k) => !(k in f)).map((k) => BRIEF_LABELS[k] || k),
+        note: Array.isArray(data.disagreed) && data.disagreed.length ? "Часть ответов брифа неоднозначна — эти поля оставлены пустыми." : "",
+      });
+    } catch {
+      setBriefResult({ ok: false, filled: [], missing: [], note: "Разбор брифа сейчас недоступен — заполните поля вручную." });
+    } finally {
+      setBriefBusy(false);
+    }
+  };
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -2854,6 +2929,55 @@ export default function MarketResearchPage() {
                 style={{ border: 0, padding: 0, margin: 0, minWidth: 0, opacity: formLocked ? 0.55 : 1 }}>
               {/* Поля формы скрываются во время исследования — показываются снова при паузе */}
               {(!isSubmitting || isResearchPaused) && (<>
+              {/* [16.12 · владелец] для кого исследование — первым; при профессиональном подходе — бриф клиента (скачать / загрузить) */}
+              <div className={styles.section}>
+                <h3>Для кого это исследование? (необязательно)</h3>
+                <div className={styles.buttonGroup}>
+                  {requesterRoleOptions.map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      className={formData.requesterRole === option.value ? styles.buttonActive : styles.button}
+                      onClick={() => setFormData((prev) => ({ ...prev, requesterRole: prev.requesterRole === option.value ? "" : option.value }))}
+                    >
+                      {formData.requesterRole === option.value && <FiCheck style={{ marginRight: "0.5rem" }} />}
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+                <span style={{ color: "#64748b", fontSize: "0.85rem" }}>Помогает нам понять, кому нужен сервис. На отчёт не влияет.</span>
+                {isProRole && (
+                  <div style={{ marginTop: "0.9rem", padding: "0.9rem 1rem", border: "1px solid #cbd5e1", borderRadius: "8px", background: "#f8fafc" }}>
+                    <strong>Бриф клиента</strong>
+                    <p style={{ margin: "0.35rem 0 0.6rem", fontSize: "0.9rem", color: "#475569" }}>Скачайте шаблон, заполните его вместе с клиентом и загрузите — ответы перенесутся в поля формы ниже. Проверьте их перед запуском. Файл не сохраняется.</p>
+                    <div className={styles.buttonGroup}>
+                      <a className={styles.button} href="/briefs/market-research-brief-ru.docx" download style={{ textDecoration: "none" }}>
+                        <FiDownload style={{ marginRight: "0.5rem" }} />Скачать шаблон брифа (Word)
+                      </a>
+                      <label className={styles.button} style={{ cursor: briefBusy ? "wait" : "pointer" }}>
+                        <FiUpload style={{ marginRight: "0.5rem" }} />{briefBusy ? "Разбираем бриф…" : "Загрузить бриф (.docx, .txt)"}
+                        <input type="file" accept=".docx,.txt,.md" hidden disabled={briefBusy}
+                          onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) void applyBrief(file); }} />
+                      </label>
+                    </div>
+                    <textarea className={styles.textarea} rows={3} value={briefText} onChange={(e) => setBriefText(e.target.value)}
+                      placeholder="…или вставьте сюда текст брифа" style={{ marginTop: "0.6rem" }} />
+                    <button type="button" className={styles.button} disabled={briefBusy || briefText.trim().length < 40}
+                      onClick={() => void applyBrief(null)} style={{ marginTop: "0.4rem" }}>
+                      Заполнить форму из текста
+                    </button>
+                    {briefResult && (
+                      <div style={{ marginTop: "0.6rem", fontSize: "0.9rem", color: briefResult.ok ? "#166534" : "#b45309" }}>
+                        {briefResult.ok && briefResult.filled.length > 0 && (<div>Из брифа заполнено: {briefResult.filled.join(", ")}.</div>)}
+                        {briefResult.ok && briefResult.missing.length > 0 && (
+                          <div style={{ color: "#b45309" }}>Не нашлось в брифе (заполните вручную): {briefResult.missing.join(", ")}.</div>)}
+                        {briefResult.note && <div>{briefResult.note}</div>}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
               <div className={styles.section}>
                 <h3>Базовая информация</h3>
                 <div className={styles.formGroup}>
@@ -3091,25 +3215,6 @@ export default function MarketResearchPage() {
                 {submitAttempted && formData.researchGoals.length === 0 && (
                   <span style={fieldErrorTextStyle}>Выберите хотя бы один вариант</span>
                 )}
-              </div>
-
-              {/* [16.12 · владелец «да А»] для кого исследование — повторный клик снимает выбор */}
-              <div className={styles.section}>
-                <h3>Для кого это исследование? (необязательно)</h3>
-                <div className={styles.buttonGroup}>
-                  {requesterRoleOptions.map((option) => (
-                    <button
-                      key={option.value}
-                      type="button"
-                      className={formData.requesterRole === option.value ? styles.buttonActive : styles.button}
-                      onClick={() => setFormData((prev) => ({ ...prev, requesterRole: prev.requesterRole === option.value ? "" : option.value }))}
-                    >
-                      {formData.requesterRole === option.value && <FiCheck style={{ marginRight: "0.5rem" }} />}
-                      {option.label}
-                    </button>
-                  ))}
-                </div>
-                <span style={{ color: "#64748b", fontSize: "0.85rem" }}>Помогает нам понять, кому нужен сервис. На отчёт не влияет.</span>
               </div>
 
               {/* === ТИП ПРЕДЛОЖЕНИЯ === */}
