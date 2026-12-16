@@ -218,6 +218,8 @@ type ResearchGoal =
   | "brand_awareness";
 type Localization = "local" | "global";
 
+type RequesterRole = "" | "self" | "client" | "investor" | "study";
+
 interface FormData {
   productName: string;
   productDescription: string;
@@ -238,6 +240,7 @@ interface FormData {
   plannedCustomersFirstYear: string;
   plannedCustomersPeriod: string; // [07.11] day | month | year
   plannedAvgCheck: string;
+  requesterRole: RequesterRole;
   // Ось «чем ограничена пропускная способность» — определяет СПОСОБ СЧЁТА ёмкости, а не только число.
   capacityLimit: string;
   capacityValue: string;
@@ -554,6 +557,7 @@ export default function MarketResearchPage() {
     plannedCustomersFirstYear: "",
     plannedCustomersPeriod: "",
     plannedAvgCheck: "",
+    requesterRole: "",
     capacityLimit: "",
     capacityValue: "",
     purchaseFrequency: "",
@@ -1113,6 +1117,14 @@ export default function MarketResearchPage() {
     { value: "global" as Localization, label: "Global market" },
   ];
 
+  // [16.12 · владелец «да А» — режим профессионала, шаг 1] для кого исследование (план 19.11: замерить долю профессионалов)
+  const requesterRoleOptions: { value: Exclude<RequesterRole, "">; label: string }[] = [
+    { value: "self", label: "For my own business" },
+    { value: "client", label: "For a client (I am a marketer or consultant)" },
+    { value: "investor", label: "For an investor or a bank" },
+    { value: "study", label: "For studies" },
+  ];
+
   const researchGoalOptions = [
     { value: "market_entry" as ResearchGoal, label: "Market entry" },
     {
@@ -1289,6 +1301,8 @@ export default function MarketResearchPage() {
       ...(/^[1-9][0-9]{0,6}$/.test(formData.plannedAvgCheck.trim())
         ? { planned_avg_check: parseInt(formData.plannedAvgCheck.trim(), 10) }
         : {}),
+      // [16.12 · владелец «да А»] для кого исследование — замер доли профессионалов (план 19.11, шаг 2); в отчёте не меняет ничего
+      ...(formData.requesterRole ? { requester_role: formData.requesterRole } : {}),
       // Optional extras
       ...(formData.targetAudience ? { target_audience_description: formData.targetAudience } : {}),
       ...(competitorsList && competitorsList.length > 0 ? { competitors: competitorsList } : {}),
@@ -2595,6 +2609,9 @@ export default function MarketResearchPage() {
                 ["Business type", formData.businessTypes.join(", ")],
                 ["Industry", industry],
                 ["Goals", goals],
+                ...(formData.requesterRole
+                  ? [["For whom", requesterRoleOptions.find((o) => o.value === formData.requesterRole)?.label || formData.requesterRole] as [string, string]]
+                  : []),
               ];
               if (formData.priceSegment) {
                 summaryRows.push(["Segment", priceSegmentOptions.find((o) => o.value === formData.priceSegment)?.label || formData.priceSegment]);
@@ -2922,6 +2939,25 @@ export default function MarketResearchPage() {
                 {submitAttempted && formData.researchGoals.length === 0 && (
                   <span style={fieldErrorTextStyle}>Select at least one option</span>
                 )}
+              </div>
+
+              {/* [16.12 · владелец «да А»] для кого исследование — повторный клик снимает выбор */}
+              <div className={styles.section}>
+                <h3>Who is this research for? (optional)</h3>
+                <div className={styles.buttonGroup}>
+                  {requesterRoleOptions.map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      className={formData.requesterRole === option.value ? styles.buttonActive : styles.button}
+                      onClick={() => setFormData((prev) => ({ ...prev, requesterRole: prev.requesterRole === option.value ? "" : option.value }))}
+                    >
+                      {formData.requesterRole === option.value && <FiCheck style={{ marginRight: "0.5rem" }} />}
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+                <span style={{ color: "#64748b", fontSize: "0.85rem" }}>Helps us understand who needs the service. It does not change the report.</span>
               </div>
 
               {/* === ТИП ПРЕДЛОЖЕНИЯ === */}
