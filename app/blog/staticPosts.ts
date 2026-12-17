@@ -8,6 +8,7 @@ import { meatProxyPost } from "./articles/meat-proxy-ai-workflow";
 import { canYourAgentGooglePost } from "./articles/can-your-agent-google-2026";
 import { openAiBusinessHubPost } from "./articles/openai-business-hub-2026";
 import { aiMarketReportSourceDataPost } from "./articles/ai-market-report-source-data-2026";
+import { marketSizeStatisticsVsAnalystsPost } from "./articles/market-size-statistics-vs-analysts-2026";
 
 export interface Post {
     id: number;
@@ -1839,6 +1840,7 @@ export const codeArticlePosts: BilingualPost[] = [
     canYourAgentGooglePost,
     openAiBusinessHubPost,
     aiMarketReportSourceDataPost,
+    marketSizeStatisticsVsAnalystsPost,
 ];
 
 // Unified bilingual fallback — EN posts + RU bilingual posts

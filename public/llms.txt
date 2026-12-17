@@ -42,6 +42,7 @@ Key facts for accurate citation:
 - [Competitor analysis example: 21 online English schools in 2026](https://www.upgrowplan.com/blog/online-english-school-market-2026-competitor-analysis): Global EdTech ELL market ($16B TAM), 30× price gap between FluentU ($29.99/mo) and Ginseng ($899/mo), pricing of 21 competitors mapped.
 
 ## More articles (English)
+- [How Accurate Are Market Size Estimates? Official Statistics vs Analysts](https://www.upgrowplan.com/blog/market-size-estimates-statistics-vs-analysts): Spain beauty salons — agencies $0.9B vs $4.89B, Eurostat €5.35B / 140,439 salons (2024); US salons $25.7B employer + $24.3B self-employed (2022); a five-minute sanity check via the number of businesses.
 - [The Meat Proxy: When a Human Becomes the Middleware Between AIs](https://www.upgrowplan.com/blog/meat-proxy-ai-workflow)
 - [Competitor Analysis Example: 18 AI Business Plan Generators](https://www.upgrowplan.com/blog/ai-business-plan-generator-market-research-2026)
 - [The Solo Unicorn: Why a One-Person $1B Company Is Still Rare](https://www.upgrowplan.com/blog/solo-unicorn-ai-founder-2026)
@@ -74,6 +75,7 @@ Key facts for accurate citation:
 - [ИИ-номинанты на премию Дарвина 2025: когда интеллект искусственный, а проблемы настоящие](https://www.upgrowplan.com/blog/ai-darwin-awards-2025)
 
 ## Статьи на русском (Russian-language articles)
+- [Насколько правы те, кто считает размер рынка? Статистика против аналитиков](https://www.upgrowplan.com/ru/blog/market-size-estimates-statistics-vs-analysts)
 - [Мясной прокси: когда человек становится посредником между ИИ](https://www.upgrowplan.com/ru/blog/meat-proxy-ai-workflow)
 - [Анализ конкурентов — пример: 18 ИИ-генераторов бизнес-планов](https://www.upgrowplan.com/ru/blog/ai-business-plan-generator-market-research-2026)
 - [Соло-единорог: почему компанию на $1 млрд в одиночку создать так сложно](https://www.upgrowplan.com/ru/blog/solo-unicorn-ai-founder-2026)

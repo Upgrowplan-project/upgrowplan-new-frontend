@@ -225,7 +225,7 @@
   <!-- Blog listing -->
   <url>
     <loc>https://www.upgrowplan.com/blog</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.upgrowplan.com/blog"/>
@@ -234,7 +234,7 @@
   </url>
   <url>
     <loc>https://www.upgrowplan.com/ru/blog</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.upgrowplan.com/blog"/>
