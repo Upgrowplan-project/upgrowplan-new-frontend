@@ -1113,7 +1113,7 @@ export default function MarketResearchPage() {
   // [16.12 · владелец «да А» — режим профессионала, шаг 1] для кого исследование (план 19.11: замерить долю профессионалов)
   const requesterRoleOptions: { value: Exclude<RequesterRole, "">; label: string }[] = [
     { value: "self", label: "For my own business" },
-    { value: "client", label: "For a client (I am a marketer or consultant)" },
+    { value: "client", label: "For a client (I am a marketer, consultant or economist)" },
     { value: "investor", label: "For an investor or a bank" },
     { value: "study", label: "For studies" },
   ];
@@ -1141,7 +1141,10 @@ export default function MarketResearchPage() {
 
   // [16.12 · владелец «пользователь отмечает (для кого), при профессиональном подходе — скачать / загрузить бриф»] бриф клиента →
   // поля формы (MRS /research/brief/parse: два прочтения модели, в форму — совпавшее и только из вариантов этой формы); файл не хранится
-  const isProRole = formData.requesterRole === "client" || formData.requesterRole === "investor";
+  // [17.12 · владелец «опция брифа для банка / инвестора — правильно?»] только «для клиента»: владелец, готовящий бумаги для банка,
+  // заполняет форму о своём бизнесе; экономист, делающий ТЭО для клиента, — «для клиента»
+  const isProRole = formData.requesterRole === "client";
+  const [briefPasteOpen, setBriefPasteOpen] = useState(false);
   const [briefBusy, setBriefBusy] = useState(false);
   const [briefText, setBriefText] = useState("");
   const [briefResult, setBriefResult] = useState<{ ok: boolean; filled: string[]; missing: string[]; note: string } | null>(null);
@@ -1291,6 +1294,7 @@ export default function MarketResearchPage() {
     if (formData.businessTypes.length === 0) missing.push({ key: "businessTypes", label: "Business type" });
     if (formData.productTypes.length === 0) missing.push({ key: "productTypes", label: "Product or service type" });
     if (!formData.localization) missing.push({ key: "localization", label: "Market localization" });
+    if (!formData.requesterRole) missing.push({ key: "requesterRole", label: "Who the research is for" });
     if (formData.researchGoals.length === 0) missing.push({ key: "researchGoals", label: "Research goals" });
     // Offering type + sub-type are REQUIRED — they carry the price-unit signal (subscription / one-off /
     // hourly) that routes pricing acquisition (and the planmaster financial model) from real user input.
@@ -2779,8 +2783,8 @@ export default function MarketResearchPage() {
               {(!isSubmitting || isResearchPaused) && (<>
               {/* [16.12 · владелец] для кого исследование — первым; при профессиональном подходе — бриф клиента (скачать / загрузить) */}
               <div className={styles.section}>
-                <h3>Who is this research for? (optional)</h3>
-                <div className={styles.buttonGroup}>
+                <h3>Who is this research for? *</h3>
+                <div className={styles.buttonGroup} style={requiredFieldStyle(!formData.requesterRole)}>
                   {requesterRoleOptions.map((option) => (
                     <button
                       key={option.value}
@@ -2793,7 +2797,10 @@ export default function MarketResearchPage() {
                     </button>
                   ))}
                 </div>
-                <span style={{ color: "#64748b", fontSize: "0.85rem" }}>Helps us understand who needs the service. It does not change the report.</span>
+                <span style={{ color: "#64748b", fontSize: "0.85rem" }}>For client work, a brief opens: a template for the meeting and uploading the answers into the form.</span>
+                {submitAttempted && !formData.requesterRole && (
+                  <span style={fieldErrorTextStyle}> Choose an option</span>
+                )}
                 {isProRole && (
                   <div style={{ marginTop: "0.9rem", padding: "0.9rem 1rem", border: "1px solid #cbd5e1", borderRadius: "8px", background: "#f8fafc" }}>
                     <strong>Client brief</strong>
@@ -2808,12 +2815,25 @@ export default function MarketResearchPage() {
                           onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) void applyBrief(file); }} />
                       </label>
                     </div>
-                    <textarea className={styles.textarea} rows={3} value={briefText} onChange={(e) => setBriefText(e.target.value)}
-                      placeholder="…or paste the brief text here" style={{ marginTop: "0.6rem" }} />
-                    <button type="button" className={styles.button} disabled={briefBusy || briefText.trim().length < 40}
-                      onClick={() => void applyBrief(null)} style={{ marginTop: "0.4rem" }}>
-                      Fill the form from the text
+                    <div style={{ marginTop: "0.5rem", fontSize: "0.85rem", color: "#64748b" }}>The brief is optional — you can fill in the fields below manually.</div>
+                    <button type="button" onClick={() => setBriefPasteOpen((v) => !v)}
+                      style={{ marginTop: "0.5rem", background: "none", border: 0, padding: 0, color: "#0785f6", cursor: "pointer",
+                        fontSize: "0.9rem", textDecoration: "underline" }}>
+                      {briefPasteOpen ? "Hide the text field" : "Your own brief in another format? Paste its text"}
                     </button>
+                    {briefPasteOpen && (
+                      <div style={{ marginTop: "0.5rem" }}>
+                        <textarea className={styles.textarea} rows={5} value={briefText} onChange={(e) => setBriefText(e.target.value)}
+                          placeholder="Paste the brief text, meeting notes or the client's email"
+                          style={{ width: "100%", boxSizing: "border-box" }} />
+                        <div style={{ marginTop: "0.4rem" }}>
+                          <button type="button" className={styles.button} disabled={briefBusy || briefText.trim().length < 40}
+                            onClick={() => void applyBrief(null)}>
+                            {briefBusy ? "Reading the brief…" : "Fill the form from the text"}
+                          </button>
+                        </div>
+                      </div>
+                    )}
                     {briefResult && (
                       <div style={{ marginTop: "0.6rem", fontSize: "0.9rem", color: briefResult.ok ? "#166534" : "#b45309" }}>
                         {briefResult.ok && briefResult.filled.length > 0 && (<div>Filled from the brief: {briefResult.filled.join(", ")}.</div>)}
