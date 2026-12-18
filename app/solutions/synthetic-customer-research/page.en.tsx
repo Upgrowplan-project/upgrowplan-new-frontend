@@ -22,11 +22,11 @@ const faqs = [
   },
   {
     q: "Can I test pricing sensitivity?",
-    a: "Yes. Configure panels to test willingness-to-pay at different price points — simulating Van Westendorp or conjoint-style analysis without the logistics of a real survey.",
+    a: "Yes, as a comparison. Show the panel 3–5 price variants and the report shows which price is perceived better and why. This is a direction, not an exact price: a synthetic panel does not determine a price threshold — that requires a survey of real people.",
   },
   {
     q: "What types of research can I run?",
-    a: "Concept testing, product-market fit, pricing sensitivity, brand perception, ad copy testing, and UX feedback — with a configurable panel of 5 to 50+ AI personas.",
+    a: "Concept testing, product-market fit, price-variant comparison, brand perception, ad copy testing, and UX feedback — with a configurable panel of 5 to 50+ AI personas.",
   },
   {
     q: "How do I get started?",
@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     q: "How do I validate a business idea without real surveys?",
-    a: "Use synthetic respondents. Configure an AI panel matching your target audience — age, income, lifestyle — describe your concept, and receive purchase intent score, top objections, and pricing insights in 15 minutes. No recruiting, no scheduling costs.",
+    a: "Use synthetic respondents. Configure an AI panel matching your target audience — age, income, lifestyle — describe your concept, and receive purchase intent score, top objections, and a comparison of price variants in 15 minutes. No recruiting, no scheduling costs.",
   },
   {
     q: "What is the fastest way to test a business idea before launch?",
@@ -61,7 +61,7 @@ const steps = [
   {
     num: "04",
     title: "Receive a structured insight report",
-    text: "Analysed output: purchase intent, top objections, price threshold, product strengths and weaknesses.",
+    text: "Analysed output: purchase intent, top objections, which price variant is perceived better, product strengths and weaknesses.",
   },
 ];
 
@@ -76,7 +76,7 @@ const comparison = [
 
 const useCases = [
   { icon: "💡", title: "Startups", text: "Validate whether the market needs your product before raising investment or building an MVP." },
-  { icon: "💰", title: "Pricing", text: "Find the optimal price point — test 3–5 variants across different audience segments." },
+  { icon: "💰", title: "Pricing", text: "Compare 3–5 price variants across audience segments: which one is perceived better (a direction, not an exact price)." },
   { icon: "📣", title: "Marketing", text: "Test headlines, offers, and ad copy before launching a campaign." },
   { icon: "🏪", title: "New market", text: "Gauge demand in a new city or country without a physical market entry." },
 ];
@@ -184,10 +184,10 @@ export default function SyntheticCustomerResearchEn() {
               A <strong>synthetic respondent</strong> is an AI persona with a detailed profile: age, income, profession, values, buying habits, risk tolerance. Not an avatar or template — a behavioural model of a real person built from market data.
             </p>
             <p style={{ fontSize: "1.1rem", color: "#171717", lineHeight: 1.7, marginBottom: "1rem", fontFamily: FONT }}>
-              When you test a product, these personas react the way a real buyer from your target audience would. They ask questions, express doubts, and name the price they are willing to pay.
+              When you test a product, these personas react the way a real buyer from your target audience would. They ask questions, express doubts, and react to different price options.
             </p>
             <p style={{ fontSize: "1.1rem", color: "#171717", lineHeight: 1.7, fontFamily: FONT }}>
-              For early-stage validation, offer testing, or pricing strategy — synthetic respondents give you a reliable signal in 15 minutes instead of 3 weeks.
+              For early-stage validation, offer testing, or comparing price options — synthetic respondents give you a reliable signal in 15 minutes instead of 3 weeks.
             </p>
           </div>
         </section>

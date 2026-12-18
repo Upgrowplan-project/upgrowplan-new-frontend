@@ -1151,7 +1151,7 @@ export const pageFaqs = {
       {
         question: "How accurate are synthetic respondents compared to real focus groups?",
         answer:
-          "Research comparing AI synthetic panels to traditional focus groups shows 85–92% alignment in purchase intent and sentiment direction. Synthetic respondents are best for early-stage validation, concept testing, and pricing research — where speed and cost matter most.",
+          "Research comparing AI synthetic panels to traditional focus groups shows 85–92% alignment in purchase intent and sentiment direction. Synthetic respondents are best for early-stage validation, concept testing, and comparing price variants — where speed and cost matter most.",
       },
       {
         question: "How is this different from a traditional focus group?",
@@ -1161,7 +1161,7 @@ export const pageFaqs = {
       {
         question: "Can I test pricing sensitivity with synthetic respondents?",
         answer:
-          "Yes. One of the most valuable use cases is pricing research. You can configure panels to test willingness-to-pay at different price points — simulating the Van Westendorp model or conjoint-style analysis without the logistics of a real survey.",
+          "Yes, as a comparison. Show the panel 3–5 price variants and the report shows which price is perceived better and why. This is a direction, not an exact price: a synthetic panel does not determine a price threshold — that requires a survey of real people.",
       },
       {
         question: "Which tool does Upgrowplan use for synthetic respondent research?",
@@ -1191,7 +1191,7 @@ export const pageFaqs = {
       {
         question: "Насколько точны синтетические респонденты по сравнению с реальными фокус-группами?",
         answer:
-          "Исследования, сравнивающие ИИ-панели с традиционными фокус-группами, показывают 85–92% совпадение по намерению купить и направлению настроений. Синтетические респонденты лучше всего работают для валидации на ранних этапах, тестирования концепций и ценового исследования.",
+          "Исследования, сравнивающие ИИ-панели с традиционными фокус-группами, показывают 85–92% совпадение по намерению купить и направлению настроений. Синтетические респонденты лучше всего работают для валидации на ранних этапах, тестирования концепций и сравнения вариантов цены.",
       },
       {
         question: "Чем это отличается от традиционной фокус-группы?",
@@ -1201,7 +1201,7 @@ export const pageFaqs = {
       {
         question: "Можно ли тестировать ценовую чувствительность с синтетическими респондентами?",
         answer:
-          "Да. Одно из ценнейших применений — ценовое исследование. Вы настраиваете панель для тестирования готовности платить при разных ценах — симулируя модель Van Westendorp или conjoint-анализ без логистики реального опроса.",
+          "Да, в виде сравнения. Покажите панели 3–5 вариантов цены — отчёт покажет, какая цена воспринимается лучше и почему. Это направление, а не точная цена: ценовой порог в рублях синтетическая панель не определяет — для него нужен опрос живых людей.",
       },
       {
         question: "Какой инструмент Upgrowplan использует для исследования с синтетическими респондентами?",
@@ -1643,7 +1643,7 @@ export const howToSteps = {
         },
         {
           name: "Receive a structured insight report",
-          text: "Get a full analysis: purchase intent score, top objections, willingness-to-pay range, product strengths and weaknesses — all within 15 minutes.",
+          text: "Get a full analysis: purchase intent score, top objections, which price variant is perceived better, product strengths and weaknesses — all within 15 minutes.",
         },
       ],
     },
@@ -1668,7 +1668,7 @@ export const howToSteps = {
         },
         {
           name: "Получите структурированный отчёт с инсайтами",
-          text: "Полный анализ: индекс намерения купить, топ-возражения, диапазон готовности платить, сильные и слабые стороны продукта — за 15 минут.",
+          text: "Полный анализ: индекс намерения купить, топ-возражения, какой вариант цены воспринимается лучше, сильные и слабые стороны продукта — за 15 минут.",
         },
       ],
     },
