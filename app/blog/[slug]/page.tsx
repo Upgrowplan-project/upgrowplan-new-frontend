@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { BLOG_SLUG_REDIRECTS, getBlogPostBySlug, getCanonicalBlogPosts } from "../getBlogPosts";
 import { categoryLabel } from "../categories";
 import { JsonLd } from "@/components/JsonLd";
@@ -66,7 +66,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params }: Props) {
   const canonicalSlug = BLOG_SLUG_REDIRECTS[params.slug];
   if (canonicalSlug) {
-    redirect(`/blog/${canonicalSlug}`);
+    permanentRedirect(`/blog/${canonicalSlug}`);
   }
   const post = await getBlogPostBySlug(params.slug);
   if (!post) notFound();

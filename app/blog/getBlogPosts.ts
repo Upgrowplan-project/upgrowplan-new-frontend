@@ -17,6 +17,9 @@ export const BLOG_SLUG_REDIRECTS: Record<string, string> = {
   "marketing-quotes-founders": "marketing-quotes-drucker-kotler-godin",
   "ecommerce-moved": "ecommerce-moved-tiktok-youtube-instagram",
   "ai-adolescence-risks": "ai-adolescence-risks-amodei",
+  // [19.12.2026 · owner «связать»] the RU half of the pair 214 ↔ 1010 lived at its own address (decision pending since
+  // 03.12): /blog/ai-darwin-awards-2025 showed Russian text and the EN post /ru/blog/…-top-fails showed English
+  "ai-darwin-awards-2025": "ai-darwin-awards-2025-top-fails",
 };
 
 const mirroredLocalePairs: Array<{ enId: number; ruId: number }> = [
@@ -38,6 +41,7 @@ const mirroredLocalePairs: Array<{ enId: number; ruId: number }> = [
 
 const manualLocaleOverrides: Record<number, Partial<BilingualPost>> = {
   1018: {
+    updatedAtEn: "2026-12-19T00:00:00.000Z", // [19.12] English text shown on prod from today (overrides fix)
     titleEn: "TAM, SAM, SOM: How to Catch Fish You Can't Reach",
     descriptionEn:
       "TAM, SAM and SOM explained through a fishing metaphor. Why top-down sizing ('we'll just take 1% of the market') kills your pitch, while a bottom-up estimate earns the trust of investors and banks.",
@@ -89,6 +93,7 @@ Wrapping up. You'll only earn the understanding of an investor or a banker with 
 #methodology`,
   },
   1017: {
+    updatedAtEn: "2026-12-19T00:00:00.000Z", // [19.12] English text shown on prod from today (overrides fix)
     titleEn: "Humans vs. Vibe-Coded Agents: An Obituary for Classic Consulting",
     descriptionEn:
       "What issuing loans and business plans might look like in 2027–2030, when the entrepreneur's AI agent and the bank's AI agent talk to each other directly via API — and why humans are still in the picture at all.",
@@ -358,6 +363,7 @@ The main takeaway: do your consulting with the neural network's later processing
 #methodology #checklist #businessplansections`,
   },
   1006: {
+    updatedAtEn: "2026-12-19T00:00:00.000Z", // [19.12] English text shown on prod from today (overrides fix)
     titleEn: "Anthropic Unveiled Mythos: Its Most Powerful Model for Code and Cybersecurity",
     descriptionEn:
       "Claude Mythos Preview is Anthropic's gated frontier model for coding and agentic work. It reportedly found thousands of vulnerabilities in critical infrastructure and is available only as a restricted research preview.",
@@ -377,6 +383,7 @@ Bottom line:
 AI is getting better at writing code, finding bugs, and running processes without a human in the loop. At the same time, the idea of "let the model handle it on its own" looks less and less safe. With Mythos, Anthropic seems to be saying very loudly: not yet, not now. But they have certainly created a lot of anticipation for a later release.`,
   },
   1007: {
+    updatedAtEn: "2026-12-19T00:00:00.000Z", // [19.12] English text shown on prod from today (overrides fix)
     titleEn: "Elevator Pitch: How to Explain a Startup in 60 Seconds",
     descriptionEn:
       "Sometimes you find yourself in an elevator with an investor and only have one minute. A simple formula helps: who it is for, what problem it solves, what you do, and how you are different.",
@@ -408,6 +415,209 @@ In short, this is a good way to understand whether what you are building is trul
 I recommend everyone try it. Create a 60-second elevator pitch just for yourself. Sometimes it is surprisingly hard to summarize in one minute the thing you have been obsessed with for years.
 
 Take care!`,
+  },
+
+  // ── [19.12.2026 · owner «перевести»] RU versions of the five English-only posts (EN text = Vercel Blob, 19.12).
+  // Until now /ru/blog/<slug> showed the English text with its own canonical — a duplicate for search engines.
+  101: {
+    updatedAtRu: "2026-12-19T00:00:00.000Z",
+    titleRu: "Как написать бизнес-план, который получит финансирование (стандарт UNIDO/EBRD)",
+    descriptionRu:
+      "5 отличий профинансированных планов от отклонённых: сначала резюме, данные о рынке с источниками, осторожный финансовый прогноз, честный слайд о конкурентах и раздел рисков, который вызывает доверие.",
+    metaTitleRu: "Бизнес-план для инвестора: 5 правил (UNIDO/EBRD)",
+    messageRu: `📊 Как написать бизнес-план, который действительно получит финансирование
+
+Большинство бизнес-планов проваливаются не из-за плохой идеи, а потому что документ не говорит на языке инвестора.
+
+Вот что отличает профинансированные планы от отклонённых:
+
+1. Сначала резюме, потом детали
+Инвестор читает первую страницу и решает за 60 секунд. Начните с проблемы, которую вы решаете, вашего решения и размера рынка. Уложитесь в 300 слов.
+
+2. У размера рынка должны быть источники
+«Рынок огромный» ничего не значит. «TAM $4,2 млрд, рост 12% в год (Statista 2024)» — значит. Ссылайтесь на данные.
+
+3. Финансовый прогноз должен быть осторожным
+Рост на 300% в первый год выдаёт неопытность. Покажите базовый, оптимистичный и пессимистичный сценарии. Инвесторы ценят честность.
+
+4. Слайд о конкурентах обязателен
+Если вы пишете «у нас нет конкурентов», вы потеряли доверие. Конкуренты есть у любого бизнеса — прямые, косвенные или привычка клиента ничего не менять.
+
+5. Раздел рисков вызывает доверие
+Признать реальные риски и объяснить, как вы их снизите, — признак зрелости. Инвесторы знают, что риски есть, — скрывая их, вы вредите только себе.
+
+Что мы поняли по 200+ бизнес-планам в 15 странах: структура важна не меньше идеи. Средняя идея с ясным и честным планом выигрывает у блестящей идеи с размытым.
+
+В Upgrowplan PlanMaster AI готовит планы по методологии UNIDO и EBRD — тем же стандартам, которыми пользуются банки развития. Встроенный агент-скептик отмечает нереалистичные допущения до того, как вы отправите документ.`,
+  },
+  102: {
+    updatedAtRu: "2026-12-19T00:00:00.000Z",
+    titleRu: "ИИ-исследование рынка и классическое: в чём реальная разница?",
+    descriptionRu:
+      "Агентство: 3–6 недель и $3 000–20 000 за общий PDF. MarketSense AI: 7–15 минут, живые данные с Google Maps и из реестров, привязка к вашему городу. Когда что выбирать и как сочетать.",
+    metaTitleRu: "ИИ-исследование рынка против агентства: разница",
+    messageRu: `🔍 ИИ-исследование рынка и классическое: в чём реальная разница?
+
+Мы говорили с десятками основателей, которые потратили $5 000–15 000 на отчёты об исследовании рынка — и всё равно не знали своих настоящих конкурентов и реальный размер рынка.
+
+Честное сравнение:
+
+Классическое агентство исследований рынка:
+⏱ срок — 3–6 недель
+💰 стоимость — $3 000–20 000
+📄 PDF на 50–150 страниц, часто с общими отраслевыми данными
+🔄 опирается на вторичные данные из отчётов, вышедших 6–18 месяцев назад
+🌍 общий — редко привязан к вашему городу или нише
+
+ИИ-исследование рынка (MarketSense):
+⏱ срок — 7–15 минут
+💰 малая доля стоимости
+📍 привязка к месту — ваш город, район или узкая ниша
+🔄 живые данные — прямо сейчас из Google Maps, реестров компаний, новостей и агрегаторов
+✅ проверка — несколько ИИ-агентов перепроверяют находки до итогового текста
+
+Что ИИ-исследование делает лучше:
+• карта конкурентов с реальными названиями, адресами и ценами
+• сигналы спроса из реальных поисковых трендов и упоминаний в соцсетях
+• регуляторный контекст для вашей страны и вида бизнеса
+
+Что классическое исследование пока делает лучше:
+• глубинные интервью и фокус-группы
+• доступ к отраслевым экспертам
+• сложные многолетние исследования
+
+Наша рекомендация: используйте ИИ для первого рывка исследования (дни 1–3 проверки идеи), а в классическое исследование вкладывайтесь только по вопросам, на которые ИИ не ответит. Вы сэкономите недели и тысячи долларов — и проверите идею до дорогого исследования.`,
+  },
+  103: {
+    updatedAtRu: "2026-12-19T00:00:00.000Z",
+    titleRu: "5 финансовых ошибок, которые губят стартапы ещё до запуска",
+    descriptionRu:
+      "Выручка с первого дня, забытый оборотный капитал, заниженная стоимость привлечения клиента, один сценарий прогноза, забытые налоги и регуляторные расходы. Всё это можно исправить до встречи с инвесторами.",
+    metaTitleRu: "5 финансовых ошибок стартапа до запуска",
+    messageRu: `💡 5 финансовых ошибок, которые губят стартапы ещё до запуска
+
+Разобрав 300+ финансовых моделей, мы снова и снова видим одни и те же ошибки. Вот пять, которые раз за разом губят в остальном хорошие проекты:
+
+Ошибка 1: выручка с первого дня
+Большинство основателей считают, что начнут продавать в день запуска. На деле привлечение клиентов занимает минимум 2–4 месяца. В модели первые 1–3 месяца выручка должна быть нулевой, а дальше — медленный рост.
+
+Ошибка 2: забытый оборотный капитал
+Заказы есть — отлично. Но произвести нужно до того, как вам заплатят. Разрыв между оплатой поставщикам и деньгами от клиентов может погубить даже прибыльный бизнес. Моделируйте движение денег, а не только прибыль и убытки.
+
+Ошибка 3: заниженная стоимость привлечения клиента (CAC)
+«Будем расти за счёт сарафанного радио». Возможно. Но заложите в модель реалистичную стоимость привлечения клиента. Для большинства B2B SaaS — $150–800, для интернет-магазина — $20–120, для местных услуг — $15–60. Если экономика на одного клиента не сходится при этих цифрах, бизнес-модель нужно пересматривать.
+
+Ошибка 4: только один сценарий
+Один финансовый прогноз — это догадка. В хорошей модели их три: базовый, оптимистичный (выручка ×1,5) и пессимистичный (выручка ×0,6, расходы ×1,3). Если пессимистичный сценарий убивает компанию на 4-м месяце, нужен больший запас денег или более дешёвая структура расходов.
+
+Ошибка 5: забытые налоги и регуляторные расходы
+НДС, налоги на зарплату, лицензии — в зависимости от страны они добавляют 15–35% к реальным операционным расходам. Наш бесплатный инструмент FinPilot Free сам применяет правильные ставки налогов для России, Израиля и других поддерживаемых стран.
+
+Хорошая новость: всё это можно исправить до встречи с инвесторами. Поймать ошибку в модели намного дешевле, чем обнаружить её на рынке.`,
+  },
+  104: {
+    updatedAtRu: "2026-12-19T00:00:00.000Z",
+    titleRu: "Что такое виртуальная фокус-группа и почему синтетические респонденты вытесняют классические исследования",
+    descriptionRu:
+      "Классическая фокус-группа: $3 000–8 000, четыре недели, 10 мнений. Synth Focus Lab: 5–50+ ИИ-персон, проверка чувствительности к цене, рекламных текстов и концепций продукта за минуты.",
+    metaTitleRu: "Виртуальная фокус-группа: синтетические респонденты",
+    messageRu: `🎯 Что такое виртуальная фокус-группа и почему она вытесняет классические исследования
+
+Раньше фокус-группа занимала 3–4 недели:
+• набрать 8–12 участников ($50–200 каждому)
+• арендовать помещение
+• нанять модератора
+• разобрать качественные данные
+
+Итого: $3 000–8 000, четыре недели — и всего 10 мнений.
+
+Виртуальные фокус-группы с синтетическими респондентами полностью меняют эту арифметику.
+
+Как это работает:
+Вы описываете целевую аудиторию: возраст 28–35, большой город, доход семьи от $60 тыс., интерес к фитнесу. ИИ создаёт панель синтетических персон — у каждой устойчивые демографические данные, привычки трат, образ жизни и манера общения, построенные на моделях данных о населении.
+
+Вы проводите тест: показываете концепцию продукта, рекламный текст, страницу с ценами или сценарий интерфейса. Персоны отвечают независимо, спорят друг с другом и находят возражения, о которых вы не подумали.
+
+Для чего это подходит:
+✅ проверка концепции продукта до разработки
+✅ проверка чувствительности к цене ($49 в месяц, $79 или $99)
+✅ сравнение рекламных текстов без запуска настоящей рекламы
+✅ понимание, почему целевой клиент скажет «нет»
+
+Чего это не заменяет:
+❌ эмоциональных нюансов и языка тела
+❌ узких аудиторий с очень специфическим жизненным опытом
+❌ юридических исследований, где нужно согласие реальных людей
+
+Наш Synth Focus Lab позволяет собрать панель из 5–50+ респондентов. Одну и ту же концепцию можно параллельно проверить на нескольких демографических профилях — с классическим исследованием это невозможно при любом разумном бюджете.
+
+Что мы постоянно слышим от продуктовых команд: «Мы думали, что знаем, чего хотят клиенты. Синтетическая панель показала, что мы ошиблись с ценой. Мы изменили её до запуска, и конверсия оказалась на 40% выше прогноза».`,
+  },
+  105: {
+    updatedAtRu: "2026-12-19T00:00:00.000Z",
+    titleRu: "Мониторинг конкурентов: от Google Alerts к ИИ-аналитике",
+    descriptionRu:
+      "Уровень 1: Google Alerts (всегда отстаёт на 2 недели). Уровень 2: таблицы, 8 часов в неделю. Уровень 3 (Business Pulse): ежедневный ИИ-мониторинг, оценка важности сигналов, сводки и анализ вакансий конкурентов.",
+    metaTitleRu: "Мониторинг конкурентов: от Google Alerts к ИИ",
+    messageRu: `📡 Мониторинг конкурентов: от Google Alerts к ИИ-аналитике
+
+Google Alerts бесплатен. А ещё он присылает сырой список ссылок без контекста, без приоритетов и с задержкой 24–72 часа. Если конкурент снизил цены или выпустил новый продукт, вы узнаёте об этом, когда клиент упомянет это на встрече.
+
+Как на самом деле устроена профессиональная конкурентная разведка:
+
+Уровень 1 — базовый (так делает большинство компаний)
+• Google Alerts на упоминания бренда
+• ручная проверка сайтов раз в месяц
+• изредка — лента LinkedIn
+
+Результат: вы всегда отстаёте на 2–4 недели
+
+Уровень 2 — системный
+• еженедельные снимки сайтов конкурентов
+• таблицы с ценами (обновляются вручную)
+• RSS-ленты отраслевых новостей
+
+Результат: 6–8 часов работы аналитика в неделю, и всё равно в основном с опозданием
+
+Уровень 3 — с ИИ (подход Business Pulse)
+• ежедневный автоматический мониторинг сайтов конкурентов, страниц с ценами, соцсетей, новостей и вакансий
+• оценка ИИ: каждый сигнал получает балл важности для бизнеса (изменение цены — высокий, новый пост в блоге — низкий)
+• структурированная сводка: «Конкурент X во вторник снизил цену корпоративного тарифа на 15%. Это второе снижение за 6 месяцев. Контекст: в декабре они привлекли $8 млн».
+• настраиваемые оповещения: еженедельные отчёты в PDF, мгновенные уведомления в Telegram о важных сигналах, ежемесячные обзоры трендов
+
+Почему важны вакансии: если конкурент начал нанимать 5 инженеров для «интеграции платежей», скорее всего, через 3–6 месяцев он запустит биллинг. Это уже аналитика, а не просто информация.
+
+Разница между информацией и аналитикой — в анализе. ИИ-мониторинг конкурентов не просто собирает данные, он объясняет, что они значат для вашего бизнеса.`,
+  },
+
+  // ── [19.12.2026 · owner «Б. сниппеты»] Titles for search results. Google (GSC 30 d, 19.12): these pages sit on page 1
+  // with 0–1 clicks; their titles were 67–76 chars, cut off in results and too long for Bing (> 65).
+  214: {
+    updatedAtRu: "2026-12-19T00:00:00.000Z", // RU text at this address since the 1010 → 214 redirect (19.12)
+    metaTitleRu: "ИИ-премия Дарвина 2025: главные провалы года", // the title itself is 88 chars
+  },
+  216: {
+    updatedAtEn: "2026-12-19T00:00:00.000Z",
+    updatedAtRu: "2026-12-19T00:00:00.000Z",
+    // 421 impressions, position 9.9, 1 click; queries: «idiot shoes», «were crocs invented for a movie», «crocs idiocracy»
+    metaTitleEn: "Were Crocs Invented for Idiocracy? The Real Story",
+    metaDescriptionEn:
+      "No — Crocs launched in 2002 as boat shoes. Idiocracy (2006) picked them as 'shoes from a stupid future'. How a material nobody wanted became a $100+ icon.",
+    metaTitleRu: "Кроксы и «Идиократия»: их правда придумали для фильма?",
+    metaDescriptionRu:
+      "Нет: Crocs вышли в 2002 году как обувь для яхтсменов, а «Идиократия» (2006) выбрала их как «обувь из глупого будущего». Как странный материал стал модой за $100+.",
+  },
+  207: {
+    updatedAtEn: "2026-12-19T00:00:00.000Z",
+    metaTitleEn: "Planned Obsolescence: Why Gadgets Break After Warranty",
+  },
+  208: {
+    updatedAtEn: "2026-12-19T00:00:00.000Z",
+    metaTitleEn: "James Dyson's 5,127 Prototypes: Persistence Story",
+  },
+  212: {
+    updatedAtEn: "2026-12-19T00:00:00.000Z",
+    metaTitleEn: "Client Says 'Too Expensive'? 5 Ways to Respond",
   },
 };
 
@@ -485,7 +695,13 @@ function enrichPosts(basePosts: BilingualPost[]): BilingualPost[] {
     ruPost.messageEn ||= enPost.messageEn;
   }
 
-  for (const post of enriched) {
+  // Add Russian-only posts not matched to any EN post (copies: overrides below must not mutate the static list)
+  const ruOnlyPosts = [...ruBySlug.values()].map((p) => ({ ...p }));
+
+  // [19.12.2026] Overrides cover the RU-only code posts too: on prod (Blob holds 28 EN posts) 1006/1007/1017/1018 come
+  // only from ruOnlyPosts, so their written English text was never applied and /blog/<slug> showed the Russian one —
+  // the same «Blob vs code» class as c65ff18 (30.09) and 98ad6a7 (03.12). Locally (no Blob) they were in `enriched`.
+  for (const post of [...enriched, ...ruOnlyPosts]) {
     const override = manualLocaleOverrides[post.id];
     if (!override) continue;
     Object.assign(post, {
@@ -498,9 +714,6 @@ function enrichPosts(basePosts: BilingualPost[]): BilingualPost[] {
       messageRu: post.messageRu || override.messageRu || "",
     });
   }
-
-  // Add Russian-only posts not matched to any EN post
-  const ruOnlyPosts = [...ruBySlug.values()];
 
   return [...enriched, ...ruOnlyPosts].sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()

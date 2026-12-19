@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { BLOG_SLUG_REDIRECTS, getBlogPostBySlug, getCanonicalBlogPosts } from "../../../blog/getBlogPosts";
 import { categoryLabel } from "../../../blog/categories";
 import { JsonLd } from "@/components/JsonLd";
@@ -67,16 +67,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const enUrl = `${SITE_URL}/blog/${params.slug}`;
   const ruUrl = `${SITE_URL}/ru/blog/${params.slug}`;
   // Canonical must match the actual served URL (no /en/ prefix — middleware 301-redirects /en/* → /*)
-  const canonicalUrl = isRu ? ruUrl : enUrl;
+  // [19.12.2026] …unless the post has no text in this page's language: the page then shows the other language, so it
+  // points to that address and only languages with text are announced (11 posts were duplicates for search until 19.12)
+  const hasEn = !!(post.messageEn || post.bodyEn);
+  const hasRu = !!(post.messageRu || post.bodyRu);
+  const canonicalUrl = isRu ? (hasRu || !hasEn ? ruUrl : enUrl) : (hasEn || !hasRu ? enUrl : ruUrl);
   return {
     title: fitTitle(seoTitle),
     description,
     alternates: {
       canonical: canonicalUrl,
       languages: {
-        en: enUrl,
-        "x-default": enUrl,
-        ...((post.messageRu || post.bodyRu) ? { ru: ruUrl } : {}),
+        ...(hasEn || !hasRu ? { en: enUrl, "x-default": enUrl } : { "x-default": ruUrl }),
+        ...(hasRu ? { ru: ruUrl } : {}),
       },
     },
     openGraph: {
@@ -98,7 +101,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostLocalePage({ params }: Props) {
   const canonicalSlug = BLOG_SLUG_REDIRECTS[params.slug];
   if (canonicalSlug) {
-    redirect(params.locale === "ru" ? `/ru/blog/${canonicalSlug}` : `/blog/${canonicalSlug}`);
+    // [19.12.2026] permanent (308): an old slug has moved for good — search engines transfer it; redirect() sent 307
+    permanentRedirect(params.locale === "ru" ? `/ru/blog/${canonicalSlug}` : `/blog/${canonicalSlug}`);
   }
   const post = await getBlogPostBySlug(params.slug);
   if (!post) notFound();
@@ -218,7 +222,31 @@ export default async function BlogPostLocalePage({ params }: Props) {
           {hasBody ? (
             <div className="article-body" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
           ) : (
-            <FormattedPostContent message={message} />
+            <>
+              <FormattedPostContent message={message} />
+              {/* [19.12.2026 · owner «Б. ссылки»] Short posts had no link to the product (internal links fire only on product
+                  names): Crocs alone — 421 Google impressions in 30 days. Long-form articles (bodyHtml) link in their text. */}
+              <aside style={{
+                marginTop: "2.5rem", padding: "1rem 1.25rem", background: "#f0f7ff",
+                borderLeft: "4px solid #0683f5", borderRadius: "0 8px 8px 0", color: "#334155", lineHeight: 1.6,
+              }}>
+                {isRu ? (
+                  <>
+                    Upgrowplan — ИИ-платформа бизнес-планирования на живых данных рынка.{" "}
+                    <a href="/ru/solutions/marketResearch/descriptionPage" style={{ color: "#0683f5" }}>MarketSense AI</a>
+                    {" "}— исследование рынка вашего города: реальные конкуренты и их цены (бесплатная бета по приглашению).{" "}
+                    <a href="/ru/ai-business-plan-generator" style={{ color: "#0683f5" }}>ИИ-генератор бизнес-планов</a>.
+                  </>
+                ) : (
+                  <>
+                    Upgrowplan is an AI business planning platform built on live market data.{" "}
+                    <a href="/solutions/marketResearch/descriptionPage" style={{ color: "#0683f5" }}>MarketSense AI</a>
+                    {" "}— local market research with real competitors and their prices (free beta by invitation).{" "}
+                    <a href="/ai-business-plan-generator" style={{ color: "#0683f5" }}>AI business plan generator</a>.
+                  </>
+                )}
+              </aside>
+            </>
           )}
         </main>
       </div>

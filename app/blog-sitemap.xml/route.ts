@@ -19,26 +19,24 @@ export async function GET() {
       const day = (d?: string) => (d ? d.slice(0, 10) : new Date().toISOString().slice(0, 10));
       const lastmodEn = day(p.updatedAtEn || p.createdAt);
       const lastmodRu = day(p.updatedAtRu || p.createdAt);
-
-      return `
+      // [19.12.2026] Only addresses with text in their own language (same rule as the page's canonical): an address
+      // showing the other language's text is a duplicate, not a page of its own
+      const hasEn = !!(p.messageEn || p.bodyEn) || !(p.messageRu || p.bodyRu);
+      const hasRu = !!(p.messageRu || p.bodyRu);
+      const alternates = [
+        hasEn ? `\n    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>` : "",
+        hasRu ? `\n    <xhtml:link rel="alternate" hreflang="ru" href="${ruUrl}"/>` : "",
+        `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${hasEn ? enUrl : ruUrl}"/>`,
+      ].join("");
+      const entry = (loc: string, lastmod: string) => `
   <url>
-    <loc>${enUrl}</loc>
-    <lastmod>${lastmodEn}</lastmod>
+    <loc>${loc}</loc>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="${ruUrl}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}"/>
-  </url>
-  <url>
-    <loc>${ruUrl}</loc>
-    <lastmod>${lastmodRu}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="${ruUrl}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}"/>
+    <priority>0.7</priority>${alternates}
   </url>`;
+
+      return (hasEn ? entry(enUrl, lastmodEn) : "") + (hasRu ? entry(ruUrl, lastmodRu) : "");
     })
     .join("");
 

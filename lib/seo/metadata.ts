@@ -335,12 +335,14 @@ export const pageMeta = {
   },
   businessPulse: {
     title: {
-      en: "Business Pulse | Daily AI Competitor & Market Monitor",
-      ru: "Business Pulse | Ежедневный ИИ-мониторинг рынка",
+      // [19.12.2026 · owner «Б»] Google 30 d: 30 impressions, position 6.7, 0 clicks; the page's top query is
+      // «competitor activity» (15 impressions, position 3.7) — the title now names it
+      en: "Track Competitor Activity Daily | Business Pulse",
+      ru: "Мониторинг активности конкурентов | Business Pulse",
     },
     description: {
-      en: "Daily AI monitoring of your competitors, market trends, and industry signals. Automated alerts and weekly digest — so you never miss a market shift.",
-      ru: "Ежедневный ИИ-мониторинг конкурентов, трендов и отраслевых сигналов. Автооповещения и еженедельный дайджест — не пропустите изменения рынка.",
+      en: "Track competitor activity every day: price cuts, promos, new competitors and market signals, summarized by AI with alerts. Beta access is open.",
+      ru: "Следите за активностью конкурентов каждый день: снижение цен, акции, новые игроки и сигналы рынка — сводка ИИ и оповещения. Открыт бета-доступ.",
     },
     enPath: "/solutions/businessPulse",
     ruPath: "/ru/solutions/businessPulse",
