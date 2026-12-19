@@ -734,11 +734,11 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
 
               <div className="hero-proof">
                 <div>
-                  <span className="proof-number">260+</span>
-                  <span className="proof-label">projects launched</span>
+                  <span className="proof-number">230+</span>
+                  <span className="proof-label">business plans</span>
                 </div>
                 <div>
-                  <span className="proof-number">14+ years</span>
+                  <span className="proof-number">15+ years</span>
                   <span className="proof-label">of expertise</span>
                 </div>
                 <div>

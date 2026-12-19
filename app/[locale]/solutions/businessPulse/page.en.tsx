@@ -1080,20 +1080,20 @@ function BetaSection() {
           fontSize: 12, color: "#0683f5", fontWeight: 700,
           letterSpacing: "0.06em", textTransform: "uppercase" as const, marginBottom: 24,
         }}>
-          <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#22c55e", animation: "bp-pulse 1.4s ease-in-out infinite" }} />
-          Beta access is open
+          <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#f59e0b", animation: "bp-pulse 1.4s ease-in-out infinite" }} />
+          In development
         </div>
         <h2 style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", fontWeight: 800, color: "#1e6078", marginBottom: 16 }}>
-          Try Business Pulse for free
+          Get early access to Business Pulse
         </h2>
         <p style={{ color: "#64748b", fontSize: 17, maxWidth: 520, margin: "0 auto 40px", lineHeight: 1.7 }}>
-          3 months of free access for early beta users. No card required.
+          Business Pulse is in development. Early-access users get 3 months free at launch. No card required.
         </p>
         <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "#0f172a", marginBottom: 8 }}>
-          Join the beta test
+          Join the early-access list
         </h3>
         <p style={{ color: "#64748b", fontSize: 15, maxWidth: 400, margin: "0 auto 28px" }}>
-          Leave your email to receive an invitation to test the beta version.
+          Leave your email — we will invite you as soon as testing starts.
         </p>
         <BpBetaForm />
         <div style={{ marginTop: "3rem", textAlign: "left", maxWidth: "36rem", margin: "3rem auto 0" }}>

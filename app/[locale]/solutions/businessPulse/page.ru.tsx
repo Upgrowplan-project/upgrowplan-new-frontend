@@ -1081,20 +1081,20 @@ function BetaSection() {
           fontSize: 12, color: "#0683f5", fontWeight: 700,
           letterSpacing: "0.06em", textTransform: "uppercase" as const, marginBottom: 24,
         }}>
-          <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#22c55e", animation: "bp-pulse 1.4s ease-in-out infinite" }} />
-          Бета-доступ открыт
+          <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#f59e0b", animation: "bp-pulse 1.4s ease-in-out infinite" }} />
+          В разработке
         </div>
         <h2 style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", fontWeight: 800, color: "#1e6078", marginBottom: 16 }}>
-          Попробуйте Business Pulse бесплатно
+          Ранний доступ к Business Pulse
         </h2>
         <p style={{ color: "#64748b", fontSize: 17, maxWidth: 520, margin: "0 auto 40px", lineHeight: 1.7 }}>
-          3 месяца бесплатного доступа для первых участников бета-теста. Без привязки карты.
+          Business Pulse в разработке. Участникам раннего доступа — 3 месяца бесплатно после запуска. Без привязки карты.
         </p>
         <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "#0f172a", marginBottom: 8 }}>
-          Приглашаем протестировать продукт
+          Запишитесь в ранний доступ
         </h3>
         <p style={{ color: "#64748b", fontSize: 15, maxWidth: 400, margin: "0 auto 28px" }}>
-          Оставьте email, чтобы получить приглашение для тестирования бета-версии.
+          Оставьте email — пригласим, как только начнём тестирование.
         </p>
         <BpBetaForm />
         <div style={{ marginTop: "3rem", textAlign: "left", maxWidth: "36rem", margin: "3rem auto 0" }}>

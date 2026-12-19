@@ -341,8 +341,8 @@ export const pageMeta = {
       ru: "Мониторинг активности конкурентов | Business Pulse",
     },
     description: {
-      en: "Track competitor activity every day: price cuts, promos, new competitors and market signals, summarized by AI with alerts. Beta access is open.",
-      ru: "Следите за активностью конкурентов каждый день: снижение цен, акции, новые игроки и сигналы рынка — сводка ИИ и оповещения. Открыт бета-доступ.",
+      en: "Track competitor activity daily: price cuts, promos, new rivals and market signals, summarized by AI. In development — join the early-access list.",
+      ru: "Активность конкурентов каждый день: снижение цен, акции, новые игроки и сигналы рынка — сводка ИИ. В разработке — запишитесь в ранний доступ.",
     },
     enPath: "/solutions/businessPulse",
     ruPath: "/ru/solutions/businessPulse",

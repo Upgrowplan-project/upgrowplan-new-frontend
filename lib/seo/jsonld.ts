@@ -327,7 +327,7 @@ export function aboutFaqSchema(locale: "en" | "ru") {
         },
         {
           q: "Сколько стоит использование платформы?",
-          a: "FinPilot (финансовые модели) и Relocation Service (открытие бизнеса за рубежом) — бесплатны. MarketSense AI Agent, PlanMaster AI, Synth Focus Lab и Business Pulse доступны по подписке. Актуальные тарифы — на странице каждого продукта.",
+          a: "FinPilot (финансовые модели) и Relocation Service (открытие бизнеса за рубежом) — бесплатны. MarketSense AI — исследование рынка — в бесплатной бета-версии по приглашению. PlanMaster AI и Business Pulse — в разработке. Synth Focus Lab временно недоступен.",
         },
       ]
     : [
@@ -349,7 +349,7 @@ export function aboutFaqSchema(locale: "en" | "ru") {
         },
         {
           q: "How much does Upgrowplan cost?",
-          a: "FinPilot (financial models) and Relocation Service (international business setup) are free. MarketSense AI Agent, PlanMaster AI, Synth Focus Lab and Business Pulse are available by subscription. Current pricing is on each product page.",
+          a: "FinPilot (financial models) and Relocation Service (international business setup) are free. MarketSense AI market research is in free beta by invitation. PlanMaster AI and Business Pulse are in development. Synth Focus Lab is temporarily unavailable.",
         },
       ];
 
@@ -1228,7 +1228,7 @@ export const pageFaqs = {
       {
         question: "What is Business Pulse Workspace?",
         answer:
-          "Business Pulse is your AI-powered daily market intelligence department. It monitors competitors, tracks industry news, detects market signals, and alerts you to threats and opportunities in real time.",
+          "Business Pulse (in development) is your AI-powered daily market intelligence department. It monitors competitors, tracks industry news, detects market signals, and alerts you to threats and opportunities in real time.",
       },
       {
         question: "What does Business Pulse monitor?",
@@ -1250,7 +1250,7 @@ export const pageFaqs = {
       {
         question: "Что такое Business Pulse Workspace?",
         answer:
-          "Business Pulse — ваш ИИ-отдел ежедневной рыночной разведки. Он мониторит конкурентов, отслеживает отраслевые новости, выявляет рыночные сигналы и предупреждает об угрозах и возможностях в реальном времени.",
+          "Business Pulse (в разработке) — ваш ИИ-отдел ежедневной рыночной разведки. Он мониторит конкурентов, отслеживает отраслевые новости, выявляет рыночные сигналы и предупреждает об угрозах и возможностях в реальном времени.",
       },
       {
         question: "Что отслеживает Business Pulse?",

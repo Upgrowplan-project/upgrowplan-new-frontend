@@ -420,6 +420,7 @@ Take care!`,
   // ── [19.12.2026 · owner «перевести»] RU versions of the five English-only posts (EN text = Vercel Blob, 19.12).
   // Until now /ru/blog/<slug> showed the English text with its own canonical — a duplicate for search engines.
   101: {
+    updatedAtEn: "2026-12-19T00:00:00.000Z", // 200+ → 230+ plans (textCorrections)
     updatedAtRu: "2026-12-19T00:00:00.000Z",
     titleRu: "Как написать бизнес-план, который получит финансирование (стандарт UNIDO/EBRD)",
     descriptionRu:
@@ -446,7 +447,7 @@ Take care!`,
 5. Раздел рисков вызывает доверие
 Признать реальные риски и объяснить, как вы их снизите, — признак зрелости. Инвесторы знают, что риски есть, — скрывая их, вы вредите только себе.
 
-Что мы поняли по 200+ бизнес-планам в 15 странах: структура важна не меньше идеи. Средняя идея с ясным и честным планом выигрывает у блестящей идеи с размытым.
+Что мы поняли по 230+ бизнес-планам в 15 странах: структура важна не меньше идеи. Средняя идея с ясным и честным планом выигрывает у блестящей идеи с размытым.
 
 В Upgrowplan PlanMaster AI готовит планы по методологии UNIDO и EBRD — тем же стандартам, которыми пользуются банки развития. Встроенный агент-скептик отмечает нереалистичные допущения до того, как вы отправите документ.`,
   },
@@ -632,6 +633,12 @@ async function getBlobUrl(): Promise<string | null> {
   }
 }
 
+// [19.12.2026 · owner «230+ бизнес-планов + 15 стран — правда»] Fixes inside texts that live in Vercel Blob: an override
+// cannot replace a Blob text (the Blob field wins), so the exact phrase is replaced after merging.
+const textCorrections: Record<number, Array<[string, string]>> = {
+  101: [["200+ business plans across 15 countries", "230+ business plans across 15 countries"]],
+};
+
 function enrichPosts(basePosts: BilingualPost[]): BilingualPost[] {
   // Build slug → ruPost map for Russian content merging
   const ruBySlug = new Map<string, BilingualPost>(
@@ -713,6 +720,14 @@ function enrichPosts(basePosts: BilingualPost[]): BilingualPost[] {
       messageEn: post.messageEn || override.messageEn || "",
       messageRu: post.messageRu || override.messageRu || "",
     });
+  }
+
+  for (const post of enriched) {
+    for (const [from, to] of textCorrections[post.id] ?? []) {
+      for (const key of ["messageEn", "messageRu", "descriptionEn", "descriptionRu"] as const) {
+        if (post[key]?.includes(from)) post[key] = post[key]!.split(from).join(to);
+      }
+    }
   }
 
   return [...enriched, ...ruOnlyPosts].sort(
