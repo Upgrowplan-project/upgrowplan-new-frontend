@@ -25,17 +25,19 @@ const tabs: TabItem[] = [
     label: { ru: "Решения", en: "Solutions" },
     href: "/solutions",
   },
+  // [21.12 · owner «вариант А»] the central button leads to what works today (MarketSense), not to PlanMaster in development;
+  // tab 4 was labelled «Pulse» but opened MarketSense — now the expert services («4 да»)
   {
     id: 3,
     icon: "bi-magic",
-    label: { ru: "", en: "" },
-    href: "/ai-business-plan-generator",
+    label: { ru: "Рынок", en: "Market" },
+    href: "/solutions/marketResearch/descriptionPage",
   },
   {
     id: 4,
-    icon: "bi-activity",
-    label: { ru: "Pulse", en: "Pulse" },
-    href: "/solutions/marketResearch/descriptionPage",
+    icon: "bi-person-badge",
+    label: { ru: "Эксперт", en: "Expert" },
+    href: "/products",
   },
   {
     id: 5,
@@ -174,11 +176,11 @@ export default function MobileTabBar({
             }}
           >
             {isCentral ? (
-              // Central button with image - WITH LABEL "Создать"
+              // Central button with image — label from the tab, in the page language
               <>
                 <Image
                   src="/icons/create-doc-icon.png"
-                  alt="Create"
+                  alt={tab.label[locale]}
                   width={32}
                   height={32}
                   style={{
@@ -194,7 +196,7 @@ export default function MobileTabBar({
                     color: "#0683f5",
                   }}
                 >
-                  Создать
+                  {tab.label[locale]}
                 </span>
               </>
             ) : (

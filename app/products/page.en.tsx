@@ -38,7 +38,7 @@ export default function ProductsPage() {
         "Development of all main business-plan sections: marketing, production plan, risk assessment, extended financials. Optional dynamic profitability calculator.",
       price: "from $400",
       time: "Lead time from 1 week",
-      stats: "236 business plans across industries",
+      stats: "230+ business plans across industries",
     },
     {
       title: "Pitch Pro. Detailed business plan",
@@ -96,9 +96,9 @@ export default function ProductsPage() {
       <Header />
 
       <main className="container py-5">
-        <h1 className="mb-3 text-brand">Platform products</h1>
+        <h1 className="mb-3 text-brand">Expert services</h1>
         <p className="text-primary fw-semibold">
-          Tailored business solutions delivered by an expert for your specific needs.
+          Business plans, market research and financial models prepared personally by the founder — an economist with 230+ business plans in 15 countries and 10 years as a bank credit officer. Your data and ideas stay confidential.
         </p>
         <div className="row g-4">
           {products.map((product, index) => (

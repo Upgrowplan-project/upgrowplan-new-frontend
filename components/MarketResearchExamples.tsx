@@ -3,13 +3,37 @@
 type Locale = "en" | "ru";
 
 type Example = {
-  slug: string;
+  slug?: string; // no slug — the card has no full write-up yet and is not a link
+  anchor?: string;
   date: { en: string; ru: string };
   title: { en: string; ru: string };
   facts: { en: string[]; ru: string[] };
 };
 
 export const MARKET_RESEARCH_EXAMPLES: Example[] = [
+  // [21.12 · owner «Берлин Пицца»] sample report: run res_18eba10f0132 (10.12.2026), a test case by the team — not a client.
+  // Figures from the run's report (generated_reports/res_18eba10f0132_report.docx), checked against its run text.
+  {
+    anchor: "sample-report",
+    date: { en: "December 2026 · sample report", ru: "декабрь 2026 · пример отчёта" },
+    title: { en: "Pizza delivery in Berlin", ru: "Доставка пиццы в Берлине" },
+    facts: {
+      en: [
+        "A test case set up by our team, not a client report",
+        "13 direct competitors on Google Maps, rated 4.5–4.9, with real reviews",
+        "Pizza prices from 14 sellers (delivery platform and own websites): €4–32, median €15 — each with its page",
+        "What customers complain about: long waits, disorganised service, quality below expectations",
+        "Verdict: conditional launch (pilot) — the customer count was modelled, not given",
+      ],
+      ru: [
+        "Тестовый кейс нашей команды, а не отчёт клиента",
+        "13 прямых конкурентов в Google Maps, рейтинг 4,5–4,9, с реальными отзывами",
+        "Цены на пиццу у 14 продавцов (площадка доставки и свои сайты): 4–32 €, медиана 15 € — у каждой цены своя страница",
+        "На что жалуются клиенты: долгое ожидание, неорганизованный сервис, качество ниже ожиданий",
+        "Вердикт: условный запуск (пилот) — число клиентов смоделировано, а не указано",
+      ],
+    },
+  },
   {
     slug: "opening-coffee-shop-milan-2026-competition",
     date: { en: "July 2026", ru: "июль 2026" },
@@ -50,12 +74,12 @@ export const MARKET_RESEARCH_EXAMPLES: Example[] = [
 const UI = {
   en: {
     h2: "Market research examples made with MarketSense AI",
-    lead: "What the service produces, on real markets: competitors with prices checked on their own websites and maps, market size built bottom-up, and the sources behind every number. Each example is a full write-up.",
+    lead: "What the service produces, on real markets: competitors with prices checked on their own websites and maps, market size with its source and method, and the sources behind every number. All examples are test cases run by our team, not client reports — client data and ideas are confidential: they are never published or shown to other users.",
     read: "Read the full example →",
   },
   ru: {
     h2: "Примеры исследований рынка, сделанных MarketSense AI",
-    lead: "Что выдаёт сервис на реальных рынках: конкуренты с ценами, проверенными на их сайтах и картах, объём рынка, посчитанный снизу вверх, и источники каждой цифры. Каждый пример — полный разбор.",
+    lead: "Что выдаёт сервис на реальных рынках: конкуренты с ценами, проверенными на их сайтах и картах, объём рынка с источником и методом, и источники каждой цифры. Все примеры — тестовые кейсы нашей команды, а не отчёты клиентов: данные и идеи клиентов конфиденциальны: они никогда не публикуются и не показываются другим пользователям.",
     read: "Читать пример целиком →",
   },
 };
@@ -75,9 +99,11 @@ export default function MarketResearchExamples({ locale }: { locale: Locale }) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1rem" }}>
           {MARKET_RESEARCH_EXAMPLES.map((ex) => (
             <a
-              key={ex.slug}
-              href={prefix + ex.slug}
+              key={ex.slug ?? ex.anchor}
+              id={ex.anchor}
+              href={ex.slug ? prefix + ex.slug : undefined}
               style={{
+                scrollMarginTop: "90px",
                 display: "block",
                 background: "#ffffff",
                 border: "1px solid rgba(6,131,245,0.15)",
@@ -97,7 +123,7 @@ export default function MarketResearchExamples({ locale }: { locale: Locale }) {
                   <li key={f}>{f}</li>
                 ))}
               </ul>
-              <span style={{ color: "#0683f5", fontWeight: 600, fontSize: "0.9rem" }}>{t.read}</span>
+              {ex.slug && <span style={{ color: "#0683f5", fontWeight: 600, fontSize: "0.9rem" }}>{t.read}</span>}
             </a>
           ))}
         </div>

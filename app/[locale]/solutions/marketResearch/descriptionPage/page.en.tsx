@@ -258,17 +258,16 @@ function BetaForm() {
 }
 
 const LOG_LINES = [
-  { text: "> Initializing Deep Research Agent... Done", speed: 26 },
+  { text: "> Object confirmed: pizza delivery, Berlin... OK", speed: 26 },
   {
-    text: "> Connecting to Global Data Hubs... Connected",
+    text: "> Competitors on Google Maps: 13 direct, with reviews",
     speed: 22,
     source: { name: "Google Maps" },
   },
-  { text: "> Skeptic Agent: Validating market size consistency...", speed: 20 },
+  { text: "> Prices: 14 sellers, only named competitors count... OK", speed: 20 },
   {
-    text: "> Cross-checking competitors with verified datasets... OK",
+    text: "> Skeptic: customer count modelled — verdict capped at PILOT",
     speed: 24,
-    source: { name: "Statista" },
   },
 ];
 
@@ -277,10 +276,10 @@ const TABS = [
     id: "how",
     icon: "🔍",
     label: "How it works",
-    title: "Monitoring",
+    title: "How it works",
     text:
-      "The system runs on a multi‑agent orchestrator that coordinates specialized AI agents for deep research, competitor analysis, and financial modeling. A hybrid synthesis aligns live web data with verified industry archetypes, passing through a multi‑level validation filter for logical consistency and local context.",
-    tags: ["Deep Research", "Competitor Scan", "Financial Model", "Validation Filter"],
+      "First the service confirms what exactly you sell and who to compare you with. Then search agents collect the market: competitors, ratings and reviews from Google Maps, prices from delivery platforms and competitors' own websites, market size from published reports and statistics. Code checks each competitor, calculates the average check and the market size, and the Skeptic Agent limits the verdict when the evidence is weak.",
+    tags: ["Competitors", "Prices", "Market size", "Skeptic Agent"],
   },
   {
     id: "data",
@@ -297,8 +296,8 @@ const TABS = [
     label: "What you get",
     title: "Outcome",
     text:
-      "You receive a structured analytical report with TAM/SAM/SOM sizing, direct competitor profiling, and a detailed financial model with payback forecast. Every key conclusion is backed by verified sources, and the final document is polished for decision‑making.",
-    tags: ["TAM / SAM / SOM", "Competitor Profiles", "Financial Model", "Verified Sources"],
+      "A market research report in Word: direct competitors with ratings, reviews and prices; what customers complain about; the average check built from competitors' prices; market size (TAM / SAM / SOM) with source, year, method, range and confidence; risks, a verdict and first steps; the list of sources. Estimates are marked as estimates.",
+    tags: ["TAM / SAM / SOM", "Competitor profiles", "Prices with sources", "Verdict and next steps"],
   },
 ];
 
@@ -476,21 +475,21 @@ export default function MarketResearchDescriptionPageEn() {
         <section className="mr-validation">
           <div className="container">
             <h2>
-              Zero tolerance for hallucinations.
-              <span className="accent"> We isolate AI from fabricating research context</span>
+              No invented numbers.
+              <span className="accent"> Where data is missing, the report says so</span>
             </h2>
             <div className="cards">
               <div className="card">
                 <h4>Deep Search Agent</h4>
-                <p>Deep web scanning beyond the advertising noise.</p>
+                <p>Finds competitors on maps and their prices on delivery platforms and their own websites.</p>
               </div>
               <div className="card">
                 <h4>Skeptic Agent</h4>
-                <p>Finds contradictions and demands 2+ independent sources.</p>
+                <p>Marks weak evidence — a modelled customer count, a wide price spread, estimates — and limits the verdict.</p>
               </div>
               <div className="card">
                 <h4>Validator Agent</h4>
-                <p>Checks logic and isolates the model from made‑up data.</p>
+                <p>Checks that each competitor is in the same market and keeps only prices that belong to a named competitor.</p>
               </div>
             </div>
           </div>
@@ -577,10 +576,9 @@ export default function MarketResearchDescriptionPageEn() {
                       lineHeight: 1.55,
                     }}
                   >
-                    A market‑research generator for projects in any jurisdiction. Currency, tax,
-                    and market inputs adapt to the selected country and city. Multi‑currency
-                    financial model, compliance with international banks and funds. Generation time
-                    — 8–15 minutes.
+                    Market research for a business in any country and city: competitors, their
+                    prices and the market size in the local currency, with the source of every key
+                    figure. Report in Word, ready in 8–15 minutes. Free beta by invitation.
                   </p>
                 </div>
 
@@ -626,11 +624,11 @@ export default function MarketResearchDescriptionPageEn() {
               },
               {
                 q: "How does AI conduct market research?",
-                a: "MarketSense AI uses a multi-agent RAG architecture: specialized agents analyze the competitive landscape, consumer demand, price segments, and market trends in parallel. A Skeptic Agent verifies conclusions for contradictions. The result is a verified report with sources in 8–15 minutes.",
+                a: "MarketSense AI collects the data first: competitors and reviews from Google Maps, prices from delivery platforms and competitors' websites, market size from published reports and statistics. Code checks the competitors and calculates the numbers; the language model only reads what was found. A Skeptic Agent limits the verdict when the evidence is weak. The result is a report with sources in 8–15 minutes.",
               },
               {
                 q: "How is AI market research different from manual analysis?",
-                a: "Manual analysis takes 2–4 weeks and costs from $2,000. MarketSense AI delivers a comparable depth report in 15 minutes. The key difference is iteration speed: you can test several hypotheses in a single day and make decisions based on data, not intuition.",
+                a: "Manual desk research takes days: finding competitors, opening their menus and price lists, looking for market figures. MarketSense does that part in 8–15 minutes and shows the source of each figure, so you can test several ideas or cities in one day. It does not replace interviews with real customers — the report names what still needs to be checked that way.",
               },
             ].map(({ q, a }) => (
               <details

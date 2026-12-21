@@ -102,15 +102,17 @@ export default function AboutPage() {
               Founder
             </h2>
             <p className="mb-4 text-center">
-              Upgrowplan is a solo-founder project based in Haifa, Israel: an economist
-              with 15+ years in business planning builds the product together with AI agents.
+              Upgrowplan is a solo-founder project based in Haifa, Israel. Its founder has seen
+              business plans from both sides of the table — for 10 years as a bank credit officer
+              who reviewed them, and then as the author of 230+ plans — and builds the product
+              together with AI agents.
             </p>
 
             <div className="row justify-content-center">
               <TeamMemberCard
                 name="Denis Naletov"
                 role="Founder, economist, full-stack developer"
-                description="15+ years in business planning, financial modelling and feasibility studies; 230+ business plans. Building Upgrowplan to replace static templates with live data and deterministic financial math."
+                description="10 years as a credit officer at Sberbank, reviewing business plans from the bank's side. Since then — 230+ business plans, financial models and feasibility studies for clients in 15 countries; $2.45M+ raised by clients. Building Upgrowplan so that every figure in a plan can be checked."
                 photoSrc="/images/denis.jpg"
               />
             </div>
@@ -238,8 +240,9 @@ export default function AboutPage() {
               Coming next
             </h2>
             <ul>
+              <li>PlanMaster AI — business plan generator built on MarketSense data (in development)</li>
               <li>Business Pulse Workspace — AI department for market and competitor monitoring</li>
-              <li>Synth Focus Lab — virtual focus groups replacing real respondents</li>
+              <li>Synth Focus Lab — virtual focus groups; returning after a quality check</li>
               <li>GEO Visibility — tracking brand presence in AI-generated answers</li>
               <li>Unified dashboard — centralized access to all tools and reports</li>
             </ul>
@@ -255,7 +258,7 @@ export default function AboutPage() {
               <li>PostgreSQL — primary data store</li>
               <li>RAG (Retrieval-Augmented Generation) — live search context for LLMs</li>
               <li>LLM API integrations (OpenAI, Anthropic, Google)</li>
-              <li>Vercel + Heroku — deployment and hosting</li>
+              <li>Vercel + Hetzner (Dokku) — deployment and hosting</li>
               <li>CI/CD pipelines</li>
             </ul>
           </Card>
@@ -277,22 +280,22 @@ export default function AboutPage() {
                 {
                   id: "faqe2",
                   q: "How is Upgrowplan different from ChatGPT?",
-                  a: "ChatGPT generates text from its training data and can hallucinate. Upgrowplan uses RAG architecture: a search agent collects live data from 50+ sources, Python scripts run deterministic financial calculations, and only then does the LLM process the verified context at temperature ≤ 0.2. A built-in Skeptic Agent checks every section for hallucinations.",
+                  a: "ChatGPT is fast and often gives a useful overview, but it can state a price or market size with no page behind it. Upgrowplan collects the data first — competitors, their prices, published market figures — calculates the numbers in code and shows where each figure comes from. Where data is missing, the report marks the figure as an estimate. A built-in Skeptic Agent limits the verdict when the evidence is weak.",
                 },
                 {
                   id: "faqe3",
                   q: "What methodologies are used in the business plans?",
-                  a: "Business plans follow UNIDO and EBRD standards — frameworks used by development banks and international investors. Financial calculations use deterministic Python scripts, not probabilistic AI models.",
+                  a: "Expert business plans and the PlanMaster generator (in development) follow the UNIDO and EBRD structure — the frameworks used by development banks and international investors. Calculations are done by deterministic code, not by a language model.",
                 },
                 {
                   id: "faqe4",
                   q: "Who is Upgrowplan for?",
-                  a: "Entrepreneurs preparing a business plan for a bank or investor; analysts who need fast market research; consultants who want to automate routine work; and startups testing hypotheses through virtual focus groups.",
+                  a: "Founders who want to check a market before investing; small business owners entering a new city or niche; consultants and analysts who need competitors, prices and market size with sources they can show to a client.",
                 },
                 {
                   id: "faqe5",
                   q: "How much does Upgrowplan cost?",
-                  a: "FinPilot (financial models) and Relocation Service (international business setup) are free. MarketSense AI Agent, PlanMaster AI, Synth Focus Lab and Business Pulse are available by subscription. Current pricing is on each product page.",
+                  a: "MarketSense AI market research is free in beta, by invitation. FinPilot and the Relocation Service are free. PlanMaster and Business Pulse are in development; Synth Focus Lab is temporarily unavailable. Expert services (business plans, research, financial models) are priced on the Expert services page.",
                 },
               ].map(({ id, q, a }, i) => (
                 <div className="accordion-item border-0 mb-2" key={id} style={{ borderRadius: "8px", overflow: "hidden" }}>

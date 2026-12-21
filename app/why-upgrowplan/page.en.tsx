@@ -3,32 +3,28 @@
 import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import { pageFaqs } from "@/lib/seo/jsonld";
 
 const FONT = '"Inter", "SF Pro Display", "Segoe UI", Arial, sans-serif';
 
-const faqs = [
-  { q: "What is the main difference between Upgrowplan and ChatGPT?", a: "ChatGPT generates text from training data — it cannot access current competitor prices or real market size figures. It produces plausible-sounding but often inaccurate numbers. Upgrowplan uses RAG: a live search agent collects data from 50+ sources, Python scripts run deterministic calculations, and Skeptic Agent validates every figure." },
-  { q: "How does Upgrowplan prevent AI hallucinations?", a: "Three layers: (1) Search Agent collects live data before any text is generated. (2) Financial calculations use deterministic Python scripts — not probabilistic AI. (3) Skeptic Agent reviews every section and requires corrections for unrealistic assumptions before finalisation." },
-  { q: "How does Upgrowplan compare to Upmetrics or LivePlan?", a: "Upmetrics and LivePlan are template-and-wizard tools — you fill in the data, they format the document. Upgrowplan actively researches the market, finds your competitors, sizes the opportunity, builds the financial model, and validates the output." },
-  { q: "Is Upgrowplan cheaper than hiring a consultant?", a: "A business plan consultant typically charges $1,500–$5,000 and takes 2–4 weeks. Upgrowplan produces a comparable investor-ready document with live data and a financial model in 10–20 minutes." },
-  { q: "Does Upgrowplan follow recognised international standards?", a: "Yes. Plans follow UNIDO (UN Industrial Development Organization) and EBRD (European Bank for Reconstruction and Development) frameworks — the standards used by development banks, grant committees, and international investors." },
-];
+// [21.12 · owner «вариант А»] one FAQ source with the FAQPage schema (lib/seo/jsonld.ts → pageFaqs.whyUpgrowplan)
+const faqs = pageFaqs.whyUpgrowplan.en.map(({ question, answer }) => ({ q: question, a: answer }));
 
 const comparisonRows = [
-  { feature: "Live market data", upgrow: true, chatgpt: false, template: false, consultant: true },
-  { feature: "Deterministic financial model", upgrow: true, chatgpt: false, template: false, consultant: true },
-  { feature: "Hallucination check (Skeptic Agent)", upgrow: true, chatgpt: false, template: false, consultant: "partial" },
-  { feature: "UNIDO / EBRD standard", upgrow: true, chatgpt: false, template: false, consultant: "depends" },
-  { feature: "Word doc + pitch deck", upgrow: true, chatgpt: false, template: "template only", consultant: true },
-  { feature: "Time to ready", upgrow: "10–20 min", chatgpt: "instant, inaccurate", template: "DIY", consultant: "2–4 weeks" },
-  { feature: "Cost", upgrow: "per plan", chatgpt: "~$20/mo", template: "free", consultant: "$1,500–$5,000" },
+  { feature: "Competitors' real prices, with the page they came from", upgrow: true, chatgpt: "partial", template: false, consultant: true },
+  { feature: "Market size with source, year, method and range", upgrow: true, chatgpt: "partial", template: false, consultant: "depends" },
+  { feature: "Numbers calculated by code, not written by a model", upgrow: true, chatgpt: false, template: "your formulas", consultant: true },
+  { feature: "Weak evidence flagged, verdict limited (Skeptic Agent)", upgrow: true, chatgpt: false, template: false, consultant: "partial" },
+  { feature: "Business plan to UNIDO / EBRD structure", upgrow: "expert service now; PlanMaster in development", chatgpt: false, template: false, consultant: "depends" },
+  { feature: "Time to ready", upgrow: "8–15 min (market research)", chatgpt: "minutes", template: "DIY", consultant: "days to weeks" },
+  { feature: "Cost", upgrow: "free in beta", chatgpt: "free / paid plans", template: "free", consultant: "priced per project" },
 ];
 
 const reasons = [
-  { icon: "🔍", title: "RAG architecture instead of guessing", text: "The Search Agent collects live data from 50+ verified sources — Google Maps, Statista, open registries, industry databases. Only after data collection does the LLM process the verified context at temperature ≤ 0.2." },
-  { icon: "🧮", title: "Python calculations instead of AI estimates", text: "All financial models — P&L, cash flow, break-even, 3-year projections — are calculated using deterministic Python scripts. Numbers are mathematically accurate, not 'plausible'." },
-  { icon: "🕵️", title: "Skeptic Agent reviews every section", text: "The built-in agent cross-checks all key metrics against live sources. 90% market share? 300% margins? 2-month payback? The agent flags the section and requires corrections before producing the document." },
-  { icon: "🏦", title: "UNIDO / EBRD methodology", text: "The plan structure follows international standards used by development banks and investment funds. The document is accepted by banks, grant committees, and investors without additional rework." },
+  { icon: "🔍", title: "Data first, then text", text: "Competitors and reviews come from Google Maps, prices from delivery platforms and competitors' own websites, market size from published reports and statistics. The figures come from pages found at the moment of your request, not from the model's memory." },
+  { icon: "🧮", title: "Numbers calculated by code", text: "The average check and the market size (TAM, SAM, SOM) — and, in PlanMaster, the financial model — are calculated by deterministic Python scripts. Only prices of named competitors go into the average check." },
+  { icon: "🕵️", title: "A skeptic, not a cheerleader", text: "The Skeptic Agent marks weak evidence and limits the verdict. In our Berlin pizza example the verdict was 'conditional launch (pilot)': the number of customers was modelled, not given, so the report asks for a pilot before investing." },
+  { icon: "🏦", title: "Built by someone who read plans at a bank", text: "The founder spent 10 years as a bank credit officer reviewing business plans, then wrote 230+ of them for clients in 15 countries. Expert plans and PlanMaster follow the UNIDO / EBRD structure that banks and funds expect." },
 ];
 
 function CellVal({ val }: { val: boolean | string }) {
@@ -53,7 +49,7 @@ export default function WhyUpgrowplanEn() {
               Why Upgrowplan instead of ChatGPT or a consultant?
             </h1>
             <p style={{ fontSize: "1.1rem", color: "#171717", maxWidth: 640, margin: "0 auto 2rem", lineHeight: 1.65 }}>
-              AI without data verification is an expensive generator of plausible mistakes. Here is how Upgrowplan solves the hallucination problem that makes ordinary AI plans unusable for banks and investors.
+              An AI report is only as good as the evidence behind it. Here is what Upgrowplan does differently — and, honestly, what ChatGPT, templates and consultants do well.
             </p>
           </div>
         </section>
@@ -62,7 +58,7 @@ export default function WhyUpgrowplanEn() {
         <section style={{ padding: "3.5rem 1rem", background: "#ffffff" }}>
           <div style={{ maxWidth: 900, margin: "0 auto" }}>
             <h2 style={{ fontSize: "clamp(1.7rem, 2.4vw, 2.3rem)", fontWeight: 700, color: "#01346e", marginBottom: "2.5rem", textAlign: "center" }}>
-              4 architectural differences
+              4 differences that matter
             </h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.4rem" }}>
               {reasons.map((r) => (
@@ -133,11 +129,11 @@ export default function WhyUpgrowplanEn() {
               See the difference yourself
             </h2>
             <p style={{ fontSize: "1.1rem", color: "#d9ebf5", marginBottom: "2rem", lineHeight: 1.65 }}>
-              Generate a business plan with PlanMaster AI and compare it to what ChatGPT produces. The difference is visible from the first section.
+              Open the sample MarketSense report and compare it with what ChatGPT gives you for the same question: check whether you can open the page behind each number.
             </p>
             <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href="/solutions" style={{ background: "transparent", color: "#d9ebf5", padding: "0.85rem 2rem", borderRadius: 8, textDecoration: "none", fontWeight: 600, fontSize: "1rem", border: "2px solid rgba(217,235,245,0.4)" }}>
-                All tools
+              <Link href="/solutions/marketResearch/descriptionPage#sample-report" style={{ background: "transparent", color: "#d9ebf5", padding: "0.85rem 2rem", borderRadius: 8, textDecoration: "none", fontWeight: 600, fontSize: "1rem", border: "2px solid rgba(217,235,245,0.4)" }}>
+                See a sample report
               </Link>
             </div>
           </div>

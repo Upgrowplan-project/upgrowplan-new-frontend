@@ -3,47 +3,43 @@
 import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import { pageFaqs } from "@/lib/seo/jsonld";
 
 const FONT = '"Inter", "SF Pro Display", "Segoe UI", Arial, sans-serif';
 
-const faqs = [
-  { q: "В чём главное отличие Upgrowplan от ChatGPT?", a: "ChatGPT генерирует текст из обучающих данных — он не может получить актуальные цены конкурентов или реальный объём рынка. Он выдаёт правдоподобные, но часто неточные числа. Upgrowplan использует RAG: агент живого поиска собирает данные из 50+ источников, Python-скрипты выполняют детерминированные расчёты, а Skeptic Agent проверяет каждую цифру." },
-  { q: "Как Upgrowplan предотвращает галлюцинации ИИ?", a: "Три уровня защиты: (1) Search Agent собирает живые данные до генерации текста. (2) Финансовые расчёты выполняются детерминированными Python-скриптами. (3) Skeptic Agent проверяет каждый раздел и требует исправлений нереалистичных допущений до финализации." },
-  { q: "Как Upgrowplan сравнивается с Upmetrics или LivePlan?", a: "Upmetrics и LivePlan — конструкторы по шаблону: вы вводите данные, они форматируют документ. Upgrowplan активно исследует рынок, находит конкурентов, оценивает возможность, строит финансовую модель и валидирует результат." },
-  { q: "Дешевле ли Upgrowplan, чем нанять консультанта?", a: "Консультант берёт 100 000–400 000 руб. и 2–4 недели. Upgrowplan создаёт сопоставимый документ с живыми данными и финансовой моделью за 10–20 минут." },
-  { q: "Соответствует ли Upgrowplan международным стандартам?", a: "Да. Планы следуют стандартам ЮНИДО и ЕБРР — международным методологиям, которые используют банки развития, грантовые комитеты и международные инвесторы." },
-];
+// [21.12 · владелец «вариант А»] один источник вопросов с разметкой FAQPage (lib/seo/jsonld.ts → pageFaqs.whyUpgrowplan)
+const faqs = pageFaqs.whyUpgrowplan.ru.map(({ question, answer }) => ({ q: question, a: answer }));
 
 const comparisonRows = [
-  { feature: "Актуальные рыночные данные", upgrow: true, chatgpt: false, template: false, consultant: true },
-  { feature: "Детерминированная финансовая модель", upgrow: true, chatgpt: false, template: false, consultant: true },
-  { feature: "Проверка галлюцинаций (Skeptic Agent)", upgrow: true, chatgpt: false, template: false, consultant: "частично" },
-  { feature: "Стандарт ЮНИДО / ЕБРР", upgrow: true, chatgpt: false, template: false, consultant: "зависит" },
-  { feature: "Word + питч-презентация", upgrow: true, chatgpt: false, template: "только шаблон", consultant: true },
-  { feature: "Время готовности", upgrow: "10–20 мин", chatgpt: "сразу, но неточно", template: "самостоятельно", consultant: "2–4 недели" },
-  { feature: "Стоимость", upgrow: "от плана", chatgpt: "~$20/мес", template: "бесплатно", consultant: "100–400 тыс. руб." },
+  { feature: "Реальные цены конкурентов со страницей, откуда они взяты", upgrow: true, chatgpt: "частично", template: false, consultant: true },
+  { feature: "Объём рынка с источником, годом, методом и диапазоном", upgrow: true, chatgpt: "частично", template: false, consultant: "зависит" },
+  { feature: "Цифры считает код, а не пишет модель", upgrow: true, chatgpt: false, template: "ваши формулы", consultant: true },
+  { feature: "Слабые доказательства отмечены, вердикт ограничен (агент-скептик)", upgrow: true, chatgpt: false, template: false, consultant: "частично" },
+  { feature: "Бизнес-план по структуре ЮНИДО / ЕБРР", upgrow: "услуга эксперта сейчас; PlanMaster в разработке", chatgpt: false, template: false, consultant: "зависит" },
+  { feature: "Время готовности", upgrow: "8–15 мин (исследование рынка)", chatgpt: "минуты", template: "самостоятельно", consultant: "дни–недели" },
+  { feature: "Стоимость", upgrow: "бесплатно в бете", chatgpt: "бесплатно / платные тарифы", template: "бесплатно", consultant: "за проект" },
 ];
 
 const reasons = [
   {
     icon: "🔍",
-    title: "RAG-архитектура вместо угадывания",
-    text: "Search Agent собирает живые данные из 50+ верифицированных источников — Google Maps, Statista, открытые реестры, отраслевые базы. Только после сбора данных LLM обрабатывает верифицированный контекст при температуре ≤ 0,2.",
+    title: "Сначала данные, потом текст",
+    text: "Конкуренты и отзывы — из Google Maps, цены — с площадок доставки и собственных сайтов конкурентов, объём рынка — из опубликованных отчётов и статистики. Цифры берутся со страниц, найденных в момент запроса, а не из памяти модели.",
   },
   {
     icon: "🧮",
-    title: "Python-расчёты вместо ИИ-оценок",
-    text: "Все финансовые модели — P&L, денежный поток, точка безубыточности, прогноз на 3 года — рассчитываются детерминированными Python-скриптами. Числа математически точны, а не «похожи на правду».",
+    title: "Цифры считает код",
+    text: "Средний чек и объём рынка (TAM, SAM, SOM), а в PlanMaster — и финансовая модель, считаются детерминированными скриптами на Python. В средний чек идут только цены названных конкурентов.",
   },
   {
     icon: "🕵️",
-    title: "Skeptic Agent проверяет каждый раздел",
-    text: "Встроенный агент сверяет все ключевые показатели с живыми источниками. Доля рынка 90%? Маржа 300%? Окупаемость 2 месяца? Агент помечает и требует исправлений до выдачи документа.",
+    title: "Скептик, а не болельщик",
+    text: "Агент-скептик отмечает слабые доказательства и ограничивает вердикт. В нашем примере «Берлин, пицца» вердикт — «условный запуск (пилот)»: число клиентов смоделировано, а не указано, поэтому отчёт просит пилот до вложений.",
   },
   {
     icon: "🏦",
-    title: "Методология ЮНИДО / ЕБРР",
-    text: "Структура плана соответствует международным стандартам банков развития и инвестиционных фондов. Такой документ принимают банки, грантовые комитеты и инвесторы — без дополнительной доработки.",
+    title: "Сделано человеком, который читал планы в банке",
+    text: "Основатель 10 лет проверял бизнес-планы как кредитный специалист банка, затем написал 230+ планов для клиентов в 15 странах. Планы эксперта и PlanMaster строятся по структуре ЮНИДО / ЕБРР, которую ждут банки и фонды.",
   },
 ];
 
@@ -75,7 +71,7 @@ export default function WhyUpgrowplanRu() {
               Почему Upgrowplan, а не ChatGPT или консультант?
             </h1>
             <p style={{ fontSize: "1.1rem", color: "#171717", maxWidth: 640, margin: "0 auto 2rem", lineHeight: 1.65 }}>
-              ИИ без верификации данных — это дорогой генератор правдоподобных ошибок. Вот как Upgrowplan решает проблему галлюцинаций, которая делает обычные ИИ-планы непригодными для банков и инвесторов.
+              ИИ-отчёт хорош ровно настолько, насколько надёжны доказательства за ним. Вот что Upgrowplan делает иначе — и, честно, что хорошо умеют ChatGPT, шаблоны и консультанты.
             </p>
           </div>
         </section>
@@ -84,7 +80,7 @@ export default function WhyUpgrowplanRu() {
         <section style={{ padding: "3.5rem 1rem", background: "#ffffff" }}>
           <div style={{ maxWidth: 900, margin: "0 auto" }}>
             <h2 style={{ fontSize: "clamp(1.7rem, 2.4vw, 2.3rem)", fontWeight: 700, color: "#01346e", marginBottom: "2.5rem", textAlign: "center" }}>
-              4 архитектурных отличия
+              4 отличия, которые важны
             </h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.4rem" }}>
               {reasons.map((r) => (
@@ -155,11 +151,11 @@ export default function WhyUpgrowplanRu() {
               Убедитесь сами
             </h2>
             <p style={{ fontSize: "1.1rem", color: "#d9ebf5", marginBottom: "2rem", lineHeight: 1.65 }}>
-              Создайте бизнес-план с PlanMaster AI и сравните с тем, что даёт ChatGPT. Разница видна с первого раздела.
+              Откройте пример отчёта MarketSense и сравните с тем, что ChatGPT даёт на тот же вопрос: можно ли открыть страницу за каждой цифрой.
             </p>
             <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href="/ru/solutions" style={{ background: "transparent", color: "#d9ebf5", padding: "0.85rem 2rem", borderRadius: 8, textDecoration: "none", fontWeight: 600, fontSize: "1rem", border: "2px solid rgba(217,235,245,0.4)" }}>
-                Все инструменты
+              <Link href="/ru/solutions/marketResearch/descriptionPage#sample-report" style={{ background: "transparent", color: "#d9ebf5", padding: "0.85rem 2rem", borderRadius: 8, textDecoration: "none", fontWeight: 600, fontSize: "1rem", border: "2px solid rgba(217,235,245,0.4)" }}>
+                Посмотреть пример отчёта
               </Link>
             </div>
           </div>

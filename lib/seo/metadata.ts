@@ -134,8 +134,8 @@ export const pageMeta = {
       ru: "Upgrowplan — ИИ-генератор бизнес-планов и анализ рынка",
     },
     description: {
-      en: "Investor-ready business plan in 20 min: synthetic-respondent validation, live market research from 50+ sources, full financial model — UNIDO/EBRD, no fluff.",
-      ru: "Бизнес-план инвесторского уровня за 20 минут: проверка на синтетических респондентах, живое исследование рынка, финмодель — ЮНИДО/ЕБРР, без воды.",
+      en: "Check your market before you invest: real competitors and their prices, market size with source, year and method — in 8–15 minutes. Free beta.",
+      ru: "Проверьте рынок до вложений: реальные конкуренты и их цены, объём рынка с источником, годом и методом — за 8–15 минут. Бесплатная бета.",
     },
     enPath: "/",
     ruPath: "/ru",
@@ -155,12 +155,12 @@ export const pageMeta = {
   },
   products: {
     title: {
-      en: "AI Business Validation Tools for Founders",
-      ru: "ИИ-инструменты валидации бизнеса",
+      en: "Expert Services: Business Plans & Market Research",
+      ru: "Услуги эксперта: бизнес-планы и исследования",
     },
     description: {
-      en: "Upgrowplan's AI suite: market simulation on synthetic respondents, UNIDO/EBRD business plans, live market research, financial modelling, competitor monitoring.",
-      ru: "Набор ИИ Upgrowplan: симуляция рынка на респондентах, бизнес-планы ЮНИДО/ЕБРР, живые исследования рынка, финмоделирование и мониторинг конкурентов.",
+      en: "Business plans, market research and financial models by an economist with 230+ plans in 15 countries and 10 years as a bank credit officer.",
+      ru: "Бизнес-планы, исследования рынка и финмодели от экономиста: 230+ планов в 15 странах и 10 лет кредитным специалистом в банке.",
     },
     enPath: "/products",
     ruPath: "/ru/products",
@@ -207,8 +207,8 @@ export const pageMeta = {
       ru: "ИИ-инструменты валидации стартапа",
     },
     description: {
-      en: "Upgrowplan's AI tools for startup validation: synthetic respondents, live market research, financial modeling, business plans, and investor decks.",
-      ru: "ИИ-инструменты Upgrowplan для валидации стартапов: синтетические респонденты, живые исследования рынка, финмодели, бизнес-планы и инвест-материалы.",
+      en: "Upgrowplan tools: MarketSense AI market research (free beta), FinPilot and Relocation (free); PlanMaster and Business Pulse in development.",
+      ru: "Инструменты Upgrowplan: исследование рынка MarketSense AI (бесплатная бета), FinPilot и Relocation (бесплатно); PlanMaster и Business Pulse — в разработке.",
     },
     enPath: "/solutions",
     ruPath: "/ru/solutions",
@@ -365,8 +365,8 @@ export const pageMeta = {
       ru: "Почему Upgrowplan, а не ChatGPT и консультанты",
     },
     description: {
-      en: "Upgrowplan vs ChatGPT, consultants and Upmetrics: validation before generation — synthetic respondents, live-data RAG, Skeptic Agent, UNIDO/EBRD.",
-      ru: "Upgrowplan против ChatGPT, консультантов и Upmetrics: валидация до генерации — синтет. респонденты, RAG на живых данных, Skeptic Agent, ЮНИДО/ЕБРР.",
+      en: "Upgrowplan vs ChatGPT, templates and consultants: competitor prices with their pages, market size with source and method, a skeptic instead of hype.",
+      ru: "Upgrowplan против ChatGPT, шаблонов и консультантов: цены конкурентов со страницами, объём рынка с источником и методом, скептик вместо восторгов.",
     },
     enPath: "/why-upgrowplan",
     ruPath: "/ru/why-upgrowplan",

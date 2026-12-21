@@ -15,26 +15,26 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
   const logLines = useMemo(
     () => [
       {
-        text: "[Agent: Pitch Pro] Создание Pitch Deck... OK",
+        text: "[Объект] Доставка пиццы, Берлин... подтверждён до запуска",
         speed: 26,
       },
       {
-        text: "[Agent: Market Sense] Конкуренты в Лиссабоне... Найдено 12",
+        text: "[Конкуренты] Google Maps, Берлин... найдено 13 прямых",
         speed: 20,
         source: { name: "Google Maps" },
       },
       {
-        text: "[Agent: Skeptic] Маржа 30%... ВНИМАНИЕ: Слишком оптимистично",
+        text: "[Цены] Меню 14 продавцов (площадка доставки + свои сайты)... OK",
+        speed: 22,
+      },
+      {
+        text: "[Скептик] Клиентов в день не указали, только смоделировано... вердикт: ПИЛОТ",
         speed: 18,
       },
       {
-        text: "[Agent: Fin Pilot] Финмодель (CapEx/OpEx)... Завершено",
+        text: "[Объём рынка] Источник, год, метод, диапазон... оценка помечена",
         speed: 24,
-      },
-      {
-        text: "Поиск по живым источникам (10+)... VERIFIED",
-        speed: 22,
-        source: { name: "Statista" },
+        source: { name: "ResearchAndMarkets" },
       },
     ],
     [],
@@ -47,9 +47,10 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
   const [metricsActive, setMetricsActive] = useState(false);
   // Initial values = final demo values so SSR/crawlers never see zeros;
   // the count-up animation starts only when the section scrolls into view.
-  const [vatRate, setVatRate] = useState(20);
-  const [marketSize, setMarketSize] = useState(1.2);
-  const [growthRate, setGrowthRate] = useState(6.4);
+  // [21.12 · владелец «вариант А»] реальные цифры тестового прогона «Берлин, пицца» (res_18eba10f0132, 10.12.2026), не демо
+  const [vatRate, setVatRate] = useState(12.5);
+  const [marketSize, setMarketSize] = useState(1.76);
+  const [growthRate, setGrowthRate] = useState(4.9);
   const proofRef = useRef<HTMLDivElement | null>(null);
   const skepticRef = useRef<HTMLDivElement | null>(null);
   const pulseRef = useRef<HTMLDivElement | null>(null);
@@ -59,7 +60,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
   const userMarkerRef = useRef<MapboxMarker | null>(null);
   const bizMarkersRef = useRef<MapboxMarker[]>([]);
   const [skepticActive, setSkepticActive] = useState(false);
-  const [confidence, setConfidence] = useState(65);
+  const [confidence, setConfidence] = useState(84);
   const [openSources, setOpenSources] = useState<Set<number>>(new Set());
 
   const toggleSource = (index: number) => {
@@ -384,35 +385,36 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
 
   const deepLogSource = useMemo(
     () => [
+      // [21.12] реальное время этапов прогона «Берлин, пицца» res_18eba10f0132 (журнал прогона, 10.12.2026)
       {
-        ts: "[02:14:45]",
-        tag: "SEARCH_AGENT",
-        text: "Сканирование цен на коммерческую недвижимость в г. Хайфа... Найдено 24 объекта.",
+        ts: "[21:42:17]",
+        tag: "OBJECT",
+        text: "Доставка пиццы, Берлин. Продаётся: пицца целиком с доставкой. Подтверждено до запуска.",
       },
       {
-        ts: "[02:14:48]",
-        tag: "TAX_ENGINE",
-        text: "Сверка с налоговым кодексом 2026. Обновление ставок НДС и муниципальных сборов.",
+        ts: "[21:42:41]",
+        tag: "COMPETITORS",
+        text: "Google Maps, Берлин: конкуренты с рейтингами и реальными отзывами. Каждый проверен: тот же рынок?",
       },
       {
-        ts: "[02:14:52]",
-        tag: "COMPETITOR_V2",
-        text: 'Анализ отзывов Google Maps для кофейни "X" и "Y". Выявление слабых зон (Wi-Fi, сервис).',
+        ts: "[21:42:41]",
+        tag: "REVIEWS",
+        text: "Отзывы: долгое ожидание, неорганизованный сервис, качество ниже ожиданий.",
       },
       {
-        ts: "[02:14:55]",
-        tag: "RAG_VALIDATE",
-        text: "Подтверждение данных о пешеходном трафике (ул. Герцля). Источник: Google Traffic Data.",
+        ts: "[21:43:26]",
+        tag: "MARKET_SIZE",
+        text: "Объём рынка: источник, год, метод, диапазон, уверенность. Нет данных — помечено как оценка.",
       },
       {
-        ts: "[02:15:01]",
-        tag: "PERSONA_SIM",
-        text: "Запуск 6 симуляций аватаров. Тестирование эластичности спроса при цене 22₪ за латте.",
+        ts: "[21:52:24]",
+        tag: "PRICES",
+        text: "Меню 14 продавцов: медиана 15 €, от 4 до 32 €. В расчёт идут только цены названных конкурентов.",
       },
       {
-        ts: "[02:15:05]",
-        tag: "FIN_MODEL",
-        text: "Пересчет точки безубыточности с учетом инфляционного коэффициента 3.2%.",
+        ts: "[21:52:35]",
+        tag: "SKEPTIC",
+        text: "Клиентов в день не указали — их смоделировали. Вердикт ограничен: условный запуск (пилот).",
       },
     ],
     [],
@@ -466,9 +468,9 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
     const duration = 2700;
     const animate = (time: number) => {
       const progress = Math.min((time - start) / duration, 1);
-      setVatRate(Math.round(20 * progress));
-      setMarketSize(parseFloat((1.2 * progress).toFixed(2)));
-      setGrowthRate(parseFloat((6.4 * progress).toFixed(1)));
+      setVatRate(parseFloat((12.5 * progress).toFixed(2)));
+      setMarketSize(parseFloat((1.759 * progress).toFixed(2)));
+      setGrowthRate(parseFloat((4.9 * progress).toFixed(1)));
       if (progress < 1) {
         requestAnimationFrame(animate);
       }
@@ -497,7 +499,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
     const duration = 800;
     const animate = (time: number) => {
       const progress = Math.min((time - start) / duration, 1);
-      setConfidence(Math.round(65 * progress));
+      setConfidence(Math.round(84 * progress));
       if (progress < 1) {
         requestAnimationFrame(animate);
       }
@@ -798,19 +800,21 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
         <section className="hero-2026">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <h1>Проверь идею. Посчитай экономику. Покажи инвестору.</h1>
+              <h1>Проверьте рынок на живых данных — до того, как вложите деньги.</h1>
               <p className="hero-subtitle">
-                Бизнес-план по стандартам UNIDO/EBRD с реальными данными рынка — за 10–20 минут.
-                Синтетические респонденты выявят реальные боли рынка. Skeptic Agent проверит каждую цифру.
+                MarketSense AI находит ваших реальных местных конкурентов и их цены, оценивает объём рынка и
+                отмечает рискованные допущения — за 8–15 минут. У каждой цены указан конкурент и страница, откуда
+                она взята; где данных нет, отчёт пишет «оценка», а не придумывает число.
                 <br />
-                <strong>Результат:</strong> бизнес-план в формате Word + питч-презентация для инвестора или банка.
+                <strong>Результат:</strong> отчёт об исследовании рынка в формате Word. Бесплатная бета по
+                приглашению; полный генератор бизнес-планов PlanMaster — в разработке.
               </p>
               <div className="hero-cta">
                 <Link
-                  href={getLocalePath("/solutions")}
+                  href={getLocalePath("/solutions/marketResearch/descriptionPage#sample-report")}
                   className="btn btn-primary btn-lg"
                 >
-                  Исследовать
+                  Посмотреть пример отчёта
                 </Link>
                 <button
                   className="btn btn-outline-primary btn-lg"
@@ -821,7 +825,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
               </div>
               <div style={{ margin: "0 0 1.75rem", textAlign: "center" }}>
                 <p style={{ fontSize: "0.8rem", color: "#64748b", marginBottom: "0.5rem", fontWeight: 500 }}>
-                  Или запросите ранний доступ к MarketSense AI:
+                  Бесплатная бета MarketSense AI:
                 </p>
                 {heroSubmitted ? (
                   <p style={{ color: "#0683f5", fontWeight: 600, fontSize: "0.95rem" }}>
@@ -868,12 +872,12 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                   <span className="proof-label">бизнес-планов</span>
                 </div>
                 <div>
-                  <span className="proof-number">15+ лет</span>
-                  <span className="proof-label">экспертизы</span>
+                  <span className="proof-number">15 стран</span>
+                  <span className="proof-label">рынков в наших планах</span>
                 </div>
                 <div>
-                  <span className="proof-number">UNIDO / EBRD</span>
-                  <span className="proof-label">стандарты моделей</span>
+                  <span className="proof-number">10 лет</span>
+                  <span className="proof-label">проверял планы в банке</span>
                 </div>
               </div>
             </div>
@@ -884,22 +888,19 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
           <div className="container rag-grid">
             <div className="rag-copy">
               <h2>
-                Upgrowplan создаёт и проверяет бизнес-планы на живых данных.
+                Сначала факты, потом текст.
                 <span className="accent-inline">
                   {" "}
-                  Это не генератор текста, а пошаговая валидация каждого факта.
+                  Это не генератор текста: конкуренты, цены и объём рынка находятся и проверяются кодом до того, как ИИ напишет хоть слово.
                 </span>
               </h2>
               <p className="micro-copy">
-                Сервис создает основу, контекст будущего документа на основании
-                результатов поиска. Мы обрабатываем ваш запрос и декомпозируем
-                его на тысячи параметров, которые будут кирпичиками вашего
-                бизнеса. Каждый параметр получает свое значение на основании
-                обработки данных из интернета. Тут мы изолируем искусственный
-                интеллект от формирования ядра контекста. Это резко снижает риск
-                галлюцинаций: ИИ не выдумывает цифры, факты или инсайты, а
-                выбирает и структурирует то, что найдено в источниках, и
-                каждая ключевая цифра сопровождается ссылкой.
+                Сервис сначала уточняет, что именно вы продаёте и с кем вас
+                сравнивать, затем собирает данные: карты, площадки доставки,
+                сайты конкурентов, опубликованные оценки рынка. ИИ не участвует в
+                сборе и не придумывает цифры — он разбирает найденное, а расчёты
+                делает код. Каждая ключевая цифра сопровождается ссылкой, а где
+                данных нет, это прямо написано.
               </p>
             </div>
             <div className="rag-console">
@@ -971,11 +972,11 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
           <div className="container">
             <div className="proof-head">
               <h2>
-                Каждая цифра в вашем бизнес-плане или маркетинговом отчёте имеет автора.
+                Каждая цифра в вашем отчёте о рынке имеет автора.
                 <span className="accent-inline">
                   {" "}
-                  Прямые ссылки на конкурентов, объявления рынка труда,
-                  предложения сырья и оборудования, налоговый кодекс 2026 года.
+                  Цена конкурента — со страницей, откуда она взята; объём рынка —
+                  с источником, годом и методом расчёта.
                 </span>
               </h2>
             </div>
@@ -983,21 +984,26 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
               <div className="proof-note">
                 <h4>Что это значит для вас</h4>
                 <p className="micro-copy">
-                  Мы используем RAG (Retrieval-Augmented Generation), это
-                  генерация с расширенными возможностями поиска. ИИ сначала
-                  находит актуальные документы, проверяет актуальность для
-                  вашего кейса и только затем использует их для создания бизнес
-                  плана или исследования рынка.
+                  Сначала собираются данные — карты, площадки доставки, сайты
+                  конкурентов, опубликованные оценки рынка. ИИ только читает
+                  найденное, цифры считает код. Если какой-то цифры нет, отчёт
+                  показывает формулу и помечает её как оценку.
                 </p>
                 <div className="proof-result">
-                  Результат: каждая ключевая цифра — со ссылкой на источник,
-                  спорные выводы помечаются.
+                  Результат: страницу за каждой ключевой цифрой можно открыть и
+                  проверить самому.
                 </div>
+                <p className="micro-copy">
+                  Пример: доставка пиццы в Берлине, прогон 10.12.2026. Это
+                  тестовый кейс нашей команды, а не отчёт клиента — данные и идеи
+                  клиентов конфиденциальны: они никогда не публикуются и не
+                  показываются другим пользователям.
+                </p>
               </div>
               <div className="report-card">
-                <div className="report-title">Реальные источники данных</div>
+                <div className="report-title">Доставка пиццы, Берлин · 10.12.2026</div>
                 <p className="micro-copy">
-                  Ставка НДС (Франция, 2026):
+                  Типичная цена пиццы, Pizza De Lux (Берлин):
                   <span
                     className="source-ref"
                     onClick={() => toggleSource(0)}
@@ -1013,7 +1019,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                         />
                       </svg>
                     </span>{" "}
-                    <span className="source-rate">{vatRate}% [1]</span>
+                    <span className="source-rate">{vatRate.toFixed(2)} € [1]</span>
                     <span
                       className={`source-card${openSources.has(0) ? " open" : ""}`}
                     >
@@ -1025,12 +1031,12 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                           />
                         </svg>
                       </span>
-                      Налоговое управление Франции (DGFiP), 2026
+                      Pizza De Lux — меню на собственном сайте ресторана
                       <span className="source-quote">
-                        «Taux normal de 20 %» — стандартная ставка НДС.
+                        6 цен в меню от 11,90 до 32 €; типичная пицца 12,50 € (проверено 10.12.2026).
                       </span>
                       <a
-                        href="https://www.impots.gouv.fr/particulier/plusieurs-taux-de-tva"
+                        href="https://www.pizzadelux.de/"
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -1040,7 +1046,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                   </span>
                 </p>
                 <p className="micro-copy">
-                  Объем рынка (coffee subscriptions):
+                  Рынок пиццы, Германия (2023):
                   <span
                     className="source-ref"
                     onClick={() => toggleSource(1)}
@@ -1056,7 +1062,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                         />
                       </svg>
                     </span>{" "}
-                    <span className="source-rate">${marketSize}B [2]</span>
+                    <span className="source-rate">${marketSize.toFixed(2)} млрд [2]</span>
                     <span
                       className={`source-card${openSources.has(1) ? " open" : ""}`}
                     >
@@ -1068,12 +1074,12 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                           />
                         </svg>
                       </span>
-                      Statista Market Outlook, 2026
+                      ResearchAndMarkets на Yahoo Finance, 15.01.2025
                       <span className="source-quote">
-                        «Рынок coffee subscription достиг $1.2B».
+                        «The Germany Pizza Market was valued at USD 1.759 billion in 2023».
                       </span>
                       <a
-                        href="https://www.statista.com"
+                        href="https://uk.finance.yahoo.com/news/germany-pizza-market-growth-forecast-115800423.html"
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -1083,7 +1089,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                   </span>
                 </p>
                 <p className="micro-copy">
-                  Ежегодный рост рынка:
+                  Рейтинг Pizziamo в Google Maps (259 отзывов):
                   <span
                     className="source-ref"
                     onClick={() => toggleSource(2)}
@@ -1099,7 +1105,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                         />
                       </svg>
                     </span>{" "}
-                    <span className="source-rate">{growthRate}% [3]</span>
+                    <span className="source-rate">{growthRate.toFixed(1)} [3]</span>
                     <span
                       className={`source-card${openSources.has(2) ? " open" : ""}`}
                     >
@@ -1111,12 +1117,12 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                           />
                         </svg>
                       </span>
-                      Google Maps + Reviews Index, 2026
+                      Google Maps — карточка заведения
                       <span className="source-quote">
-                        «Средний рост спроса 6.4% YoY».
+                        Рейтинг 4,9 по 259 отзывам (10.12.2026). Рейтинги меняются — откройте карточку, чтобы увидеть сегодняшний.
                       </span>
                       <a
-                        href="https://maps.google.com"
+                        href="https://www.google.com/maps/place/?q=place_id:ChIJLb2dzItPqEcRcLwxOnWf9xg"
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -1144,13 +1150,14 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                 </span>
               </h2>
               <p className="micro-copy">
-                Мы готовим вас к худшему сценарию, чтобы вы были готовы к
-                лучшему.
+                ИИ, который называет любую идею перспективной, — это не проверка.
+                В берлинском примере вердикт — «условный запуск (пилот)»: число
+                клиентов было смоделировано, а не указано заказчиком.
               </p>
             </div>
             <div className="skeptic-widget">
               <div className="score-row">
-                <span>Показатель доверия</span>
+                <span>Уверенность источников (пример Берлина)</span>
                 <strong>{confidence}/100</strong>
               </div>
               <div className="score-bar">
@@ -1168,20 +1175,21 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                     />
                   </svg>
                 </span>
-                «Вы указали рост 20% в месяц. Исторические данные вашей ниши
-                показывают максимум 8%. Откуда возьмутся лишние 12%?»
+                «Число клиентов в день не указано — оно смоделировано по отраслевым
+                ориентирам. Запуск не рекомендуется, пока пилот и реальные заказы
+                его не подтвердят».
               </div>
               <div className="red-flags">
                 <details>
                   <summary>[!] Риск: Конкуренция</summary>
                   <div className="flag-detail">
-                    Насыщенность рынка в 3.2 раза выше региональной нормы.
+                    13 прямых конкурентов в Берлине, у большинства рейтинг 4,5–4,9 в Google Maps.
                   </div>
                 </details>
                 <details>
-                  <summary>[!] Риск: Завышенная стоимость лида</summary>
+                  <summary>[!] Риск: Надёжность цен</summary>
                   <div className="flag-detail">
-                    Стоимость привлечения клиента выше плана на 40%.
+                    Цены на пиццу — от 4 до 32 € (разброс ×8): медиана 15 € — ориентир, она зависит от вашего сегмента.
                   </div>
                 </details>
               </div>
@@ -1214,19 +1222,18 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
           <div className="container persona-grid">
             <div className="persona-copy">
               <h2>
-                Мы создаём ваших виртуальных покупателей и проверяем вашу гипотезу.
+                Скоро вернётся: виртуальные покупатели для проверки гипотезы.
                 <span className="accent-inline">
                   {" "}
-                  Теперь можно спросить тех, кто действительно купит или скажет, почему это не интересно.
+                  Synth Focus Lab временно недоступен — откроем его снова после проверки качества.
                 </span>
               </h2>
               <p className="micro-copy">
-                Вы задаете сервису Synth Focus Lab начальные данные в виде
-                описания бизнес-идеи, ребрендинга продукта или новой фичи, а
-                также локации. Лаборатория создает до 10 виртуальных персонажей
-                из вашей аудитории в нужном районе и позволяет моментально
-                проверить любую бизнес‑гипотезу. Также на их основе могут быть
-                созданы до 100 виртуальных респондентов для формирования
+                Вы даёте Synth Focus Lab бизнес-идею, ребрендинг продукта или
+                новую функцию и локацию. Лаборатория создаёт виртуальных
+                персонажей из вашей аудитории и показывает, как они реагируют на
+                предложение и на несколько вариантов цены. Это направление для
+                ранней проверки, а не замена разговорам с реальными клиентами.
               </p>
             </div>
             <div className="persona-content">
@@ -1332,10 +1339,9 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                 Хватит «внедрять ИИ». Просто начните им пользоваться.
                 <span className="accent-inline">
                   {" "}
-                  Business Pulse — это не чат-бот, а ваш ежедневный цифровой
-                  департамент. Мы объединили живой поиск и нейронные связи,
-                  чтобы вы получали выжимку смыслов для роста прибыли. Каждое
-                  утро.
+                  В разработке: Business Pulse будет следить за ценами,
+                  отзывами конкурентов и правилами вокруг вашего бизнеса и
+                  присылать только то, что влияет на прибыль. Экран ниже — пример.
                 </span>
               </h2>
               <div className="pulse-tabs">
@@ -1357,7 +1363,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                 href={getLocalePath("/solutions/businessPulse")}
                 className="btn btn-primary btn-lg"
               >
-                Подключить
+                Записаться в ранний доступ
               </Link>
             </div>
             <div className="pulse-dashboard">
@@ -1366,7 +1372,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                   <span>Business Pulse</span>
                   <span className="live-sync">
                     <span className="live-dot"></span>
-                    Live: мониторинг цен и законов
+                    Пример: мониторинг цен и законов
                   </span>
                 </div>
                 <div className="device-map">
@@ -1521,10 +1527,10 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
           <div className="container">
             <div className="anti-title-row">
               <h2>
-                Мы полностью отказались от шаблонов.
+                Никаких шаблонов. Ваш рынок, а не «средний по больнице».
                 <span className="accent-inline">
                   {" "}
-                  Каждое слово в вашем бизнес-плане рождается в момент запроса. Мы проектируем ваш бизнес на живых данных вашего города, улицы и ниши.
+                  Конкуренты, цены и отзывы собираются для вашего города и ниши в момент запроса.
                 </span>
               </h2>
             </div>
@@ -1538,21 +1544,20 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                     <div className="layer-upgrow">
                       <div className="upgrow-fixed">
                         <div className="upgrow-live">
-                          ● RAG AGENTS: VERIFIED
+                          ● ЖИВЫЕ ДАННЫЕ · 10.12.2026
                         </div>
-                        <h4>Стратегия: Haifa, Hadar District | April 2026</h4>
+                        <h4>Доставка пиццы: Берлин</h4>
                         <p>
-                          Студенты Техниона (ул. Герцля) формируют 65% утреннего
-                          трафика. Пик: 08:15 — 09:30. Ожидаемый чек: 18–22 ₪.
+                          13 прямых конкурентов в Google Maps, рейтинг 4,5–4,9.
+                          Больше всего отзывов: Lovebirds (2 276) и Pizza Nostra (1 978).
                         </p>
                         <p>
-                          В радиусе 150м — 4 точки. Конкурент "Cafe X" снизил
-                          оценку до 3.8. Ваша точка входа: лучший Wi‑Fi и
-                          веганское меню (спрос в районе +40%).
+                          Цены на пиццу у 14 продавцов (площадка доставки и их
+                          собственные сайты): 4–32 €, медиана 15 €.
                         </p>
                         <p>
-                          Аренда лота #442: 8,400 ₪ + муниципальный налог.
-                          Лицензия на вывеску в Хайфе: ожидание 14 дней.
+                          На что жалуются клиенты в отзывах: долгое ожидание,
+                          неорганизованный сервис, качество ниже ожиданий.
                         </p>
                       </div>
                     </div>
@@ -1595,13 +1600,13 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                 </p>
                 <ul>
                   <li>
-                    Живой поиск: наши агенты «ногами» обходят улицы вашего города или сайты прямых конкурентов.
+                    Живой поиск: конкуренты — из Google Maps, цены — с площадок доставки и собственных сайтов конкурентов.
                   </li>
                   <li>
-                    Никакой воды: мы пишем про цены у вашего соседа справа.
+                    Никакой воды: у каждой цены указан конкурент и страница, откуда она взята.
                   </li>
                   <li>
-                    Проверка гипотез: данные сверяются с трендами и бенчмарками этого месяца.
+                    Честные пробелы: где данных нет, отчёт пишет «оценка» и показывает формулу.
                   </li>
                 </ul>
               </div>
@@ -1616,10 +1621,10 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                 <div className="row align-items-center gy-4">
                   <div className="col-lg-5 text-center">
                     <h2 className="deep-title">
-                      Наш бизнес-план не создаётся за 30 секунд.
+                      Исследование рынка не делается за 30 секунд.
                       <span className="accent-inline">
                         {" "}
-                        Чтобы собрать и проверить данные, сформировать и опросить виртуальных покупателей и проверить факты скептиком — нам нужно 10–15 минут.
+                        Найти конкурентов, собрать их цены и проверить каждую цифру скептиком — это 8–15 минут.
                       </span>
                     </h2>
                   </div>
@@ -1651,23 +1656,22 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                   <h4>Почему наши агенты не отвечают мгновенно?</h4>
                   <ul>
                     <li>
-                      Мы не галлюцинируем: обычный чат-бот придумывает цифру за
-                      секунду. Наш RAG-агент тратит 3 минуты только на поиск
-                      реальных объявлений об аренде в вашем районе.
+                      Мы не придумываем цифры: чат-бот пишет цену за секунду. Мы
+                      открываем меню и прайсы конкурентов и оставляем только
+                      цены, у которых есть названный конкурент.
                     </li>
                     <li>
-                      Мы сверяем законы: система запрашивает актуальные
-                      налоговые справочники.
+                      Мы показываем метод: объём рынка — с источником, годом,
+                      методом, диапазоном и уровнем уверенности.
                     </li>
                     <li>
-                      Мы думаем за покупателя: прогоняем идею через 6 цифровых
-                      аватаров, чтобы понять, купят они продукт или нет.
+                      Мы говорим, чего не хватает: если число клиентов —
+                      догадка, вердикт не поднимется выше «пилота».
                     </li>
                   </ul>
                   <div className="deep-result">
-                    Итог: вы тратите 15 минут на ожидание, чтобы сэкономить 15
-                    месяцев жизни и миллионы инвестиций в заведомо провальную
-                    локацию.
+                    Итог: 15 минут ожидания вместо вложений в рынок, который вы
+                    не проверили.
                   </div>
                 </div>
               </div>
@@ -1680,11 +1684,12 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
             <div className="row align-items-center gy-4">
               <div className="col-lg-5">
                 <h2>
-                  Метрики, которые понятны обычному человеку.
+                  Дальше — в PlanMaster: метрики, понятные обычному человеку.
                   <span className="accent-inline">
                     {" "}
-                    Мы понимаем, что вы открываете бизнес, чтобы созидать, а не
-                    чтобы круглосуточно смотреть в Excel.
+                    Генератор бизнес-планов в разработке. Вы открываете бизнес,
+                    чтобы созидать, а не смотреть в Excel, — карточки ниже
+                    показывают формат, который мы строим.
                   </span>
                 </h2>
                 <ul className="micro-copy">
@@ -1825,9 +1830,9 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
           <div className="container">
             <div className="row g-3 reality-questions">
               {[
-                "Вы знаете точную стоимость аренды и муниципальный налог на выбранной улице на апрель 2026?",
-                "Вы в курсе, на что жалуются 20% клиентов вашего ближайшего конкурента в Google Maps прямо сейчас?",
-                "Ваша финансовая модель учитывает последние изменения в трудовом законодательстве и социальные взносы на текущий квартал?",
+                "Вы знаете реальные цены 10 ближайших конкурентов — сегодня, а не год назад?",
+                "Вы в курсе, на что жалуются клиенты вашего ближайшего конкурента в Google Maps прямо сейчас?",
+                "Можете сказать, откуда взята ваша цифра объёма рынка — источник, год и метод?",
               ].map((question, idx) => (
                 <div className="col-12 col-md-4" key={question}>
                   <div className="reality-card h-100">
@@ -1871,10 +1876,10 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                   <>
                     <h3>Время заполнить пробелы.</h3>
                     <p className="micro-copy">
-                      Бизнес не прощает галлюцинаций. Даже одна ошибка в расчете
-                      аренды или налогах может съесть вашу прибыль за первый
-                      год. Наши RAG-агентства уже нашли ответы на эти вопросы.
-                      Получите их через 15 минут.
+                      Бизнес не прощает выдуманных цифр. Даже один неверный
+                      средний чек может съесть прибыль первого года. MarketSense
+                      находит конкурентов, их цены и объём рынка с источниками —
+                      за 8–15 минут.
                     </p>
                   </>
                 ) : (
@@ -1884,19 +1889,19 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                     </h3>
                     <p className="micro-copy">
                       Но профессионалы знают: цена ошибки слишком велика, чтобы
-                      доверять одному источнику. Используйте Upgrowplan как
-                      Stress-Test: сверьте свои расчеты с независимыми данными
-                      ИИ-агентов. Если мы найдем расхождение — это спасет ваши
-                      деньги. Если нет — вы получите железобетонную уверенность.
+                      доверять одному источнику. Используйте MarketSense как
+                      второе мнение: сверьте свои цифры с реальными ценами
+                      конкурентов и объёмом рынка, у которого виден источник. Если
+                      есть расхождение — вы найдёте его до того, как потратите деньги.
                     </p>
                   </>
                 )}
                 <div className="reality-actions">
                   <Link
-                    href="/ru/ai-business-plan-generator"
+                    href="/ru/solutions/marketResearch/descriptionPage"
                     className="btn btn-primary btn-lg"
                   >
-                    Создать бизнес-план
+                    Проверить мой рынок
                   </Link>
                 </div>
               </div>

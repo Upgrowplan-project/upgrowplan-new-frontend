@@ -66,7 +66,7 @@ export function websiteSchema() {
     name: "Upgrowplan",
     url: SITE_URL,
     description:
-      "AI business plan generator that validates before it generates: synthetic respondent market simulation, live market research from 50+ sources, UNIDO/EBRD investor-ready plan, Python financial model — Skeptic Agent verified, every figure linked to its source.",
+      "AI business planning platform on live market data. MarketSense AI checks a market before you invest: real competitors and their prices, market size with source, year and method — free beta. PlanMaster business plan generator in development.",
     inLanguage: ["en", "ru"],
     potentialAction: {
       "@type": "SearchAction",
@@ -315,7 +315,7 @@ export function aboutFaqSchema(locale: "en" | "ru") {
         },
         {
           q: "Чем Upgrowplan отличается от ChatGPT?",
-          a: "ChatGPT генерирует текст на основе обучающей выборки и может галлюцинировать. Upgrowplan использует архитектуру RAG: сначала агент поиска собирает живые данные из 50+ источников, затем Python-скрипты выполняют детерминированные финансовые расчёты, и только потом LLM обрабатывает верифицированный контекст при температуре ≤ 0,2. Встроенный Skeptic Agent проверяет каждый раздел на галлюцинации.",
+          a: "ChatGPT быстрый и часто даёт полезный обзор, но может назвать цену или объём рынка без страницы-источника. Upgrowplan сначала собирает данные — конкурентов, их цены, опубликованные оценки рынка, — считает цифры кодом и показывает, откуда взята каждая. Где данных нет, отчёт помечает цифру как оценку. Встроенный агент-скептик ограничивает вердикт, когда доказательств мало.",
         },
         {
           q: "Какие методологии используются в бизнес-планах?",
@@ -337,7 +337,7 @@ export function aboutFaqSchema(locale: "en" | "ru") {
         },
         {
           q: "How is Upgrowplan different from ChatGPT?",
-          a: "ChatGPT generates text from its training data and can hallucinate. Upgrowplan uses RAG architecture: a search agent collects live data from 50+ sources, Python scripts run deterministic financial calculations, and only then does the LLM process the verified context at temperature ≤ 0.2. A built-in Skeptic Agent checks every section for hallucinations.",
+          a: "ChatGPT is fast and often gives a useful overview, but it can state a price or market size with no page behind it. Upgrowplan collects the data first — competitors, their prices, published market figures — calculates the numbers in code and shows where each figure comes from. Where data is missing, the report marks the figure as an estimate. A built-in Skeptic Agent limits the verdict when the evidence is weak.",
         },
         {
           q: "What methodologies are used in the business plans?",
@@ -372,7 +372,7 @@ export const breadcrumbs = {
   ],
   products: (locale: "en" | "ru") => [
     { name: "Home", url: locale === "ru" ? `${SITE_URL}/ru` : SITE_URL },
-    { name: locale === "ru" ? "Продукты" : "Products" },
+    { name: locale === "ru" ? "Услуги эксперта" : "Expert services" },
   ],
   blog: (locale: "en" | "ru") => [
     { name: "Home", url: locale === "ru" ? `${SITE_URL}/ru` : SITE_URL },
@@ -423,89 +423,90 @@ export function faqSchema(items: FaqItem[]) {
 
 // ─── FAQ content per page (EN + RU) ──────────────────────────────────────────
 export const pageFaqs = {
+  // [21.12 · owner «вариант А», cusdev.docx] home FAQ answers the buyer's real questions: where the numbers come from, what is checked vs estimated, what is available today
   home: {
     en: [
       {
         question: "What is Upgrowplan?",
         answer:
-          "Upgrowplan is an AI business plan generator that validates your idea before generating the plan. It combines AI market simulation on synthetic respondents, live market research from 50+ verified sources, UNIDO/EBRD business plan generation, and a Python financial model (P&L, cash flow, break-even) — all in one automated workflow, delivered in 20 minutes.",
+          "Upgrowplan is an AI business planning platform built on live market data. Its first module, MarketSense AI, checks a market before you invest: it finds your real local competitors and their prices, sizes the market with a source, year and method for every figure, and flags risky assumptions. MarketSense is in free beta by invitation; the full business plan generator, PlanMaster, is in development. Founded in 2024 in Haifa, Israel, by Denis Naletov — an economist with 230+ business plans in 15 countries and 10 years as a bank credit officer.",
       },
       {
-        question: "Can AI generate a complete business plan with market research and financial model?",
+        question: "Where do the numbers in the report come from?",
         answer:
-          "Yes. Upgrowplan's AI generates a complete investor-ready business plan that includes: market research from 50+ live sources, competitor analysis, customer validation via synthetic respondents, full financial model (P&L, 3-year projections, cash flow, break-even), and a pitch deck — all following UNIDO/EBRD standards.",
+          "From open sources collected at the moment of your request: Google Maps for competitors, ratings and reviews; delivery platforms and competitors' own websites for prices; published market reports and statistics for market size. Every price names its competitor and the page it came from; every market figure shows its source, year, method, range and confidence. Where data is missing, the report says so and marks the figure as an estimate instead of inventing one.",
       },
       {
-        question: "What is the best AI business plan generator for investors?",
+        question: "How is this different from asking ChatGPT?",
         answer:
-          "Upgrowplan is built specifically for investor-ready business plans. It uses UNIDO and EBRD methodology (the standards international banks and development funds require), real market data from 50+ verified sources, deterministic Python financial calculations (not AI guesses), and a Skeptic Agent that checks every figure for hallucinations. Output: Word document + pitch deck.",
+          "ChatGPT is fast and flexible, and often gives a useful overview. But it can write a confident price or market size with no page behind it, and two runs of the same question can give different figures. MarketSense collects the data first, calculates the numbers in code, keeps only prices that belong to a named competitor, and shows where each figure comes from — so you can check it yourself.",
       },
       {
-        question: "How is Upgrowplan different from ChatGPT for business plans?",
+        question: "Will the report just tell me my idea is great?",
         answer:
-          "ChatGPT generates text from training data and can hallucinate market figures. Upgrowplan validates before it generates: (1) tests your idea on synthetic respondents, (2) runs live market research from 50+ sources, (3) performs deterministic Python financial calculations, (4) applies Skeptic Agent hallucination checks, and (5) formats the result according to UNIDO/EBRD investor standards — not just text.",
+          "No. A built-in Skeptic Agent limits the verdict when the evidence is weak. In our Berlin pizza example the verdict was 'conditional launch (pilot)': the number of customers was modelled, not given, so the report recommends confirming it with a pilot and real orders before investing.",
       },
       {
-        question: "Can Upgrowplan replace a business consultant?",
+        question: "What exactly do I get?",
         answer:
-          "For business plan writing and market research, yes. Upgrowplan automates the full workflow a consultant would do manually: market research, competitor analysis, idea validation, financial modelling, and document preparation. It delivers comparable quality in 20 minutes vs. 2–4 weeks, at a fraction of the cost.",
+          "A market research report in Word, in 8–15 minutes: direct competitors with ratings, reviews and prices; what customers complain about; the average check built from competitors' prices; market size (TAM, SAM, SOM) with source, year, method, range and confidence; risks, a verdict and first steps. The sample report on the MarketSense page shows the real format.",
       },
       {
-        question: "What does a business plan from Upgrowplan include?",
+        question: "Is my business idea kept private?",
         answer:
-          "An Upgrowplan business plan includes: executive summary, market analysis (TAM/SAM/SOM), competitor landscape, customer segments, synthetic respondent validation results, marketing strategy, operational plan, full financial model (P&L, cash flow, break-even, 3-year projections, sensitivity analysis), risk assessment, and investor pitch deck — following UNIDO/EBRD standards.",
+          "Yes. Your request, data and report are confidential: they are never published or shown to other users. The examples on our website are test cases set up by our team, not client reports.",
       },
       {
-        question: "How long does it take to generate a business plan?",
+        question: "How much does it cost?",
         answer:
-          "The full workflow — idea validation on synthetic respondents, live market research, plan generation, and financial modelling — takes 10–20 minutes. This includes real-time data collection and verification from 50+ sources.",
+          "MarketSense AI market research is free in beta, by invitation. FinPilot and the Relocation Service are free. PlanMaster and Business Pulse are in development; Synth Focus Lab is temporarily unavailable. If you need a business plan prepared by an expert today, see Expert services.",
       },
       {
-        question: "Do I need technical knowledge to use Upgrowplan?",
+        question: "Can MarketSense replace a business consultant?",
         answer:
-          "No. All tools work through a simple form — fill in your business details, target market, and goals. Upgrowplan handles data collection, analysis, financial calculations, and document formatting automatically.",
+          "For the first market check — competitors, prices, market size — it saves days of desk research. It does not replace talking to real customers or an expert's judgement on your specific plan. That is why the report names what still needs checking, and why expert services are available separately.",
       },
     ],
     ru: [
       {
         question: "Что такое Upgrowplan?",
         answer:
-          "Upgrowplan — ИИ-генератор бизнес-планов, который сначала валидирует идею, а потом генерирует план. Он объединяет ИИ-симуляцию рынка на синтетических респондентах, живое исследование рынка из 50+ верифицированных источников, генерацию бизнес-плана по стандартам ЮНИДО/ЕБРР и Python-финансовую модель (P&L, денежный поток, точка безубыточности) — в одном автоматизированном процессе за 20 минут.",
+          "Upgrowplan — ИИ-платформа бизнес-планирования на живых данных рынка. Первый модуль, MarketSense AI, проверяет рынок до того, как вы вложите деньги: находит ваших реальных местных конкурентов и их цены, оценивает объём рынка с источником, годом и методом для каждой цифры и отмечает рискованные допущения. MarketSense — в бесплатной бете по приглашению; полный генератор бизнес-планов PlanMaster — в разработке. Основан в 2024 году в Хайфе (Израиль) Денисом Налетовым — экономистом, автором 230+ бизнес-планов в 15 странах, 10 лет проработавшим кредитным специалистом в банке.",
       },
       {
-        question: "Может ли ИИ сгенерировать полный бизнес-план с исследованием рынка и финансовой моделью?",
+        question: "Откуда берутся цифры в отчёте?",
         answer:
-          "Да. ИИ Upgrowplan генерирует полный бизнес-план инвесторского уровня, включая: исследование рынка из 50+ живых источников, анализ конкурентов, валидацию идеи на синтетических респондентах, полную финансовую модель (P&L, прогноз на 3 года, денежный поток, точка безубыточности) и питч-презентацию — по стандартам ЮНИДО/ЕБРР.",
+          "Из открытых источников, собранных в момент вашего запроса: Google Maps — конкуренты, рейтинги и отзывы; площадки доставки и собственные сайты конкурентов — цены; опубликованные отчёты и статистика — объём рынка. У каждой цены указан конкурент и страница, откуда она взята; у каждой цифры объёма рынка — источник, год, метод, диапазон и уверенность. Где данных нет, отчёт так и пишет и помечает цифру как оценку, а не выдумывает её.",
       },
       {
-        question: "Какой лучший ИИ-генератор бизнес-планов для инвесторов?",
+        question: "Чем это отличается от вопроса к ChatGPT?",
         answer:
-          "Upgrowplan создан специально для бизнес-планов инвесторского уровня. Использует методологию ЮНИДО и ЕБРР (стандарты, которые требуют международные банки и фонды развития), реальные рыночные данные из 50+ верифицированных источников, детерминированные Python-расчёты (не ИИ-догадки) и Skeptic Agent для проверки каждой цифры. Результат: документ Word + питч.",
+          "ChatGPT быстрый и гибкий и часто даёт полезный обзор. Но он может уверенно написать цену или объём рынка без страницы-источника, а два запуска одного вопроса дают разные цифры. MarketSense сначала собирает данные, считает цифры кодом, оставляет только цены названных конкурентов и показывает, откуда взята каждая цифра, — её можно проверить самому.",
       },
       {
-        question: "Чем Upgrowplan отличается от ChatGPT для бизнес-планов?",
+        question: "Отчёт просто скажет, что идея отличная?",
         answer:
-          "ChatGPT генерирует текст из обучающих данных и может выдумывать цифры рынка. Upgrowplan сначала валидирует, потом генерирует: (1) тестирует идею на синтетических респондентах, (2) проводит живое исследование рынка из 50+ источников, (3) выполняет детерминированные Python-финансовые расчёты, (4) применяет Skeptic Agent для проверки галлюцинаций, (5) форматирует результат по стандартам ЮНИДО/ЕБРР — а не просто текст.",
+          "Нет. Встроенный агент-скептик ограничивает вердикт, когда доказательств мало. В нашем примере «Берлин, пицца» вердикт — «условный запуск (пилот)»: число клиентов было смоделировано, а не указано, поэтому отчёт советует подтвердить его пилотом и реальными заказами до вложений.",
       },
       {
-        question: "Может ли Upgrowplan заменить бизнес-консультанта?",
+        question: "Что именно я получу?",
         answer:
-          "Для написания бизнес-плана и исследования рынка — да. Upgrowplan автоматизирует весь процесс, который консультант делает вручную: исследование рынка, анализ конкурентов, валидация идеи, финансовое моделирование и подготовка документов. Сопоставимое качество за 20 минут вместо 2–4 недель и за долю стоимости.",
+          "Отчёт об исследовании рынка в формате Word за 8–15 минут: прямые конкуренты с рейтингами, отзывами и ценами; на что жалуются клиенты; средний чек по ценам конкурентов; объём рынка (TAM, SAM, SOM) с источником, годом, методом, диапазоном и уверенностью; риски, вердикт и первые шаги. Пример отчёта на странице MarketSense показывает реальный формат.",
       },
       {
-        question: "Что включает бизнес-план от Upgrowplan?",
+        question: "Моя бизнес-идея останется конфиденциальной?",
         answer:
-          "Бизнес-план Upgrowplan включает: резюме, анализ рынка (TAM/SAM/SOM), карту конкурентов, клиентские сегменты, результаты валидации на синтетических респондентах, маркетинговую стратегию, операционный план, полную финансовую модель (P&L, денежный поток, точка безубыточности, прогноз на 3 года, анализ чувствительности), оценку рисков и питч-презентацию — по стандартам ЮНИДО/ЕБРР.",
+          "Да. Ваш запрос, данные и отчёт конфиденциальны: они никогда не публикуются и не показываются другим пользователям. Примеры на сайте — тестовые кейсы нашей команды, а не отчёты клиентов.",
       },
       {
-        question: "Сколько времени занимает генерация бизнес-плана?",
+        question: "Сколько это стоит?",
         answer:
-          "Полный процесс — валидация идеи на синтетических респондентах, живое исследование рынка, генерация плана и финансовое моделирование — занимает 10–20 минут. Включает сбор и проверку данных в реальном времени из 50+ источников.",
+          "Исследование рынка MarketSense AI — бесплатно в бете, по приглашению. FinPilot и Relocation Service — бесплатны. PlanMaster и Business Pulse — в разработке; Synth Focus Lab временно недоступен. Если бизнес-план от эксперта нужен уже сейчас — см. «Услуги эксперта».",
       },
       {
-        question: "Нужны ли технические знания для работы с Upgrowplan?",
+        question: "Может ли MarketSense заменить бизнес-консультанта?",
         answer:
-          "Нет. Все инструменты работают через простую форму — укажите детали бизнеса, целевой рынок и цели. Upgrowplan автоматически выполняет сбор данных, анализ, финансовые расчёты и форматирование документов.",
+          "Для первой проверки рынка — конкуренты, цены, объём рынка — он экономит дни кабинетной работы. Он не заменяет разговоры с реальными клиентами и суждение эксперта по вашему плану. Поэтому отчёт называет, что ещё нужно проверить, а услуги эксперта доступны отдельно.",
       },
     ],
   },
@@ -760,12 +761,12 @@ export const pageFaqs = {
       {
         question: "What AI tools does Upgrowplan offer?",
         answer:
-          "Upgrowplan offers 7 AI tools: PlanMaster AI (business plans following UNIDO/EBRD standards), MarketSense AI Agent (market research in 15 min from 50+ sources), Synth Focus Lab (virtual AI focus groups), Business Pulse (daily competitor monitoring), FinPilot Free (financial modelling, free), Open Abroad (international expansion planning, free), and Social Plan Master (AI social media strategy).",
+          "Available now: MarketSense AI market research (free beta by invitation) — competitors, their prices and market size with sources in 8–15 minutes; FinPilot Free (financial models) and Open Abroad / Relocation (setting up a business abroad), both free. In development: PlanMaster AI (business plans to the UNIDO/EBRD structure) and Business Pulse (competitor monitoring). Synth Focus Lab (virtual focus groups) is temporarily unavailable.",
       },
       {
         question: "How is Upgrowplan different from ChatGPT for business planning?",
         answer:
-          "ChatGPT uses training data that can be outdated and generates probabilistic outputs prone to hallucinations. Upgrowplan uses RAG architecture: a dedicated search agent collects live data from 50+ verified sources, Python scripts run deterministic financial calculations, and the LLM only processes verified context at temperature ≤ 0.2. A Skeptic Agent checks every section before delivery.",
+          "ChatGPT is fast and often gives a useful overview, but it can state a price or market size with no page behind it. Upgrowplan collects the data first — competitors, their prices, published market figures — calculates the numbers in code and shows where each figure comes from; estimates are labelled. A Skeptic Agent limits the verdict when the evidence is weak.",
       },
       {
         question: "What does UNIDO/EBRD standard mean for a business plan?",
@@ -775,24 +776,24 @@ export const pageFaqs = {
       {
         question: "Which tools are free?",
         answer:
-          "FinPilot Free (financial models: P&L, cash flow, break-even, 3-year projections) and Open Abroad / Relocation Service (international business setup guide for 50+ countries) are completely free. Other tools are available on a subscription or pay-per-use basis.",
+          "FinPilot Free (financial models: P&L, cash flow, break-even, 3-year projections) and Open Abroad / Relocation Service (international business setup guide for 50+ countries) are completely free. MarketSense AI market research is free in beta, by invitation. PlanMaster and Business Pulse are in development; Synth Focus Lab is temporarily unavailable.",
       },
       {
         question: "Can I use Upgrowplan tools for an existing business?",
         answer:
-          "Yes. All tools work for both startups and established businesses. Business Pulse and MarketSense AI are especially useful for ongoing competitive monitoring and market tracking. PlanMaster can generate strategic plans for expansion, new product lines, or investor pitches.",
+          "Yes. MarketSense AI works for a new idea and for an existing business that wants to check competitors' prices or a new city. Business Pulse (ongoing competitor monitoring) and PlanMaster (business plans for expansion or investors) are in development.",
       },
     ],
     ru: [
       {
         question: "Какие ИИ-инструменты предлагает Upgrowplan?",
         answer:
-          "Upgrowplan предлагает 7 ИИ-инструментов: PlanMaster AI (бизнес-планы по стандартам ЮНИДО/ЕБРР), MarketSense AI Agent (исследование рынка за 15 мин из 50+ источников), Synth Focus Lab (виртуальные ИИ-фокус-группы), Business Pulse (ежедневный мониторинг конкурентов), FinPilot Free (финансовое моделирование, бесплатно), Open Abroad (планирование выхода на международный рынок, бесплатно) и Social Plan Master (ИИ-стратегия в соцсетях).",
+          "Доступно сейчас: исследование рынка MarketSense AI (бесплатная бета по приглашению) — конкуренты, их цены и объём рынка с источниками за 8–15 минут; FinPilot Free (финансовые модели) и Open Abroad / Relocation (открытие бизнеса за рубежом) — бесплатно. В разработке: PlanMaster AI (бизнес-планы по структуре ЮНИДО/ЕБРР) и Business Pulse (мониторинг конкурентов). Synth Focus Lab (виртуальные фокус-группы) временно недоступен.",
       },
       {
         question: "Чем Upgrowplan отличается от ChatGPT для бизнес-планирования?",
         answer:
-          "ChatGPT использует обучающие данные, которые могут быть устаревшими, и генерирует вероятностные ответы, склонные к галлюцинациям. Upgrowplan использует архитектуру RAG: отдельный агент поиска собирает живые данные из 50+ верифицированных источников, Python-скрипты выполняют детерминированные финансовые расчёты, и LLM обрабатывает только проверенный контекст при температуре ≤ 0,2. Skeptic Agent проверяет каждый раздел перед выдачей.",
+          "ChatGPT быстрый и часто даёт полезный обзор, но может назвать цену или объём рынка без страницы-источника. Upgrowplan сначала собирает данные — конкурентов, их цены, опубликованные оценки рынка, — считает цифры кодом и показывает, откуда взята каждая; оценки помечены. Агент-скептик ограничивает вердикт, когда доказательств мало.",
       },
       {
         question: "Что означает стандарт ЮНИДО/ЕБРР для бизнес-плана?",
@@ -802,12 +803,12 @@ export const pageFaqs = {
       {
         question: "Какие инструменты бесплатны?",
         answer:
-          "FinPilot Free (финансовые модели: P&L, денежные потоки, точка безубыточности, прогноз на 3 года) и Open Abroad / Relocation Service (руководство по открытию бизнеса за рубежом для 50+ стран) — полностью бесплатны. Остальные инструменты доступны по подписке или по модели оплаты за использование.",
+          "FinPilot Free (финансовые модели: P&L, денежные потоки, точка безубыточности, прогноз на 3 года) и Open Abroad / Relocation Service (руководство по открытию бизнеса за рубежом для 50+ стран) — полностью бесплатны. Исследование рынка MarketSense AI — бесплатно в бете, по приглашению. PlanMaster и Business Pulse — в разработке; Synth Focus Lab временно недоступен.",
       },
       {
         question: "Можно ли использовать инструменты Upgrowplan для действующего бизнеса?",
         answer:
-          "Да. Все инструменты работают как для стартапов, так и для действующих компаний. Business Pulse и MarketSense AI особенно полезны для постоянного мониторинга конкурентов и отслеживания рынка. PlanMaster может создавать стратегические планы для расширения, новых продуктовых линеек или инвесторских презентаций.",
+          "Да. MarketSense AI подходит и для новой идеи, и для действующего бизнеса, который хочет сверить цены конкурентов или проверить новый город. Business Pulse (постоянный мониторинг конкурентов) и PlanMaster (бизнес-планы для расширения и инвесторов) — в разработке.",
       },
     ],
   },
@@ -862,17 +863,17 @@ export const pageFaqs = {
       {
         question: "What does a market research report include?",
         answer:
-          "A MarketSense report includes: market size and growth forecast, competitor mapping (up to 20 players), customer segmentation, demand trends, pricing benchmarks, and strategic recommendations — all sourced from live data.",
+          "A MarketSense report includes: direct competitors with ratings, reviews and prices; what customers complain about; the average check built from competitors' prices; market size (TAM, SAM, SOM) with source, year, method, range and confidence; customer segments; risks, a verdict and first steps; the list of sources.",
       },
       {
         question: "How long does market research take?",
         answer:
-          "Most reports are ready in 7–15 minutes. Complex multi-city or multi-segment analyses may take longer. Compare that to 2–4 weeks for a traditional research agency.",
+          "Most reports are ready in 8–15 minutes. The service needs that time to find competitors, open their menus and price lists, and check every figure.",
       },
       {
         question: "What sources does the service use?",
         answer:
-          "MarketSense uses up to 50 verified sources: competitor websites, service aggregators, tax and regulatory resources, Google Maps, Statista, open business registries, news databases, and industry reports. Every data point is tagged with its source for full transparency.",
+          "Open sources collected at the moment of the request: Google Maps (competitors, ratings, reviews), delivery platforms and competitors' own websites (prices), published market reports and statistics (market size). Each key figure is tagged with its source page and date; where data is missing, the figure is marked as an estimate.",
       },
       {
         question: "Can I use the report to pitch to investors?",
@@ -892,24 +893,24 @@ export const pageFaqs = {
       {
         question: "How is AI market research different from manual analysis?",
         answer:
-          "Manual analysis takes 2–4 weeks and costs from $2,000. MarketSense AI delivers a comparable depth report in 15 minutes, enabling you to test multiple hypotheses in a single day and make data-driven decisions faster.",
+          "Manual desk research takes days: finding competitors, opening their menus and price lists, looking for market figures. MarketSense does that part in 8–15 minutes and shows the source of each figure, so you can test several ideas or cities in one day. It does not replace interviews with real customers.",
       },
     ],
     ru: [
       {
         question: "Что включает маркетинговое исследование рынка?",
         answer:
-          "Отчёт MarketSense включает: объём рынка и прогноз роста, картирование конкурентов (до 20 игроков), сегментацию клиентов, тренды спроса, ценовые бенчмарки и стратегические рекомендации — всё на основе живых данных.",
+          "Отчёт MarketSense включает: прямых конкурентов с рейтингами, отзывами и ценами; на что жалуются клиенты; средний чек по ценам конкурентов; объём рынка (TAM, SAM, SOM) с источником, годом, методом, диапазоном и уверенностью; сегменты клиентов; риски, вердикт и первые шаги; список источников.",
       },
       {
         question: "Сколько времени занимает исследование рынка?",
         answer:
-          "Большинство отчётов готовы за 7–15 минут. Сложные многогородские или многосегментные анализы могут занять больше времени. Для сравнения: традиционное исследовательское агентство тратит 2–4 недели.",
+          "Большинство отчётов готовы за 8–15 минут. Это время нужно, чтобы найти конкурентов, открыть их меню и прайсы и проверить каждую цифру.",
       },
       {
         question: "Какие источники использует сервис?",
         answer:
-          "MarketSense использует до 50 верифицированных источников: сайты конкурентов, агрегаторы услуг, налоговые и регуляционные ресурсы, Google Maps, Statista, открытые бизнес-реестры, новостные базы данных и отраслевые отчёты. Каждый показатель помечен источником для полной прозрачности.",
+          "Открытые источники, собранные в момент запроса: Google Maps (конкуренты, рейтинги, отзывы), площадки доставки и собственные сайты конкурентов (цены), опубликованные отчёты и статистика (объём рынка). У каждой ключевой цифры — страница-источник и дата; где данных нет, цифра помечена как оценка.",
       },
       {
         question: "Можно ли использовать отчёт для питча инвесторам?",
@@ -929,7 +930,7 @@ export const pageFaqs = {
       {
         question: "Чем ИИ-исследование отличается от ручного анализа рынка?",
         answer:
-          "Ручной анализ занимает 2–4 недели и стоит от 150 000 ₽. MarketSense AI выдаёт сопоставимый по глубине отчёт за 15 минут, позволяя проверить несколько гипотез за один день и принимать решения на основе данных.",
+          "Ручная кабинетная работа занимает дни: найти конкурентов, открыть их меню и прайсы, поискать оценки рынка. MarketSense делает эту часть за 8–15 минут и показывает источник каждой цифры, поэтому за день можно проверить несколько идей или городов. Он не заменяет интервью с реальными клиентами.",
       },
     ],
   },
@@ -1095,49 +1096,50 @@ export const pageFaqs = {
       },
     ],
   },
+  // [21.12 · owner «вариант А»] single source for the /why-upgrowplan FAQ: the page shows these items and the FAQPage schema uses them
   whyUpgrowplan: {
     en: [
       {
-        question: "What is the main difference between Upgrowplan and ChatGPT for business planning?",
-        answer: "ChatGPT generates text from training data — it cannot access current market prices, competitor data, or real financial benchmarks. It produces plausible-sounding but often inaccurate numbers. Upgrowplan uses RAG: a live search agent collects real data from 50+ sources, Python scripts run deterministic financial calculations, and a Skeptic Agent validates every figure before the document is produced.",
+        question: "What is the main difference between Upgrowplan and ChatGPT?",
+        answer: "ChatGPT is fast and often gives a useful overview, and with web search it can find real pages. But it can state a price or a market size with no page behind it, and two runs of the same question can return different figures. Upgrowplan's MarketSense collects the data first, calculates the numbers in code, keeps only prices that belong to a named competitor and shows the source of every key figure, so you can check it yourself.",
       },
       {
-        question: "How does Upgrowplan prevent AI hallucinations?",
-        answer: "Every business plan goes through a three-layer validation: (1) Search agents collect live data from verified sources before any text is generated. (2) Financial calculations use deterministic Python scripts — not probabilistic AI estimates. (3) A Skeptic Agent reviews each section, flags unrealistic assumptions (e.g. 90% market share, 300% margins), and requires corrections before finalising.",
+        question: "Can AI market research still be wrong?",
+        answer: "Yes. A source page can be outdated, a competitor can change prices next week, and a published market figure can describe a wider market than yours. That is why the report shows the page and the date behind each figure, marks estimates as estimates, and names what still needs checking. In a December 2026 test run by BigIdeasDB (a vendor in this space), 32 of 49 numeric claims from ChatGPT could be verified against primary sources — the gap is why traceable sources matter.",
       },
       {
         question: "How does Upgrowplan compare to Upmetrics or LivePlan?",
-        answer: "Upmetrics and LivePlan are template-and-wizard tools — you fill in the data, they format the document. Upgrowplan actively researches the market, finds your competitors, sizes the opportunity, builds the financial model from your inputs, and validates the output. The result is a data-backed document, not a formatted template.",
+        answer: "Upmetrics and LivePlan are strong planning tools: templates, forecasts, formatting, accounting links. Upgrowplan does a different job today — it checks the market before you write the plan: real competitors, their prices and the market size with sources. You can use it together with any planner; our comparison pages list plans and prices checked on each tool's own website.",
       },
       {
-        question: "Is Upgrowplan cheaper than hiring a business plan consultant?",
-        answer: "A professional business plan consultant typically charges $1,500–$5,000 and takes 2–4 weeks. Upgrowplan produces a comparable investor-ready document in 10–20 minutes at a fraction of the cost — with live market data and structured financial modelling included.",
+        question: "Is it cheaper than hiring a consultant?",
+        answer: "MarketSense is free in beta and covers the market part in 8–15 minutes. It does not replace an expert's judgement on your specific plan or talking to real customers. If you need a full business plan today, the founder's expert services are priced on the Expert services page.",
       },
       {
         question: "Does Upgrowplan follow recognised international standards?",
-        answer: "Yes. Plans follow UNIDO (UN Industrial Development Organization) and EBRD (European Bank for Reconstruction and Development) frameworks — the standards used by development banks, grant committees, and international investors to evaluate submissions.",
+        answer: "Expert business plans and the PlanMaster generator (in development) follow the UNIDO and EBRD structure — the frameworks used by development banks, grant committees and international investors. The founder spent 10 years as a bank credit officer reviewing such plans.",
       },
     ],
     ru: [
       {
-        question: "В чём главное отличие Upgrowplan от ChatGPT для бизнес-планирования?",
-        answer: "ChatGPT генерирует текст на основе обучающих данных — он не может получить актуальные рыночные цены, данные конкурентов или реальные финансовые бенчмарки. Он выдаёт правдоподобно звучащие, но часто неточные цифры. Upgrowplan использует RAG: агент живого поиска собирает данные из 50+ источников, Python-скрипты выполняют детерминированные расчёты, а Skeptic Agent проверяет каждую цифру.",
+        question: "В чём главное отличие Upgrowplan от ChatGPT?",
+        answer: "ChatGPT быстрый и часто даёт полезный обзор, а с веб-поиском умеет находить реальные страницы. Но он может назвать цену или объём рынка без страницы-источника, а два запуска одного вопроса дают разные цифры. MarketSense от Upgrowplan сначала собирает данные, считает цифры кодом, оставляет только цены названных конкурентов и показывает источник каждой ключевой цифры — её можно проверить самому.",
       },
       {
-        question: "Как Upgrowplan предотвращает галлюцинации ИИ?",
-        answer: "Каждый бизнес-план проходит трёхуровневую проверку: (1) Агенты поиска собирают живые данные из верифицированных источников до генерации текста. (2) Финансовые расчёты выполняются детерминированными Python-скриптами, а не вероятностными моделями. (3) Skeptic Agent проверяет каждый раздел, помечает нереалистичные допущения (доля рынка 90%, маржа 300%) и требует исправлений.",
+        question: "Может ли ИИ-исследование рынка ошибаться?",
+        answer: "Да. Страница-источник может устареть, конкурент может поменять цены на следующей неделе, а опубликованная оценка рынка может описывать более широкий рынок, чем ваш. Поэтому отчёт показывает страницу и дату за каждой цифрой, помечает оценки как оценки и называет, что ещё нужно проверить. В тесте BigIdeasDB (декабрь 2026, проводил сам поставщик подобного сервиса) из 49 числовых утверждений ChatGPT по первоисточникам подтвердились 32 — поэтому так важны источники, которые можно открыть.",
       },
       {
-        question: "Как Upgrowplan сравнивается с Upmetrics или другими конструкторами?",
-        answer: "Upmetrics и LivePlan — это инструменты по шаблону: вы вводите данные, они форматируют документ. Upgrowplan активно исследует рынок, находит конкурентов, оценивает объём возможности, строит финансовую модель из ваших вводных и валидирует результат. Итог — документ на основе реальных данных, а не отформатированный шаблон.",
+        question: "Чем Upgrowplan отличается от Upmetrics или LivePlan?",
+        answer: "Upmetrics и LivePlan — сильные инструменты планирования: шаблоны, прогнозы, оформление, связь с бухгалтерией. Upgrowplan сейчас делает другую работу — проверяет рынок до того, как вы пишете план: реальные конкуренты, их цены и объём рынка с источниками. Его можно использовать вместе с любым планировщиком; на наших страницах сравнения — тарифы и цены, проверенные на сайте каждого сервиса.",
       },
       {
-        question: "Дешевле ли Upgrowplan, чем нанять консультанта?",
-        answer: "Профессиональный консультант по бизнес-планам берёт 100 000–400 000 руб. и тратит 2–4 недели. Upgrowplan создаёт сопоставимый документ инвесторского качества за 10–20 минут — с живыми рыночными данными и структурированным финансовым моделированием.",
+        question: "Это дешевле, чем нанять консультанта?",
+        answer: "MarketSense бесплатен в бете и закрывает рыночную часть за 8–15 минут. Он не заменяет суждение эксперта о вашем плане и разговоры с реальными клиентами. Если полный бизнес-план нужен уже сейчас — цены на услуги основателя на странице «Услуги эксперта».",
       },
       {
-        question: "Соответствует ли Upgrowplan признанным международным стандартам?",
-        answer: "Да. Планы следуют стандартам ЮНИДО (Организация ООН по промышленному развитию) и ЕБРР (Европейский банк реконструкции и развития) — стандартам, которые используют банки развития, грантовые комитеты и международные инвесторы.",
+        question: "Соответствует ли Upgrowplan международным стандартам?",
+        answer: "Бизнес-планы эксперта и генератор PlanMaster (в разработке) строятся по структуре ЮНИДО и ЕБРР — фреймворкам, которые используют банки развития, грантовые комитеты и международные инвесторы. Основатель 10 лет проверял такие планы как кредитный специалист банка.",
       },
     ],
   },

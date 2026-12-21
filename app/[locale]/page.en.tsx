@@ -15,26 +15,26 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
   const logLines = useMemo(
     () => [
       {
-        text: "[Agent: Pitch Pro] Creating pitch deck... OK",
+        text: "[Object] Pizza delivery, Berlin... confirmed before the start",
         speed: 26,
       },
       {
-        text: "[Agent: Market Sense] Competitors in Lisbon... Found 12",
+        text: "[Competitors] Google Maps, Berlin... 13 direct found",
         speed: 20,
         source: { name: "Google Maps" },
       },
       {
-        text: "[Agent: Skeptic] Margin 30%... WARNING: Too optimistic",
+        text: "[Prices] Menus of 14 sellers (delivery platform + own sites)... OK",
+        speed: 22,
+      },
+      {
+        text: "[Skeptic] Customers per day not given, only modelled... verdict capped: PILOT",
         speed: 18,
       },
       {
-        text: "[Agent: Fin Pilot] Financial model (CapEx/OpEx)... Done",
+        text: "[Market size] Source, year, method, range... estimate labelled",
         speed: 24,
-      },
-      {
-        text: "Live sources scan (10+)... VERIFIED",
-        speed: 22,
-        source: { name: "Statista" },
+        source: { name: "ResearchAndMarkets" },
       },
     ],
     [],
@@ -47,9 +47,10 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
   const [metricsActive, setMetricsActive] = useState(false);
   // Initial values = final demo values so SSR/crawlers never see zeros;
   // the count-up animation starts only when the section scrolls into view.
-  const [vatRate, setVatRate] = useState(18);
-  const [marketSize, setMarketSize] = useState(1.2);
-  const [growthRate, setGrowthRate] = useState(6.4);
+  // [21.12 · owner «вариант А»] real figures from the Berlin pizza test run (res_18eba10f0132, 10 Dec 2026), not demo values
+  const [vatRate, setVatRate] = useState(12.5);
+  const [marketSize, setMarketSize] = useState(1.76);
+  const [growthRate, setGrowthRate] = useState(4.9);
   const proofRef = useRef<HTMLDivElement | null>(null);
   const skepticRef = useRef<HTMLDivElement | null>(null);
   const pulseRef = useRef<HTMLDivElement | null>(null);
@@ -59,7 +60,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
   const userMarkerRef = useRef<MapboxMarker | null>(null);
   const bizMarkersRef = useRef<MapboxMarker[]>([]);
   const [skepticActive, setSkepticActive] = useState(false);
-  const [confidence, setConfidence] = useState(65);
+  const [confidence, setConfidence] = useState(84);
   const shuffle = <T,>(items: T[]) => {
     // Deterministic shuffle to avoid hydration/layout jumps on first paint.
     const copy = [...items];
@@ -254,35 +255,36 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
 
   const deepLogSource = useMemo(
     () => [
+      // [21.12] real stage times of the Berlin pizza run res_18eba10f0132 (centralized log, 10 Dec 2026)
       {
-        ts: "[02:14:45]",
-        tag: "SEARCH_AGENT",
-        text: "Scanning commercial rent prices in Haifa... Found 24 listings.",
+        ts: "[21:42:17]",
+        tag: "OBJECT",
+        text: "Pizza delivery, Berlin. Sold as: a whole pizza delivered home. Confirmed before the start.",
       },
       {
-        ts: "[02:14:48]",
-        tag: "TAX_ENGINE",
-        text: "Syncing with the 2026 tax code. Updating VAT and municipal fees.",
+        ts: "[21:42:41]",
+        tag: "COMPETITORS",
+        text: "Google Maps, Berlin: competitors with ratings and real reviews. Each checked: same market?",
       },
       {
-        ts: "[02:14:52]",
-        tag: "COMPETITOR_V2",
-        text: 'Analyzing Google Maps reviews for cafe "X" and "Y". Detecting weak points (Wi‑Fi, service).',
+        ts: "[21:42:41]",
+        tag: "REVIEWS",
+        text: "Reviews: long waits, disorganised service, quality below expectations.",
       },
       {
-        ts: "[02:14:55]",
-        tag: "RAG_VALIDATE",
-        text: "Validating foot‑traffic data (Herzl St.). Source: Google Traffic Data.",
+        ts: "[21:43:26]",
+        tag: "MARKET_SIZE",
+        text: "Market size: source, year, method, range, confidence. Missing data marked as an estimate.",
       },
       {
-        ts: "[02:15:01]",
-        tag: "PERSONA_SIM",
-        text: "Running 6 persona simulations. Testing demand elasticity at ₪22 latte price.",
+        ts: "[21:52:24]",
+        tag: "PRICES",
+        text: "Menus of 14 sellers: median €15, from €4 to €32. Only prices of named competitors count.",
       },
       {
-        ts: "[02:15:05]",
-        tag: "FIN_MODEL",
-        text: "Recalculating breakeven with a 3.2% inflation coefficient.",
+        ts: "[21:52:35]",
+        tag: "SKEPTIC",
+        text: "Customers per day were modelled, not given. Verdict capped: conditional launch (pilot).",
       },
     ],
     [],
@@ -336,9 +338,9 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
     const duration = 900;
     const animate = (time: number) => {
       const progress = Math.min((time - start) / duration, 1);
-      setVatRate(Math.round(18 * progress));
-      setMarketSize(parseFloat((1.2 * progress).toFixed(2)));
-      setGrowthRate(parseFloat((6.4 * progress).toFixed(1)));
+      setVatRate(parseFloat((12.5 * progress).toFixed(2)));
+      setMarketSize(parseFloat((1.759 * progress).toFixed(2)));
+      setGrowthRate(parseFloat((4.9 * progress).toFixed(1)));
       if (progress < 1) {
         requestAnimationFrame(animate);
       }
@@ -367,7 +369,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
     const duration = 800;
     const animate = (time: number) => {
       const progress = Math.min((time - start) / duration, 1);
-      setConfidence(Math.round(65 * progress));
+      setConfidence(Math.round(84 * progress));
       if (progress < 1) {
         requestAnimationFrame(animate);
       }
@@ -668,19 +670,21 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
         <section className="hero-2026">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <h1>Validate the idea. Model the economics. Win the investor.</h1>
+              <h1>Check your market on live data — before you invest.</h1>
               <p className="hero-subtitle">
-                Business plan to UNIDO/EBRD standards with real market data — in 10–20 minutes.
-                Synthetic respondents surface real market pain points. Skeptic Agent verifies every figure.
+                MarketSense AI finds your real local competitors and their prices, sizes the market and flags risky
+                assumptions — in 8–15 minutes. Every price names its competitor and the page it came from;
+                where data is missing, the report says &ldquo;estimate&rdquo; instead of inventing a number.
                 <br />
-                <strong>Deliverable:</strong> business plan in Word + pitch deck for investor or bank.
+                <strong>Deliverable:</strong> market research report in Word. Free beta by invitation; the full business
+                plan generator, PlanMaster, is in development.
               </p>
               <div className="hero-cta">
                 <Link
-                  href={getLocalePath("/solutions")}
+                  href={getLocalePath("/solutions/marketResearch/descriptionPage#sample-report")}
                   className="btn btn-primary btn-lg"
                 >
-                  Explore
+                  See a sample report
                 </Link>
                 <button
                   className="btn btn-outline-primary btn-lg"
@@ -691,7 +695,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
               </div>
               <div style={{ margin: "0 0 1.75rem", textAlign: "center" }}>
                 <p style={{ fontSize: "0.8rem", color: "#64748b", marginBottom: "0.5rem", fontWeight: 500 }}>
-                  Or join the MarketSense AI beta:
+                  Join the free MarketSense AI beta:
                 </p>
                 {heroSubmitted ? (
                   <p style={{ color: "#0683f5", fontWeight: 600, fontSize: "0.95rem" }}>
@@ -738,12 +742,12 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                   <span className="proof-label">business plans</span>
                 </div>
                 <div>
-                  <span className="proof-number">15+ years</span>
-                  <span className="proof-label">of expertise</span>
+                  <span className="proof-number">15 countries</span>
+                  <span className="proof-label">markets we have planned in</span>
                 </div>
                 <div>
-                  <span className="proof-number">UNIDO / EBRD</span>
-                  <span className="proof-label">industry standards</span>
+                  <span className="proof-number">10 years</span>
+                  <span className="proof-label">reviewing plans at a bank</span>
                 </div>
               </div>
             </div>
@@ -754,10 +758,10 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
           <div className="container rag-grid">
             <div className="rag-copy">
               <h2>
-                Upgrowplan builds and verifies business plans on live data.
+                Facts first, text second.
                 <span className="accent-inline">
                   {" "}
-                  Not a text generator — step‑by‑step validation of every fact.
+                  Not a text generator: competitors, prices and market size are found and checked by code before the AI writes a word.
                 </span>
               </h2>
             </div>
@@ -830,10 +834,10 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
           <div className="container">
             <div className="proof-head">
               <h2>
-                Every figure in your business plan or market report has an author.
+                Every figure in your market report has an author.
                 <span className="accent-inline">
                   {" "}
-                  Direct links to competitors, job market listings, raw material offers, and the 2026 tax code.
+                  A competitor&apos;s price comes with the page it was taken from; a market size comes with its source, year and method.
                 </span>
               </h2>
             </div>
@@ -841,19 +845,27 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
               <div className="proof-note">
                 <h4>What this means for you</h4>
                 <p className="micro-copy">
-                  We use RAG (Retrieval‑Augmented Generation). The AI first
-                  finds up‑to‑date documents, reads them, and only then writes
-                  your plan.
+                  Data is collected first — maps, delivery platforms,
+                  competitors&apos; own websites, published market figures. The AI
+                  only reads what was found; the numbers are calculated by code.
+                  Where a figure is missing, the report shows the formula and
+                  marks it as an estimate.
                 </p>
                 <div className="proof-result">
-                  Result: every key figure links to its source; disputed
-                  conclusions are flagged.
+                  Result: you can open the page behind every key number and
+                  check it yourself.
                 </div>
+                <p className="micro-copy">
+                  Example: pizza delivery in Berlin, research run of 10 Dec 2026.
+                  This is a test case set up by our team, not a client report —
+                  client data and ideas are confidential: they are never
+                  published or shown to other users.
+                </p>
               </div>
               <div className="report-card">
-                <div className="report-title">Market & Financial Snapshot</div>
+                <div className="report-title">Berlin pizza delivery · 10 Dec 2026</div>
                 <p className="micro-copy">
-                  VAT rate (Israel, 2026):
+                  Typical pizza price, Pizza De Lux (Berlin):
                   <span className="source-ref">
                     <span className="source-icon-inline" aria-hidden="true">
                       <svg viewBox="0 0 24 24" className="icon-svg">
@@ -863,7 +875,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                         />
                       </svg>
                     </span>{" "}
-                    {vatRate}% [1]
+                    €{vatRate.toFixed(2)} [1]
                     <span className="source-card">
                       <span className="source-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" className="icon-svg">
@@ -873,12 +885,12 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                           />
                         </svg>
                       </span>
-                      Israel Tax Authority, 2026
+                      Pizza De Lux — menu on the restaurant&apos;s own website
                       <span className="source-quote">
-                        “Standard VAT rate is 18% (since 1 January 2025).”
+                        6 menu prices from €11.90 to €32; typical pizza €12.50 (checked 10 Dec 2026).
                       </span>
                       <a
-                        href="https://www.gov.il/he/pages/vat-rate-amount-new"
+                        href="https://www.pizzadelux.de/"
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -888,7 +900,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                   </span>
                 </p>
                 <p className="micro-copy">
-                  Market size (coffee subscriptions):
+                  Pizza market, Germany (2023):
                   <span className="source-ref">
                     <span className="source-icon-inline" aria-hidden="true">
                       <svg viewBox="0 0 24 24" className="icon-svg">
@@ -898,7 +910,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                         />
                       </svg>
                     </span>{" "}
-                    ${marketSize}B [2]
+                    ${marketSize.toFixed(2)}B [2]
                     <span className="source-card">
                       <span className="source-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" className="icon-svg">
@@ -908,12 +920,12 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                           />
                         </svg>
                       </span>
-                      Statista Market Outlook, 2026
+                      ResearchAndMarkets via Yahoo Finance, 15 Jan 2025
                       <span className="source-quote">
-                        “Coffee subscription market reached $1.2B.”
+                        “The Germany Pizza Market was valued at USD 1.759 billion in 2023.”
                       </span>
                       <a
-                        href="https://www.statista.com"
+                        href="https://uk.finance.yahoo.com/news/germany-pizza-market-growth-forecast-115800423.html"
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -923,7 +935,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                   </span>
                 </p>
                 <p className="micro-copy">
-                  Growth rate YoY:
+                  Google Maps rating, Pizziamo (259 reviews):
                   <span className="source-ref">
                     <span className="source-icon-inline" aria-hidden="true">
                       <svg viewBox="0 0 24 24" className="icon-svg">
@@ -933,7 +945,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                         />
                       </svg>
                     </span>{" "}
-                    {growthRate}% [3]
+                    {growthRate.toFixed(1)} [3]
                     <span className="source-card">
                       <span className="source-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" className="icon-svg">
@@ -943,12 +955,12 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                           />
                         </svg>
                       </span>
-                      Google Maps + Reviews Index, 2026
+                      Google Maps — place profile
                       <span className="source-quote">
-                        “Average demand growth 6.4% YoY.”
+                        Rating 4.9 from 259 reviews (10 Dec 2026). Ratings change — open the profile to see today&apos;s.
                       </span>
                       <a
-                        href="https://maps.google.com"
+                        href="https://www.google.com/maps/place/?q=place_id:ChIJLb2dzItPqEcRcLwxOnWf9xg"
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -976,12 +988,14 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                 </span>
               </h2>
               <p className="micro-copy">
-                We prepare you for the worst case so you're ready for the best.
+                An AI that calls every idea promising is not a check. In the
+                Berlin example the verdict was &ldquo;conditional launch (pilot)&rdquo; —
+                because the number of customers was modelled, not given.
               </p>
             </div>
             <div className="skeptic-widget">
               <div className="score-row">
-                <span>Trust score</span>
+                <span>Source confidence (Berlin example)</span>
                 <strong>{confidence}/100</strong>
               </div>
               <div className="score-bar">
@@ -999,20 +1013,21 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                     />
                   </svg>
                 </span>
-                “You projected 20% monthly growth. Historical data in your niche
-                shows a maximum of 8%. Where will the extra 12% come from?”
+                “The number of customers per day was not given — it was modelled
+                from industry benchmarks. Launch is not recommended until a pilot
+                and real orders confirm it.”
               </div>
               <div className="red-flags">
                 <details>
                   <summary>[!] Risk: Competition</summary>
                   <div className="flag-detail">
-                    Market saturation is 3.2x higher than the regional norm.
+                    13 direct competitors in Berlin, most rated 4.5–4.9 on Google Maps.
                   </div>
                 </details>
                 <details>
-                  <summary>[!] Risk: Overstated lead cost</summary>
+                  <summary>[!] Risk: Price evidence</summary>
                   <div className="flag-detail">
-                    Customer acquisition cost is 40% above plan.
+                    Pizza prices range from €4 to €32 (×8): the median of €15 is a rough guide and depends on your segment.
                   </div>
                 </details>
               </div>
@@ -1045,19 +1060,18 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
           <div className="container persona-grid">
             <div className="persona-copy">
               <h2>
-                We build your virtual buyers and validate your hypothesis.
+                Coming back: virtual buyers to test your hypothesis.
                 <span className="accent-inline">
                   {" "}
-                  Now you can ask those who will actually buy — or tell you why they won't.
+                  Synth Focus Lab is temporarily unavailable — we will reopen it after a quality check.
                 </span>
               </h2>
               <p>
-                You provide Synth Focus Lab with initial input: a business idea,
-                a product rebrand, or a new feature — plus the location. The lab
-                generates up to 10 virtual personas from your target audience in
-                the right neighborhood and lets you test any business hypothesis
-                instantly. Based on them, we can also create up to 100 virtual
-                respondents for deeper research.
+                You give Synth Focus Lab a business idea, a product rebrand or a
+                new feature — plus the location. The lab builds virtual personas
+                from your target audience and lets you see how they react to the
+                offer and to several price options. It is a direction for early
+                testing, not a replacement for talking to real customers.
               </p>
             </div>
             <div className="persona-content">
@@ -1161,9 +1175,9 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                 A business plan that doesn’t get outdated.
                 <span className="accent-inline">
                   {" "}
-                  The world changes faster than you can type a report. Business
-                  Pulse replaces an entire marketing and legal department. You
-                  get only what impacts your profit. Every morning.
+                  In development: Business Pulse will watch competitors&apos;
+                  prices, reviews and rules around your business and send only
+                  what affects your profit. The screen below is a preview.
                 </span>
               </h2>
               <div className="pulse-tabs">
@@ -1185,7 +1199,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                 href={getLocalePath("/solutions/businessPulse")}
                 className="btn btn-primary btn-lg pulse-cta"
               >
-                Connect
+                Join the early-access list
               </Link>
             </div>
             <div className="pulse-dashboard">
@@ -1194,7 +1208,7 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                   <span>Business Pulse</span>
                   <span className="live-sync">
                     <span className="live-dot"></span>
-                    Live: price & legal monitoring
+                    Preview: price & legal monitoring
                   </span>
                 </div>
                 <div className="device-map">
@@ -1348,10 +1362,10 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
           <div className="container">
             <div className="anti-title-row">
               <h2>
-                We abandoned templates entirely.
+                No templates. Your market, not an average one.
                 <span className="accent-inline">
                   {" "}
-                  Every word in your business plan is generated at the moment of request. We build your business on live data from your city, street, and niche.
+                  Competitors, prices and reviews are collected for your city and niche at the moment of request.
                 </span>
               </h2>
             </div>
@@ -1365,21 +1379,20 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                     <div className="layer-upgrow">
                       <div className="upgrow-fixed">
                         <div className="upgrow-live">
-                          ● RAG AGENTS: VERIFIED
+                          ● LIVE DATA · 10 DEC 2026
                         </div>
-                        <h4>Strategy: Haifa, Hadar District | April 2026</h4>
+                        <h4>Pizza delivery: Berlin</h4>
                         <p>
-                          Technion students (Herzl St.) drive 65% of morning
-                          traffic. Peak: 08:15–09:30. Expected ticket: ₪18–22.
+                          13 direct competitors on Google Maps, rated 4.5–4.9.
+                          Most reviewed: Lovebirds (2,276) and Pizza Nostra (1,978).
                         </p>
                         <p>
-                          Within 150m — 4 locations. Competitor “Cafe X” dropped
-                          to 3.8 rating. Your entry point: best Wi‑Fi and vegan
-                          menu (area demand +40%).
+                          Pizza prices from 14 sellers (delivery platform and
+                          their own websites): €4–32, median €15.
                         </p>
                         <p>
-                          Rent for lot #442: ₪8,400 + municipal tax. Signage
-                          license in Haifa: 14‑day waiting period.
+                          What customers complain about in reviews: long waits,
+                          disorganised service, quality below expectations.
                         </p>
                       </div>
                     </div>
@@ -1421,13 +1434,13 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                 </p>
                 <ul>
                   <li>
-                    Live search: our agents walk the streets of your city and scan your direct competitors’ sites.
+                    Live search: competitors from Google Maps, prices from delivery platforms and competitors’ own websites.
                   </li>
                   <li>
-                    No fluff: we write about the prices of your neighbor next door.
+                    No fluff: every price names its competitor and the page it came from.
                   </li>
                   <li>
-                    Hypothesis check: data is verified against trends and benchmarks from this month.
+                    Honest gaps: where data is missing, the report says “estimate” and shows the formula.
                   </li>
                 </ul>
               </div>
@@ -1442,10 +1455,10 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                 <div className="row align-items-center gy-4">
                   <div className="col-lg-5 text-center">
                     <h2 className="deep-title">
-                      Our business plan isn’t built in 30 seconds.
+                      Market research isn’t built in 30 seconds.
                       <span className="accent-inline">
                         {" "}
-                        Collecting and verifying data, forming and surveying your virtual buyers, and running every fact through the Skeptic Agent — that takes 10–15 minutes.
+                        Finding competitors, collecting their prices and checking every figure through the Skeptic Agent takes 8–15 minutes.
                       </span>
                     </h2>
                   </div>
@@ -1477,21 +1490,22 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                   <h4>Why don’t our agents answer instantly?</h4>
                   <ul>
                     <li>
-                      We don’t hallucinate: a regular chatbot invents a number
-                      in a second. Our RAG agent spends 3 minutes just finding
-                      real rental listings in your area.
+                      We don’t invent numbers: a chatbot writes a price in a
+                      second. We open competitors’ menus and price lists and keep
+                      only prices that belong to a named competitor.
                     </li>
                     <li>
-                      We verify laws: the system pulls current tax references.
+                      We show the method: a market size comes with its source,
+                      year, method, range and confidence.
                     </li>
                     <li>
-                      We think like customers: the idea is tested through 6
-                      digital avatars to see if they would buy or not.
+                      We say what is missing: if your customer count is a guess,
+                      the verdict will not go above “pilot”.
                     </li>
                   </ul>
                   <div className="deep-result">
-                    Bottom line: you wait 15 minutes to save 15 months of life
-                    and millions in investments in a losing location.
+                    Bottom line: 15 minutes of waiting instead of investing in a
+                    market you have not checked.
                   </div>
                 </div>
               </div>
@@ -1504,11 +1518,12 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
             <div className="row align-items-center gy-4">
               <div className="col-lg-5">
                 <h2>
-                  Metrics a normal human can understand.
+                  Next, in PlanMaster: metrics a normal human can understand.
                   <span className="accent-inline">
                     {" "}
-                    We know you start a business to build, not to stare at
-                    Excel all day.
+                    The business plan generator is in development. You start a
+                    business to build, not to stare at Excel all day — the
+                    cards below show the format we are building.
                   </span>
                 </h2>
                 <ul className="micro-copy">
@@ -1648,9 +1663,9 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
           <div className="container">
             <div className="row g-3 reality-questions">
               {[
-                "Do you know the exact rent and municipal tax on your chosen street for April 2026?",
-                "Do you know what 20% of customers complain about in your nearest competitor’s Google Maps reviews right now?",
-                "Does your financial model include the latest labor law changes and social contributions for this quarter?",
+                "Do you know the real prices of your 10 nearest competitors — today, not last year?",
+                "Do you know what customers complain about in your nearest competitor’s Google Maps reviews right now?",
+                "Can you say where your market-size figure comes from — its source, year and method?",
               ].map((question, idx) => (
                 <div className="col-12 col-md-4" key={question}>
                   <div className="reality-card h-100">
@@ -1694,10 +1709,10 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                   <>
                     <h3>Time to fill the gaps.</h3>
                     <p className="micro-copy">
-                      Business doesn’t forgive hallucinations. One mistake in
-                      rent or taxes can wipe out your first‑year profit. Our
-                      RAG agencies already have the answers — get them in
-                      15 minutes.
+                      Business doesn’t forgive invented numbers. One wrong
+                      average check can wipe out your first‑year profit.
+                      MarketSense finds your competitors, their prices and the
+                      market size with sources — in 8–15 minutes.
                     </p>
                   </>
                 ) : (
@@ -1705,19 +1720,19 @@ export default function Home({ initialPosts = [] }: { initialPosts?: BilingualPo
                     <h3>You’re impressive — top 5% of prepared founders.</h3>
                     <p className="micro-copy">
                       Professionals know the price of error is too high to trust
-                      one source. Use Upgrowplan as a Stress Test: verify your
-                      numbers against independent AI‑agent data. If we find a
-                      discrepancy, we save your money. If not, you gain
-                      iron‑clad confidence.
+                      one source. Use MarketSense as a second opinion: compare
+                      your numbers with competitors’ real prices and a market
+                      size you can trace. If there is a gap, you find it before
+                      the money is spent.
                     </p>
                   </>
                 )}
                 <div className="reality-actions">
                   <Link
-                    href={getLocalePath("/ai-business-plan-generator")}
+                    href={getLocalePath("/solutions/marketResearch/descriptionPage")}
                     className="btn btn-primary btn-lg"
                   >
-                    Create a business plan
+                    Check my market
                   </Link>
                 </div>
               </div>

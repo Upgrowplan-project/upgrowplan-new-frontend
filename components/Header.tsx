@@ -10,7 +10,7 @@ import { useIsAdmin } from "./useIsAdmin";
 // Simple inline translations - no next-intl
 const translations = {
   en: {
-    products: "Products",
+    products: "Expert services",
     solutions: "Solutions",
     blog: "Blog",
     about: "About",
@@ -23,7 +23,7 @@ const translations = {
     allSolutions: "All Solutions →",
   },
   ru: {
-    products: "Продукты",
+    products: "Услуги эксперта",
     solutions: "Решения",
     blog: "Блог",
     about: "О нас",
@@ -37,20 +37,21 @@ const translations = {
   },
 };
 
+// [21.12 · owner «вариант А»] what works today first; every item says its status (beta / soon / paused / free)
 const SOLUTIONS_ITEMS = {
   en: [
-    { label: "Business Plan", href: "/solutions/plan" },
-    { label: "Market Research", href: "/solutions/marketResearch/descriptionPage" },
-    { label: "Business Pulse", href: "/solutions/businessPulse" },
-    { label: "Focus Lab", href: "/solutions/synthetic-customer-research" },
-    { label: "Relocation", href: "/solutions/openAbroad" },
+    { label: "Market research · beta", href: "/solutions/marketResearch/descriptionPage" },
+    { label: "Business plan · soon", href: "/solutions/plan" },
+    { label: "Business Pulse · soon", href: "/solutions/businessPulse" },
+    { label: "Focus Lab · paused", href: "/solutions/synthetic-customer-research" },
+    { label: "Relocation · free", href: "/solutions/openAbroad" },
   ],
   ru: [
-    { label: "Бизнес-план", href: "/solutions/plan" },
-    { label: "Анализ рынка", href: "/solutions/marketResearch/descriptionPage" },
-    { label: "Business Pulse", href: "/solutions/businessPulse" },
-    { label: "Focus Lab", href: "/solutions/synthetic-customer-research" },
-    { label: "Релокация", href: "/solutions/openAbroad" },
+    { label: "Анализ рынка · бета", href: "/solutions/marketResearch/descriptionPage" },
+    { label: "Бизнес-план · скоро", href: "/solutions/plan" },
+    { label: "Business Pulse · скоро", href: "/solutions/businessPulse" },
+    { label: "Focus Lab · на паузе", href: "/solutions/synthetic-customer-research" },
+    { label: "Релокация · бесплатно", href: "/solutions/openAbroad" },
   ],
 };
 
@@ -335,6 +336,15 @@ function HeaderContent() {
                   </Link>
                 </div>
               )}
+            </li>
+            <li className="nav-item">
+              <Link
+                href={locale === "en" ? "/products" : "/ru/products"}
+                className="nav-link"
+                style={{ color: "#0785f6" }}
+              >
+                {t.products}
+              </Link>
             </li>
             <li className="nav-item">
               <Link
