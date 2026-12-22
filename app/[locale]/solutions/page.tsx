@@ -28,7 +28,9 @@ export default function SolutionsLocalePage({ params }: Params) {
   const locale = params.locale === "ru" ? "ru" : "en";
   const faqTitle = locale === "ru" ? "Вопросы об инструментах" : "Questions About Our Tools";
 
-  const listItems = Object.entries(solutionData).map(([, val], i) => ({
+  // [22.12.2026] fin-buddy and Social Plan Master redirect to other pages; «plan» duplicates «planMaster» (same URL)
+  const HIDDEN_IN_LIST = new Set(["finBuddy", "socialPlanMaster", "plan"]);
+  const listItems = Object.entries(solutionData).filter(([key]) => !HIDDEN_IN_LIST.has(key)).map(([, val], i) => ({
     position: i + 1,
     name: val[locale].name,
     description: val[locale].description,

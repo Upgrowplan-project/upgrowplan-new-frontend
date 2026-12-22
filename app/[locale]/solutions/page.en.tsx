@@ -70,7 +70,7 @@ export default function SolutionsPage() {
     {
       title: "Synth Focus Lab — Synthetic Respondents",
       description:
-        "Test your business idea on virtual buyers in 15 minutes. AI synthetic respondents replace expensive focus groups — no recruiting, no waiting. 85–92% accuracy compared to real participants.",
+        "Virtual buyers built from real market patterns to compare concepts, messages and price variants — without recruiting a focus group. Temporarily unavailable while we check its quality.",
       icon: <FiUsers className="me-2 text-warning" />,
       release: "Temporarily unavailable",  // [21.11 · владелец] статус вместо прошедшей даты
       link: "/solutions/synthetic-customer-research",

@@ -148,7 +148,7 @@ function LiveWidget() {
           flexShrink: 0,
         }} />
         <span style={{ fontSize: 12, fontWeight: 600, color: "#22c55e", letterSpacing: "0.04em" }}>
-          LIVE AI STREAM: ACTIVE
+          ПРИМЕР · В РАЗРАБОТКЕ
         </span>
       </div>
 
@@ -181,7 +181,7 @@ function LiveWidget() {
         fontSize: 11, color: "#94a3b8", textAlign: "center",
         borderTop: "1px solid #f1f5f9", paddingTop: 12,
       }}>
-        Данные обновляются в реальном времени
+        Пример экрана — не живые данные
       </div>
     </div>
   );
@@ -240,7 +240,7 @@ function HeroSection() {
                 el.style.boxShadow = "0 4px 18px rgba(6,131,245,0.35)";
                 el.style.transform = "";
               }}>
-                Настроить мой Пульс →
+                Записаться в ранний доступ →
               </a>
               <a href="#how-it-works" style={{
                 padding: "14px 28px",
@@ -743,7 +743,7 @@ function WorkspaceSection() {
               fontSize: 13, color: "#475569", lineHeight: 1.6,
             }}>
               <strong style={{ color: "#0683f5" }}>Совет:</strong> Для малого бизнеса
-              оптимально — Telegram + Ежедневно. Реакция на сигнал в среднем 4 минуты.
+              оптимально — Telegram + Ежедневно.
             </div>
           </div>
 
@@ -761,7 +761,7 @@ function WorkspaceSection() {
                   <span style={{
                     marginLeft: "auto", fontSize: 10, fontWeight: 700,
                     background: "#22c55e", color: "#fff", borderRadius: 6, padding: "2px 7px",
-                  }}>LIVE</span>
+                  }}>ПРИМЕР</span>
                 </div>
                 <div style={{ padding: "10px 8px", display: "flex", flexDirection: "column", gap: 8 }}>
                   {NOTIFS.slice(0, visibleNotifs).map((n, i) => (
@@ -881,7 +881,7 @@ const BP_FEATURES = [
   "Ежедневный мониторинг конкурентов",
   "Пуш-алерты в Telegram / WhatsApp",
   "Радар цен и акций в вашем районе",
-  "Отслеживание отзывов в реальном времени",
+  "Отслеживание отзывов",
   "Голосовые брифинги каждое утро",
 ];
 
@@ -933,7 +933,7 @@ function VectorChoice() {
               display: "block", textAlign: "center", padding: "13px 0", borderRadius: 12,
               background: "#fff", color: "#0683f5", fontWeight: 700, fontSize: 15, textDecoration: "none",
             }}>
-              Настроить Пульс
+              Записаться в ранний доступ
             </a>
           </motion.div>
 

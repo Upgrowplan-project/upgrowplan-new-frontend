@@ -175,6 +175,9 @@ const nextConfig = {
       // [22.12.2026 · owner «fin-buddy убрать»] the receipts demo page is gone; FinPilot itself lives at /fin-model/model1
       { source: "/solutions/fin-buddy", destination: "/fin-model/model1", permanent: true },
       { source: "/ru/solutions/fin-buddy", destination: "/ru/fin-model/model1", permanent: true },
+      // [22.12.2026 · owner «А 5 ок»] Social Plan Master service is switched off — its page leads to the solutions list
+      { source: "/solutions/socialPlanMaster", destination: "/solutions", permanent: true },
+      { source: "/ru/solutions/socialPlanMaster", destination: "/ru/solutions", permanent: true },
 
       // ── doubled paths — GSC 404 cleanup (Navigation bug, June-July 2026) ─
       // Pattern /X/X → /X

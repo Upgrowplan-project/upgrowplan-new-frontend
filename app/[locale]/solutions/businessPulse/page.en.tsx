@@ -148,7 +148,7 @@ function LiveWidget() {
           flexShrink: 0,
         }} />
         <span style={{ fontSize: 12, fontWeight: 600, color: "#22c55e", letterSpacing: "0.04em" }}>
-          LIVE AI STREAM: ACTIVE
+          PREVIEW · IN DEVELOPMENT
         </span>
       </div>
 
@@ -181,7 +181,7 @@ function LiveWidget() {
         fontSize: 11, color: "#94a3b8", textAlign: "center",
         borderTop: "1px solid #f1f5f9", paddingTop: 12,
       }}>
-        Data updates in real time
+        Example screen — not live data
       </div>
     </div>
   );
@@ -239,7 +239,7 @@ function HeroSection() {
                 el.style.boxShadow = "0 4px 18px rgba(6,131,245,0.35)";
                 el.style.transform = "";
               }}>
-                Set up my Pulse →
+                Join the early-access list →
               </a>
               <a href="#how-it-works" style={{
                 padding: "14px 28px",
@@ -742,7 +742,7 @@ function WorkspaceSection() {
               fontSize: 13, color: "#475569", lineHeight: 1.6,
             }}>
               <strong style={{ color: "#0683f5" }}>Tip:</strong> For small businesses, the best
-              setup is Telegram + Daily. Average reaction time is 4 minutes.
+              setup is Telegram + Daily.
             </div>
           </div>
 
@@ -760,7 +760,7 @@ function WorkspaceSection() {
                   <span style={{
                     marginLeft: "auto", fontSize: 10, fontWeight: 700,
                     background: "#22c55e", color: "#fff", borderRadius: 6, padding: "2px 7px",
-                  }}>LIVE</span>
+                  }}>PREVIEW</span>
                 </div>
                 <div style={{ padding: "10px 8px", display: "flex", flexDirection: "column", gap: 8 }}>
                   {NOTIFS.slice(0, visibleNotifs).map((n, i) => (
@@ -880,7 +880,7 @@ const BP_FEATURES = [
   "Daily competitor monitoring",
   "Push alerts in Telegram / WhatsApp",
   "Price & promo radar in your area",
-  "Real‑time review tracking",
+  "Review tracking",
   "Voice briefings every morning",
 ];
 
@@ -932,7 +932,7 @@ function VectorChoice() {
               display: "block", textAlign: "center", padding: "13px 0", borderRadius: 12,
               background: "#fff", color: "#0683f5", fontWeight: 700, fontSize: 15, textDecoration: "none",
             }}>
-              Set up Pulse
+              Join the early-access list
             </a>
           </motion.div>
 

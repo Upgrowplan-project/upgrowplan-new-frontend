@@ -810,7 +810,7 @@ export default function OpenAbroadPage() {
       {/* Footer Info */}
       <section className={styles.footerInfo}>
         <p>
-          Powered by AI • Все данные проходят верификацию •
+          Powered by AI • ключевые требования сверяйте с официальными источниками •
           <a href="https://www.upgrowplan.com" className="nav-link-custom">
             {" "}
             Upgrowplan

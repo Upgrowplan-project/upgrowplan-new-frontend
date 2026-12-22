@@ -35,6 +35,9 @@ module.exports = {
     // [22.12.2026 · owner «fin-buddy убрать»] redirected to /fin-model/model1
     "/solutions/fin-buddy",
     "/ru/solutions/fin-buddy",
+    // [22.12.2026] Social Plan Master switched off → redirected to /solutions
+    "/solutions/socialPlanMaster",
+    "/ru/solutions/socialPlanMaster",
     // Redirected pages — canonical is /ai-business-plan-generator
     "/solutions/plan",
     "/ru/solutions/plan",

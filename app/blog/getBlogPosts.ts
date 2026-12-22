@@ -637,6 +637,10 @@ async function getBlobUrl(): Promise<string | null> {
 // cannot replace a Blob text (the Blob field wins), so the exact phrase is replaced after merging.
 const textCorrections: Record<number, Array<[string, string]>> = {
   101: [["200+ business plans across 15 countries", "230+ business plans across 15 countries"]],
+  // [22.12.2026 · owner «А 4 ок»] no unsourced testimonial, «8–15 min», no «temperature ≤ 0.2 guarantees precision»
+  102: [["⏱ 7–15 minutes delivery", "⏱ 8–15 minutes delivery"], ["MarketSense AI: 7–15 minutes, live data", "MarketSense AI: 8–15 minutes, live data"]],
+  104: [["\n\nThe insight we keep hearing from product teams: \"We thought we knew what customers wanted. The synthetic panel told us we were wrong about the price point. We changed it before launch and the conversion rate was 40% higher than projected.\"", ""]],
+  220: [["market and competitor analysis is performed by an AI model running at temperature ≤ 0.2 (which ensures precise interpretation of numbers and eliminates data manipulation)", "market and competitor analysis is performed by an AI model that reads only the collected data"], ["search agent, Python financial models, temperature ≤ 0.2, Skeptic Agent.", "search agent, Python financial models, Skeptic Agent."], ["анализ рынка и конкурентов производит модель ИИ с температурой до 0.2 (что гарантирует точную трактовку чисел, исключает манипуляцию данными)", "анализ рынка и конкурентов производит модель ИИ, которая читает только собранные данные"], ["RAG-архитектура, Python-финмоделирование, Skeptic Agent и температура модели до 0.2.", "RAG-архитектура, Python-финмоделирование и Skeptic Agent."]],
 };
 
 // [22.12.2026 · owner «что надо перенесем на даты 2026 года»] Posts whose date was earlier than the event they describe.

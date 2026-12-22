@@ -806,7 +806,7 @@ I think I know. Let me share a bit of how my service actually works. A few princ
 – User inputs are processed to identify a business archetype from a large data dictionary, determining the properties and parameters of the business
 – To determine specific parameter values — rent costs for a given location, labor fund based on required skills, patent costs, current income tax rates, etc. — the service queries a dedicated data search agent
 – The search agent returns an array of data and sources to the main service, forming the core context. Key point: AI is not involved in data collection at all
-– Data processing: financial and mathematical modeling happens inside Python scripts; market and competitor analysis is performed by an AI model running at temperature ≤ 0.2 (which ensures precise interpretation of numbers and eliminates data manipulation)
+– Data processing: financial and mathematical modeling happens inside Python scripts; market and competitor analysis is performed by an AI model that reads only the collected data
 – Document section generation passes through a strictly defined flow, with a verification step checking for digital noise and AI artifacts
 
 The core idea: isolate the AI from forming the context. And I do this at the algorithm level. Only once the context has been built from a concept framework, archetype dictionaries, and live search data — does the model process it and generate text.
@@ -864,7 +864,7 @@ Traditional market research agency:
 🌍 Generic — rarely localized to your specific city or niche
 
 AI-powered market research (MarketSense):
-⏱ 7–15 minutes delivery
+⏱ 8–15 minutes delivery
 💰 Fraction of the cost
 📍 Localized — specific to your city, district, or micro-niche
 🔄 Live data — pulled from Google Maps, business registries, news, and aggregators right now
@@ -937,9 +937,7 @@ What it doesn't replace:
 ❌ Niche audiences with very specific lived experiences
 ❌ Legal/compliance research requiring real user consent
 
-Our Synth Focus Lab lets you configure panels of 5 to 50+ respondents. You can test the same concept against multiple demographic profiles in parallel — something impossible with traditional research at any reasonable budget.
-
-The insight we keep hearing from product teams: "We thought we knew what customers wanted. The synthetic panel told us we were wrong about the price point. We changed it before launch and the conversion rate was 40% higher than projected."`,
+Our Synth Focus Lab lets you configure panels of 5 to 50+ respondents. You can test the same concept against multiple demographic profiles in parallel — something impossible with traditional research at any reasonable budget.`,
         createdAt: "2025-04-15T10:00:00Z",
     },
     {
@@ -1158,7 +1156,7 @@ SOM — сколько рыбы вы способны поймать с учет
         updatedAtRu: "2026-12-03T00:00:00.000Z", // RU text shown since the twin-merge fix 98ad6a7
         slug: "how-upgrowplan-works-rag",
         titleRu: "Как работает Upgrowplan: RAG, агент поиска и изоляция ИИ от контекста",
-        descriptionRu: "Несколько принципов, которые гарантируют качество бизнес-плана на уровне «можно нести в банк»: RAG-архитектура, Python-финмоделирование, Skeptic Agent и температура модели до 0.2.",
+        descriptionRu: "Несколько принципов, которые гарантируют качество бизнес-плана на уровне «можно нести в банк»: RAG-архитектура, Python-финмоделирование и Skeptic Agent.",
         category: "Upgrowplan",
         author: "Denis Naletov",
         messageRu: `О чем я?
@@ -1176,7 +1174,7 @@ SOM — сколько рыбы вы способны поймать с учет
 - Данные которые вводит пользователь обрабатываются, определяется архетип бизнеса из большого словаря данных, определяются свойства и параметры бизнеса;
 - Для определения значений всех параметров бизнеса, например стоимость аренды по заданной локации, затраты на фонд оплаты труда исходя из требуемой квалификации, стоимость патента или текущая ставка подоходного налога и тд, сервис отправляет запросы отдельному агенту поиска данных;
 - Агент поиска данных возвращает в основной сервис массив данных и ссылок, это формирует ядро контекста. Тут важно: ИИ не участвует в процессе сбора данных!
-- Обработка данных: математическое и финансовое моделирование происходит внутри пайтон-скрипта; анализ рынка и конкурентов производит модель ИИ с температурой до 0.2 (что гарантирует точную трактовку чисел, исключает манипуляцию данными);
+- Обработка данных: математическое и финансовое моделирование происходит внутри пайтон-скрипта; анализ рынка и конкурентов производит модель ИИ, которая читает только собранные данные;
 - Генерация разделов документа проходит жестко зафиксированный флоу, выполняется проверка на наличие цифрового мусора и ИИ-артефактов.
 
 Главная идея: изолировать ИИ от формирования контекста. И я это выполняю на уровне алгоритма. А вот когда контекст сформирован на основе концепции, словарей архетипов и живых данных из поиска, тогда модель обработает данные и сформирует текст.
@@ -1818,9 +1816,9 @@ export const enPostMeta: Record<number, { slug: string; titleEn: string; descrip
     217: { slug: "marketing-quotes-drucker-kotler-godin", titleEn: "6 Quotes From the Founders of Marketing: Drucker, Kotler, Godin, Ogilvy", descriptionEn: "Peter Drucker, Philip Kotler, Seth Godin, Gary Vaynerchuk, Tom Fishburne and David Ogilvy on what marketing really is — and why it starts with the customer, not the product." },
     218: { slug: "ecommerce-moved-tiktok-youtube-instagram", titleEn: "E-commerce Has Moved: TikTok Shop, YouTube and Instagram Change How We Buy", descriptionEn: "The old e-commerce: browse catalog, don't buy. The new: scroll video, buy a blender, not sure how. TikTok sells impulsively, YouTube deliberately, Instagram mostly just inspires." },
     219: { slug: "ai-adolescence-risks-amodei", titleEn: "AI Is Going Through Puberty: 5 Risks from Dario Amodei's Essay", descriptionEn: "Anthropic founder Dario Amodei: modern AI behaves like a teenager — lots of power, no self-control. Five risks: autonomous mistakes, bad actor amplification, surveillance tools, economic inequality, lost judgment." },
-    220: { slug: "how-upgrowplan-rag-works", titleEn: "How Upgrowplan Works: RAG Architecture and AI-Isolated Business Plans", descriptionEn: "Why a ChatGPT prompt isn't enough for a bank-ready business plan. How Upgrowplan separates data collection from generation: search agent, Python financial models, temperature ≤ 0.2, Skeptic Agent." },
+    220: { slug: "how-upgrowplan-rag-works", titleEn: "How Upgrowplan Works: RAG Architecture and AI-Isolated Business Plans", descriptionEn: "Why a ChatGPT prompt isn't enough for a bank-ready business plan. How Upgrowplan separates data collection from generation: search agent, Python financial models, Skeptic Agent." },
     101: { slug: "how-to-write-business-plan-investors-unido", titleEn: "How to Write a Business Plan That Actually Gets Funded (UNIDO/EBRD Standard)", descriptionEn: "5 things separating funded plans from rejected ones: executive summary first, sourced market data, conservative financials, honest competition slide, and a risk section that builds trust. From 230+ plans across 15 countries." },
-    102: { slug: "ai-market-research-vs-traditional", titleEn: "AI Market Research vs. Traditional Research: What's Actually Different?", descriptionEn: "Agency: 3–6 weeks, $3,000–$20,000, generic PDF. MarketSense AI: 7–15 minutes, live data from Google Maps and registries, localized to your city. When to use each — and how to combine them." },
+    102: { slug: "ai-market-research-vs-traditional", titleEn: "AI Market Research vs. Traditional Research: What's Actually Different?", descriptionEn: "Agency: 3–6 weeks, $3,000–$20,000, generic PDF. MarketSense AI: 8–15 minutes, live data from Google Maps and registries, localized to your city. When to use each — and how to combine them." },
     103: { slug: "5-financial-mistakes-kill-startups", titleEn: "5 Financial Mistakes That Kill Startups Before They Launch", descriptionEn: "Revenue from day one, forgetting working capital, underestimating CAC, single-scenario projections, ignoring taxes and regulatory costs. Patterns from 300+ financial model reviews — all fixable before investors." },
     104: { slug: "virtual-focus-group-synthetic-respondents", titleEn: "What Is a Virtual Focus Group — And Why Synthetic Respondents Are Replacing Traditional Research", descriptionEn: "Traditional focus groups: $3,000–$8,000, four weeks, 10 opinions. Synth Focus Lab: configure 5–50+ AI personas, test pricing sensitivity, ad copy and product concepts in minutes." },
     105: { slug: "competitor-monitoring-ai-business-pulse", titleEn: "Competitor Monitoring: From Google Alerts to AI-Powered Intelligence", descriptionEn: "Level 1: Google Alerts (always 2 weeks behind). Level 2: spreadsheets, 8 hrs/week. Level 3 (Business Pulse): daily AI monitoring, relevance scoring, structured briefings and job listing intelligence." },
