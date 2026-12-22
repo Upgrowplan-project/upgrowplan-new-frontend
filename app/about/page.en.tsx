@@ -125,7 +125,7 @@ export default function AboutPage() {
               Why Upgrowplan exists
             </h2>
             <p>
-              For 10 years I worked as a credit officer at Sberbank: I reviewed
+              For 10 years I worked as a credit officer at Sberbank: I assessed
               business plans from the bank&apos;s side and checked collateral in
               person — from a luxury yacht to 40 tons of frozen herring in a cold
               store. Then I prepared business plans for companies and
