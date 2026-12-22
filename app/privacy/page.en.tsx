@@ -87,21 +87,21 @@ export default function PrivacyPageEn() {
 function PrivacyContent() {
   return (
     <div className="policy-text" style={{ whiteSpace: "pre-line", lineHeight: "1.8" }}>
-      {`Last updated: January 2025
+      {`Last updated: December 2026
+
+The website upgrowplan.com and the Service are operated by Denis Naletov, a private individual (Haifa, Israel). Contact: info@upgrowplan.com
 
 1. Information We Collect
 
 We collect information you provide directly to us:
 • Account details (name, email address)
 • Business Data: Information about your business project used for AI-powered plan generation
-• Payment information (processed securely through third-party payment processors)
 • Usage data and analytics
 
 2. How We Use Data
 
 We use your data to:
 • Generate business plans via third-party AI APIs (OpenAI/Anthropic)
-• Process payments and manage subscriptions
 • Improve user experience and service functionality
 • Communicate with you about the Service
 
@@ -111,7 +111,6 @@ Important: We do not sell your data or use it to train global AI models without 
 
 We share limited data with trusted service providers:
 • AI Providers (OpenAI, Anthropic) - for content generation
-• Payment Processors (Stripe) - for billing
 • Analytics Services - for service improvement
 
 All providers are bound by strict confidentiality agreements.
@@ -161,13 +160,13 @@ Email: info@upgrowplan.com`}
 function TermsContent() {
   return (
     <div className="policy-text" style={{ whiteSpace: "pre-line", lineHeight: "1.8" }}>
-      {`Last updated: January 2025
+      {`Last updated: December 2026
 
 TERMS OF SERVICE
 
 1. Acceptance of Terms
 
-By accessing or using Upgrowplan (the "Service"), you agree to be bound by these Terms of Service.
+By accessing or using Upgrowplan (the "Service"), you agree to be bound by these Terms of Service. The Service is operated by Denis Naletov, a private individual (Haifa, Israel).
 
 2. Service Description
 
@@ -180,12 +179,11 @@ Upgrowplan provides AI-powered business planning tools, financial modeling, and 
 • You may use generated content for commercial purposes
 • You may not resell or redistribute the Service itself
 
-4. Payments & Subscriptions
+4. Payments
 
-• Subscription fees are charged in advance on a recurring basis
-• All payments are processed securely through Stripe
-• Refund Policy: 14-day money-back guarantee for first-time subscribers
-• Prices may change with 30 days' notice
+• All services on the website are currently free: MarketSense AI market research (beta by invitation), FinPilot and the Relocation Service
+• No payments are taken through the website
+• If paid services are introduced, their prices and payment terms will be published on the website before any payment is taken
 
 5. AI-Generated Content Disclaimer
 
@@ -214,7 +212,7 @@ TO THE MAXIMUM EXTENT PERMITTED BY LAW:
 
 We reserve the right to suspend or terminate accounts that violate these Terms.
 
-You may cancel your subscription at any time.
+You may stop using the Service and request deletion of your account at any time.
 
 9. Changes to Terms
 
@@ -235,7 +233,7 @@ Email: info@upgrowplan.com`}
 function CookiesContent() {
   return (
     <div className="policy-text" style={{ whiteSpace: "pre-line", lineHeight: "1.8" }}>
-      {`Last updated: January 2025
+      {`Last updated: December 2026
 
 COOKIE POLICY
 
@@ -278,7 +276,6 @@ Note: Disabling essential cookies may affect site functionality.
 We use cookies from:
 • Google Analytics (analytics)
 • Facebook (advertising)
-• Stripe (payment processing)
 
 These services have their own privacy policies.
 

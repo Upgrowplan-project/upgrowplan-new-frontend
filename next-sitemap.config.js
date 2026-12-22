@@ -32,6 +32,9 @@ module.exports = {
     // Duplicate slug — finBuddy is duplicate of fin-buddy
     "/solutions/finBuddy",
     "/ru/solutions/finBuddy",
+    // [22.12.2026 · owner «fin-buddy убрать»] redirected to /fin-model/model1
+    "/solutions/fin-buddy",
+    "/ru/solutions/fin-buddy",
     // Redirected pages — canonical is /ai-business-plan-generator
     "/solutions/plan",
     "/ru/solutions/plan",

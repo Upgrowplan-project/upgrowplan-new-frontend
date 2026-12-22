@@ -14,8 +14,8 @@ const rulesEn: LinkRule[] = [
   { pattern: /MarketSense/,           url: "/solutions/marketResearch/descriptionPage" },
   { pattern: /Synth Focus Lab/,       url: "/solutions/synthetic-customer-research" },
   { pattern: /Business Pulse/,        url: "/solutions/businessPulse" },
-  { pattern: /FinPilot Free/,         url: "/solutions/fin-buddy" },
-  { pattern: /FinPilot/,              url: "/solutions/fin-buddy" },
+  { pattern: /FinPilot Free/,         url: "/fin-model/model1" },
+  { pattern: /FinPilot/,              url: "/fin-model/model1" },
   { pattern: /Open Abroad/,           url: "/solutions/openAbroad" },
 ];
 
@@ -26,8 +26,8 @@ const rulesRu: LinkRule[] = [
   { pattern: /MarketSense/,           url: "/ru/solutions/marketResearch/descriptionPage" },
   { pattern: /Synth Focus Lab/,       url: "/solutions/synthetic-customer-research" },
   { pattern: /Business Pulse/,        url: "/solutions/businessPulse" },
-  { pattern: /FinPilot Free/,         url: "/solutions/fin-buddy" },
-  { pattern: /FinPilot/,             url: "/solutions/fin-buddy" },
+  { pattern: /FinPilot Free/,         url: "/ru/fin-model/model1" },
+  { pattern: /FinPilot/,             url: "/ru/fin-model/model1" },
   { pattern: /Open Abroad/,           url: "/solutions/openAbroad" },
 ];
 

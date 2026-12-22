@@ -172,6 +172,9 @@ const nextConfig = {
       { source: "/ru/solutions/synthFocusLab/descriptionPage", destination: "/ru/solutions/synthetic-customer-research", permanent: true },
       { source: "/solutions/synthFocusLab", destination: "/solutions/synthetic-customer-research", permanent: true },
       { source: "/ru/solutions/synthFocusLab", destination: "/ru/solutions/synthetic-customer-research", permanent: true },
+      // [22.12.2026 · owner «fin-buddy убрать»] the receipts demo page is gone; FinPilot itself lives at /fin-model/model1
+      { source: "/solutions/fin-buddy", destination: "/fin-model/model1", permanent: true },
+      { source: "/ru/solutions/fin-buddy", destination: "/ru/fin-model/model1", permanent: true },
 
       // ── doubled paths — GSC 404 cleanup (Navigation bug, June-July 2026) ─
       // Pattern /X/X → /X

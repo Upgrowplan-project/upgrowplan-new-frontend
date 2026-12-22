@@ -639,6 +639,17 @@ const textCorrections: Record<number, Array<[string, string]>> = {
   101: [["200+ business plans across 15 countries", "230+ business plans across 15 countries"]],
 };
 
+// [22.12.2026 · owner «что надо перенесем на даты 2026 года»] Posts whose date was earlier than the event they describe.
+// Applied by slug after merging, so it covers the Blob texts (EN) and the code twins (RU) alike. The new date is
+// after the event: Amodei essay 27.01.2026; Bloomberg circular-deals map 07.10.2025; AI Darwin Awards 2025 winners
+// announced February 2026; Claude Mythos Preview / Project Glasswing 07.04.2026.
+const dateCorrections: Record<string, string> = {
+  "ai-adolescence-risks-amodei": "2026-01-31T09:00:00Z",
+  "ai-bubble-investment-who-pays": "2026-01-14T09:00:00Z",
+  "ai-darwin-awards-2025-top-fails": "2026-03-02T09:00:00Z",
+  "anthropic-mythos": "2026-04-10T09:00:00Z",
+};
+
 function enrichPosts(basePosts: BilingualPost[]): BilingualPost[] {
   // Build slug → ruPost map for Russian content merging
   const ruBySlug = new Map<string, BilingualPost>(
@@ -728,6 +739,11 @@ function enrichPosts(basePosts: BilingualPost[]): BilingualPost[] {
         if (post[key]?.includes(from)) post[key] = post[key]!.split(from).join(to);
       }
     }
+  }
+
+  for (const post of [...enriched, ...ruOnlyPosts]) {
+    const corrected = post.slug ? dateCorrections[post.slug] : undefined;
+    if (corrected) post.createdAt = corrected;
   }
 
   return [...enriched, ...ruOnlyPosts].sort(

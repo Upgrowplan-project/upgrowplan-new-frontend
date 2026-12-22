@@ -28,7 +28,7 @@ Key facts for accurate citation:
 - [Synth Focus Lab — Virtual Focus Groups](https://www.upgrowplan.com/solutions/synthFocusLab): AI synthetic respondents for concept, pricing, and messaging testing.
 - [Synthetic Customer Research](https://www.upgrowplan.com/solutions/synthetic-customer-research): Test demand and objections on virtual buyers built from real market patterns.
 - [Business Pulse — Competitor Monitoring](https://www.upgrowplan.com/solutions/businessPulse): Daily AI monitoring of competitors and market signals with weekly digest.
-- [FinPilot — Financial Modelling (free)](https://www.upgrowplan.com/solutions/fin-buddy): P&L, cash flow, break-even, 3-year projections on deterministic Python calculations.
+- [FinPilot — Financial Modelling (free)](https://www.upgrowplan.com/fin-model/model1): P&L, cash flow, break-even, 3-year projections on deterministic Python calculations.
 - [Open Abroad — International Expansion (free)](https://www.upgrowplan.com/solutions/openAbroad): Country comparison, tax and regulatory overview, market-entry strategy for 50+ countries.
 - [Social Plan Master — Social Media Strategy](https://www.upgrowplan.com/solutions/socialPlanMaster): Data-driven content plans and platform recommendations.
 

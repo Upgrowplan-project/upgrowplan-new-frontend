@@ -202,25 +202,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.upgrowplan.com/solutions/synthetic-customer-research"/>
   </url>
 
-  <!-- FinPilot / Fin Buddy -->
-  <url>
-    <loc>https://www.upgrowplan.com/solutions/fin-buddy</loc>
-    <lastmod>2026-05-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.upgrowplan.com/solutions/fin-buddy"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.upgrowplan.com/ru/solutions/fin-buddy"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.upgrowplan.com/solutions/fin-buddy"/>
-  </url>
-  <url>
-    <loc>https://www.upgrowplan.com/ru/solutions/fin-buddy</loc>
-    <lastmod>2026-05-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.upgrowplan.com/solutions/fin-buddy"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.upgrowplan.com/ru/solutions/fin-buddy"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.upgrowplan.com/solutions/fin-buddy"/>
-  </url>
 
   <!-- Blog listing -->
   <url>
@@ -285,7 +266,7 @@
   <!-- Privacy -->
   <url>
     <loc>https://www.upgrowplan.com/privacy</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.upgrowplan.com/privacy"/>
@@ -294,7 +275,7 @@
   </url>
   <url>
     <loc>https://www.upgrowplan.com/ru/privacy</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.upgrowplan.com/privacy"/>
