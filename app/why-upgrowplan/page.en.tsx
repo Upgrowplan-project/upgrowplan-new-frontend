@@ -15,7 +15,7 @@ const comparisonRows = [
   { feature: "Market size with source, year, method and range", upgrow: true, chatgpt: "partial", template: false, consultant: "depends" },
   { feature: "Numbers calculated by code, not written by a model", upgrow: true, chatgpt: false, template: "your formulas", consultant: true },
   { feature: "Weak evidence flagged, verdict limited (Skeptic Agent)", upgrow: true, chatgpt: false, template: false, consultant: "partial" },
-  { feature: "Business plan to UNIDO / EBRD structure", upgrow: "expert service now; PlanMaster in development", chatgpt: false, template: false, consultant: "depends" },
+  { feature: "Business plan to UNIDO / EBRD structure", upgrow: "consulting now; PlanMaster in development", chatgpt: false, template: false, consultant: "depends" },
   { feature: "Time to ready", upgrow: "8–15 min (market research)", chatgpt: "minutes", template: "DIY", consultant: "days to weeks" },
   { feature: "Cost", upgrow: "free in beta", chatgpt: "free / paid plans", template: "free", consultant: "priced per project" },
 ];

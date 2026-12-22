@@ -295,7 +295,7 @@ export default function AboutPage() {
                 {
                   id: "faqe5",
                   q: "How much does Upgrowplan cost?",
-                  a: "MarketSense AI market research is free in beta, by invitation. FinPilot and the Relocation Service are free. PlanMaster and Business Pulse are in development; Synth Focus Lab is temporarily unavailable. Expert services (business plans, research, financial models) are priced on the Expert services page.",
+                  a: "MarketSense AI market research is free in beta, by invitation. FinPilot and the Relocation Service are free. PlanMaster and Business Pulse are in development; Synth Focus Lab is temporarily unavailable. Consulting (business plans, research, financial models) is priced on the Consulting page.",
                 },
               ].map(({ id, q, a }, i) => (
                 <div className="accordion-item border-0 mb-2" key={id} style={{ borderRadius: "8px", overflow: "hidden" }}>

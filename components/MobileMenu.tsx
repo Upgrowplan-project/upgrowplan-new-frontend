@@ -14,7 +14,7 @@ interface MobileMenuProps {
 const menuItems = {
   ru: [
     { label: "Главная", href: "/" },
-    { label: "Услуги эксперта", href: "/products" },
+    { label: "Консалтинг", href: "/products" },
     { label: "Решения", href: "/solutions" },
     { label: "Блог", href: "/blog" },
     { label: "О нас", href: "/about" },
@@ -22,7 +22,7 @@ const menuItems = {
   ],
   en: [
     { label: "Home", href: "/" },
-    { label: "Expert services", href: "/products" },
+    { label: "Consulting", href: "/products" },
     { label: "Solutions", href: "/solutions" },
     { label: "Blog", href: "/blog" },
     { label: "About", href: "/about" },

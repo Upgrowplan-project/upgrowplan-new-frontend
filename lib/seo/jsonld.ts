@@ -372,7 +372,7 @@ export const breadcrumbs = {
   ],
   products: (locale: "en" | "ru") => [
     { name: "Home", url: locale === "ru" ? `${SITE_URL}/ru` : SITE_URL },
-    { name: locale === "ru" ? "Услуги эксперта" : "Expert services" },
+    { name: locale === "ru" ? "Консалтинг" : "Consulting" },
   ],
   blog: (locale: "en" | "ru") => [
     { name: "Home", url: locale === "ru" ? `${SITE_URL}/ru` : SITE_URL },
@@ -459,12 +459,12 @@ export const pageFaqs = {
       {
         question: "How much does it cost?",
         answer:
-          "MarketSense AI market research is free in beta, by invitation. FinPilot and the Relocation Service are free. PlanMaster and Business Pulse are in development; Synth Focus Lab is temporarily unavailable. If you need a business plan prepared by an expert today, see Expert services.",
+          "MarketSense AI market research is free in beta, by invitation. FinPilot and the Relocation Service are free. PlanMaster and Business Pulse are in development; Synth Focus Lab is temporarily unavailable. If you need a business plan prepared by an expert today, see Consulting.",
       },
       {
         question: "Can MarketSense replace a business consultant?",
         answer:
-          "For the first market check — competitors, prices, market size — it saves days of desk research. It does not replace talking to real customers or an expert's judgement on your specific plan. That is why the report names what still needs checking, and why expert services are available separately.",
+          "For the first market check — competitors, prices, market size — it saves days of desk research. It does not replace talking to real customers or an expert's judgement on your specific plan. That is why the report names what still needs checking, and why consulting is available separately.",
       },
     ],
     ru: [
@@ -501,12 +501,12 @@ export const pageFaqs = {
       {
         question: "Сколько это стоит?",
         answer:
-          "Исследование рынка MarketSense AI — бесплатно в бете, по приглашению. FinPilot и Relocation Service — бесплатны. PlanMaster и Business Pulse — в разработке; Synth Focus Lab временно недоступен. Если бизнес-план от эксперта нужен уже сейчас — см. «Услуги эксперта».",
+          "Исследование рынка MarketSense AI — бесплатно в бете, по приглашению. FinPilot и Relocation Service — бесплатны. PlanMaster и Business Pulse — в разработке; Synth Focus Lab временно недоступен. Если бизнес-план от эксперта нужен уже сейчас — см. «Консалтинг».",
       },
       {
         question: "Может ли MarketSense заменить бизнес-консультанта?",
         answer:
-          "Для первой проверки рынка — конкуренты, цены, объём рынка — он экономит дни кабинетной работы. Он не заменяет разговоры с реальными клиентами и суждение эксперта по вашему плану. Поэтому отчёт называет, что ещё нужно проверить, а услуги эксперта доступны отдельно.",
+          "Для первой проверки рынка — конкуренты, цены, объём рынка — он экономит дни кабинетной работы. Он не заменяет разговоры с реальными клиентами и суждение эксперта по вашему плану. Поэтому отчёт называет, что ещё нужно проверить, а консалтинг доступен отдельно.",
       },
     ],
   },
@@ -1113,7 +1113,7 @@ export const pageFaqs = {
       },
       {
         question: "Is it cheaper than hiring a consultant?",
-        answer: "MarketSense is free in beta and covers the market part in 8–15 minutes. It does not replace an expert's judgement on your specific plan or talking to real customers. If you need a full business plan today, the founder's expert services are priced on the Expert services page.",
+        answer: "MarketSense is free in beta and covers the market part in 8–15 minutes. It does not replace an expert's judgement on your specific plan or talking to real customers. If you need a full business plan today, the founder's consulting is priced on the Consulting page.",
       },
       {
         question: "Does Upgrowplan follow recognised international standards?",
@@ -1135,7 +1135,7 @@ export const pageFaqs = {
       },
       {
         question: "Это дешевле, чем нанять консультанта?",
-        answer: "MarketSense бесплатен в бете и закрывает рыночную часть за 8–15 минут. Он не заменяет суждение эксперта о вашем плане и разговоры с реальными клиентами. Если полный бизнес-план нужен уже сейчас — цены на услуги основателя на странице «Услуги эксперта».",
+        answer: "MarketSense бесплатен в бете и закрывает рыночную часть за 8–15 минут. Он не заменяет суждение эксперта о вашем плане и разговоры с реальными клиентами. Если полный бизнес-план нужен уже сейчас — цены на услуги основателя на странице «Консалтинг».",
       },
       {
         question: "Соответствует ли Upgrowplan международным стандартам?",

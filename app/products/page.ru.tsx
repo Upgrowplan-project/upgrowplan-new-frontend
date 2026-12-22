@@ -97,7 +97,7 @@ export default function ProductsPage() {
 
       <main className="container py-5">
         <h1 className="mb-4" style={{ color: "#1e6078" }}>
-          Услуги эксперта
+          Консалтинг
         </h1>
         <p style={{ color: "#0785f6", fontSize: "1.1rem" }}>
           Бизнес‑планы, исследования рынка и финансовые модели, которые лично

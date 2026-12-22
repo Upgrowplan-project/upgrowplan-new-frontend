@@ -262,7 +262,7 @@ export default function AboutPage() {
                 {
                   id: "faq5",
                   q: "Сколько стоит использование платформы?",
-                  a: "Исследование рынка MarketSense AI — бесплатно в бете, по приглашению. FinPilot и Relocation Service — бесплатны. PlanMaster и Business Pulse — в разработке; Synth Focus Lab временно недоступен. Услуги эксперта (бизнес-планы, исследования, финансовые модели) — с ценами на странице «Услуги эксперта».",
+                  a: "Исследование рынка MarketSense AI — бесплатно в бете, по приглашению. FinPilot и Relocation Service — бесплатны. PlanMaster и Business Pulse — в разработке; Synth Focus Lab временно недоступен. Консалтинг (бизнес-планы, исследования, финансовые модели) — цены на странице «Консалтинг».",
                 },
               ].map(({ id, q, a }, i) => (
                 <div className="accordion-item border-0 mb-2" key={id} style={{ borderRadius: "8px", overflow: "hidden" }}>

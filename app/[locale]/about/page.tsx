@@ -86,8 +86,8 @@ export default function AboutLocalePage({ params }: Params) {
               margin: "0 auto 2rem",
             }}>
               {isRu
-                ? <>Доступно сейчас: <strong>MarketSense AI</strong> (бесплатная бета), <strong>FinPilot Free</strong>, <strong>Relocation Service Free</strong>, услуги эксперта. В разработке: <strong>PlanMaster AI</strong>, <strong>Business Pulse</strong>. Временно недоступен: <strong>Synth Focus Lab</strong>.</>
-                : <>Available now: <strong>MarketSense AI</strong> (free beta), <strong>FinPilot Free</strong>, <strong>Relocation Service Free</strong>, expert services. In development: <strong>PlanMaster AI</strong>, <strong>Business Pulse</strong>. Temporarily unavailable: <strong>Synth Focus Lab</strong>.</>
+                ? <>Доступно сейчас: <strong>MarketSense AI</strong> (бесплатная бета), <strong>FinPilot Free</strong>, <strong>Relocation Service Free</strong>, консалтинг. В разработке: <strong>PlanMaster AI</strong>, <strong>Business Pulse</strong>. Временно недоступен: <strong>Synth Focus Lab</strong>.</>
+                : <>Available now: <strong>MarketSense AI</strong> (free beta), <strong>FinPilot Free</strong>, <strong>Relocation Service Free</strong>, consulting. In development: <strong>PlanMaster AI</strong>, <strong>Business Pulse</strong>. Temporarily unavailable: <strong>Synth Focus Lab</strong>.</>
               }
             </p>
             {/* [21.11 · владелец «да»] нейросети путали upgrowplan.com с инвестиционной схемой (Gemini 18.11: «HYIP») —

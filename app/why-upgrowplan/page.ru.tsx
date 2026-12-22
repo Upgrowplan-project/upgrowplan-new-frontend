@@ -15,7 +15,7 @@ const comparisonRows = [
   { feature: "Объём рынка с источником, годом, методом и диапазоном", upgrow: true, chatgpt: "частично", template: false, consultant: "зависит" },
   { feature: "Цифры считает код, а не пишет модель", upgrow: true, chatgpt: false, template: "ваши формулы", consultant: true },
   { feature: "Слабые доказательства отмечены, вердикт ограничен (агент-скептик)", upgrow: true, chatgpt: false, template: false, consultant: "частично" },
-  { feature: "Бизнес-план по структуре ЮНИДО / ЕБРР", upgrow: "услуга эксперта сейчас; PlanMaster в разработке", chatgpt: false, template: false, consultant: "зависит" },
+  { feature: "Бизнес-план по структуре ЮНИДО / ЕБРР", upgrow: "консалтинг сейчас; PlanMaster в разработке", chatgpt: false, template: false, consultant: "зависит" },
   { feature: "Время готовности", upgrow: "8–15 мин (исследование рынка)", chatgpt: "минуты", template: "самостоятельно", consultant: "дни–недели" },
   { feature: "Стоимость", upgrow: "бесплатно в бете", chatgpt: "бесплатно / платные тарифы", template: "бесплатно", consultant: "за проект" },
 ];

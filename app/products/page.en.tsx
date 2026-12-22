@@ -96,7 +96,7 @@ export default function ProductsPage() {
       <Header />
 
       <main className="container py-5">
-        <h1 className="mb-3 text-brand">Expert services</h1>
+        <h1 className="mb-3 text-brand">Consulting</h1>
         <p className="text-primary fw-semibold">
           Business plans, market research and financial models prepared personally by the founder — an economist with 230+ business plans in 15 countries and 10 years as a bank credit officer. Your data and ideas stay confidential.
         </p>

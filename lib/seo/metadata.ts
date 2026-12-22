@@ -155,8 +155,8 @@ export const pageMeta = {
   },
   products: {
     title: {
-      en: "Expert Services: Business Plans & Market Research",
-      ru: "Услуги эксперта: бизнес-планы и исследования",
+      en: "Consulting: Business Plans & Market Research",
+      ru: "Консалтинг: бизнес-планы и исследования рынка",
     },
     description: {
       en: "Business plans, market research and financial models by an economist with 230+ plans in 15 countries and 10 years as a bank credit officer.",

@@ -26,7 +26,7 @@ const tabs: TabItem[] = [
     href: "/solutions",
   },
   // [21.12 · owner «вариант А»] the central button leads to what works today (MarketSense), not to PlanMaster in development;
-  // tab 4 was labelled «Pulse» but opened MarketSense — now the expert services («4 да»)
+  // tab 4 was labelled «Pulse» but opened MarketSense — now Consulting («4 да», name «Консалтинг» 22.12)
   {
     id: 3,
     icon: "bi-magic",
@@ -36,7 +36,7 @@ const tabs: TabItem[] = [
   {
     id: 4,
     icon: "bi-person-badge",
-    label: { ru: "Эксперт", en: "Expert" },
+    label: { ru: "Консалтинг", en: "Consulting" },
     href: "/products",
   },
   {

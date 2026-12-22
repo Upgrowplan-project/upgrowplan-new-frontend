@@ -10,7 +10,7 @@ import { useIsAdmin } from "./useIsAdmin";
 // Simple inline translations - no next-intl
 const translations = {
   en: {
-    products: "Expert services",
+    products: "Consulting",
     solutions: "Solutions",
     blog: "Blog",
     about: "About",
@@ -23,7 +23,7 @@ const translations = {
     allSolutions: "All Solutions →",
   },
   ru: {
-    products: "Услуги эксперта",
+    products: "Консалтинг",
     solutions: "Решения",
     blog: "Блог",
     about: "О нас",
