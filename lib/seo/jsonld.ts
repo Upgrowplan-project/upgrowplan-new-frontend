@@ -40,6 +40,8 @@ export function organizationSchema() {
       "https://www.linkedin.com/company/upgrowplan",
       "https://t.me/upgrowplan",
       "https://vk.com/upgrowplan",
+      // [22.12 · owner «2 ок»] profile claimed Nov 2026 (INFO.md TODO 31)
+      "https://www.trustpilot.com/review/upgrowplan.com",
       // Add each URL below ONLY after the profile actually exists (a 404 in sameAs hurts trust):
       // "https://www.crunchbase.com/organization/upgrowplan",
       // "https://www.producthunt.com/products/upgrowplan",
@@ -299,64 +301,66 @@ export function teamMembersSchema() {
         "UNIDO/EBRD standards",
       ],
       description:
-        "15+ years in business planning, financial modelling and feasibility studies; 230+ business plans. Building Upgrowplan to replace static templates with live data and deterministic financial math.",
+        "10 years as a credit officer at Sberbank reviewing business plans; then 230+ business plans, financial models and feasibility studies for clients in 15 countries. Building Upgrowplan to replace static templates with live data and deterministic financial math.",
     },
   ];
 }
 
 // ─── About page FAQ ───────────────────────────────────────────────────────────
-export function aboutFaqSchema(locale: "en" | "ru") {
-  const isRu = locale === "ru";
-  const items = isRu
-    ? [
-        {
-          q: "Что такое Upgrowplan?",
-          a: "Upgrowplan — ИИ-платформа бизнес-планирования. Вместо типовых шаблонов она собирает живые данные о рынке и конкурентах, считает финансовую модель детерминированным кодом на Python и проверяет допущения встроенным агентом-скептиком. Первый модуль — исследование рынка MarketSense AI — доступен в бесплатной бета-версии по приглашению; полный планировщик PlanMaster в разработке. Основана в 2024 году в Хайфе (Израиль) как проект одного основателя — Дениса Налетова — без внешних инвестиций.",
-        },
-        {
-          q: "Чем Upgrowplan отличается от ChatGPT?",
-          a: "ChatGPT быстрый и часто даёт полезный обзор, но может назвать цену или объём рынка без страницы-источника. Upgrowplan сначала собирает данные — конкурентов, их цены, опубликованные оценки рынка, — считает цифры кодом и показывает, откуда взята каждая. Где данных нет, отчёт помечает цифру как оценку. Встроенный агент-скептик ограничивает вердикт, когда доказательств мало.",
-        },
-        {
-          q: "Какие методологии используются в бизнес-планах?",
-          a: "Бизнес-планы формируются по стандартам ЮНИДО (UNIDO) и ЕБРР (EBRD) — фреймворкам, которые используют банки развития и международные инвесторы. Финансовые расчёты выполняются детерминированными Python-скриптами, а не вероятностными моделями ИИ.",
-        },
-        {
-          q: "Для кого подходят инструменты Upgrowplan?",
-          a: "Для предпринимателей, которые готовят бизнес-план для банка или инвестора; для аналитиков, которым нужно быстрое исследование рынка; для консультантов, которые хотят автоматизировать рутинную часть работы; и для стартапов, которые проверяют гипотезы через виртуальные фокус-группы.",
-        },
-        {
-          q: "Сколько стоит использование платформы?",
-          a: "FinPilot (финансовые модели) и Relocation Service (открытие бизнеса за рубежом) — бесплатны. MarketSense AI — исследование рынка — в бесплатной бета-версии по приглашению. PlanMaster AI и Business Pulse — в разработке. Synth Focus Lab временно недоступен.",
-        },
-      ]
-    : [
-        {
-          q: "What is Upgrowplan?",
-          a: "Upgrowplan is an AI business planning platform. Instead of generic templates, it collects live market and competitor data, runs the financial math in deterministic Python, and stress-tests assumptions with a built-in Skeptic Agent. Its first module, MarketSense AI market research, is in free beta by invitation; the full planner, PlanMaster, is in development. Founded in 2024 in Haifa, Israel, as a bootstrapped solo-founder project by Denis Naletov.",
-        },
-        {
-          q: "How is Upgrowplan different from ChatGPT?",
-          a: "ChatGPT is fast and often gives a useful overview, but it can state a price or market size with no page behind it. Upgrowplan collects the data first — competitors, their prices, published market figures — calculates the numbers in code and shows where each figure comes from. Where data is missing, the report marks the figure as an estimate. A built-in Skeptic Agent limits the verdict when the evidence is weak.",
-        },
-        {
-          q: "What methodologies are used in the business plans?",
-          a: "Business plans follow UNIDO and EBRD standards — frameworks used by development banks and international investors. Financial calculations use deterministic Python scripts, not probabilistic AI models.",
-        },
-        {
-          q: "Who is Upgrowplan for?",
-          a: "Entrepreneurs preparing a business plan for a bank or investor; analysts who need fast market research; consultants who want to automate routine work; and startups testing hypotheses through virtual focus groups.",
-        },
-        {
-          q: "How much does Upgrowplan cost?",
-          a: "FinPilot (financial models) and Relocation Service (international business setup) are free. MarketSense AI market research is in free beta by invitation. PlanMaster AI and Business Pulse are in development. Synth Focus Lab is temporarily unavailable.",
-        },
-      ];
+// [22.12 · owner «1 да», «2 ок»] one source for the visible About FAQ and its FAQPage schema. Questions that the page
+// already answers above (what it is, ChatGPT, methodology, cost) are not repeated here.
+export const aboutFaqItems: Record<"en" | "ru", { q: string; a: string }[]> = {
+  en: [
+    {
+      q: "Who is Upgrowplan for?",
+      a: "Founders who want to check a market before investing; small business owners entering a new city or niche; consultants and analysts who need competitors, prices and market size with sources they can show to a client.",
+    },
+    {
+      q: "Is Upgrowplan related to Upgrow or UpGrowth?",
+      a: "No. Upgrowplan (upgrowplan.com) is an AI business planning platform from Haifa, Israel. It is not related to Upgrow (an Instagram growth and digital marketing service), to UpGrowth, or to any investment schemes with similar names.",
+    },
+    {
+      q: "Who sees my request and report?",
+      a: "Your request, data and report are confidential: they are never published or shown to other users. To run the research, the request is processed by AI providers as described in the Privacy Policy. The examples on this website are test cases set up by our team, not client reports.",
+    },
+    {
+      q: "How can I try MarketSense?",
+      a: "MarketSense is in free beta by invitation. Leave your email on the home page or the MarketSense page, or write to info@upgrowplan.com — we will send you an invitation link.",
+    },
+    {
+      q: "Where can I read reviews or leave one?",
+      a: "On our Trustpilot page (trustpilot.com/review/upgrowplan.com). The beta has just started and there are no reviews yet. If you have tried MarketSense, an honest review — good or bad — helps other founders decide.",
+    },
+  ],
+  ru: [
+    {
+      q: "Для кого подходит Upgrowplan?",
+      a: "Для основателей, которые хотят проверить рынок до вложений; для владельцев малого бизнеса, которые выходят в новый город или нишу; для консультантов и аналитиков, которым нужны конкуренты, цены и объём рынка с источниками, которые можно показать клиенту.",
+    },
+    {
+      q: "Upgrowplan связан с Upgrow или UpGrowth?",
+      a: "Нет. Upgrowplan (upgrowplan.com) — ИИ-платформа бизнес-планирования из Хайфы (Израиль). Она не связана ни с Upgrow (сервис продвижения в Instagram и цифрового маркетинга), ни с UpGrowth, ни с инвестиционными схемами под похожими названиями.",
+    },
+    {
+      q: "Кто видит мой запрос и отчёт?",
+      a: "Ваш запрос, данные и отчёт конфиденциальны: они никогда не публикуются и не показываются другим пользователям. Для проведения исследования запрос обрабатывают поставщики ИИ — так, как описано в Политике конфиденциальности. Примеры на сайте — тестовые кейсы нашей команды, а не отчёты клиентов.",
+    },
+    {
+      q: "Как попробовать MarketSense?",
+      a: "MarketSense — в бесплатной бете по приглашению. Оставьте email на главной или на странице MarketSense либо напишите на info@upgrowplan.com — мы пришлём ссылку-приглашение.",
+    },
+    {
+      q: "Где почитать отзывы или оставить свой?",
+      a: "На нашей странице в Trustpilot (trustpilot.com/review/upgrowplan.com). Бета только началась, отзывов пока нет. Если вы уже попробовали MarketSense, честный отзыв — хороший или плохой — поможет другим основателям решить.",
+    },
+  ],
+};
 
+export function aboutFaqSchema(locale: "en" | "ru") {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: items.map(({ q, a }) => ({
+    mainEntity: aboutFaqItems[locale].map(({ q, a }) => ({
       "@type": "Question",
       name: q,
       acceptedAnswer: { "@type": "Answer", text: a },

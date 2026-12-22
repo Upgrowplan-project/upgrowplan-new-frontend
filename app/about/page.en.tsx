@@ -3,6 +3,8 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import Image from "next/image";
 import Link from "next/link";
+import { aboutFaqItems } from "@/lib/seo/jsonld";
+
 export default function AboutPage() {
   const Card = ({ children }: { children: React.ReactNode }) => (
     <div className="col-md-6 mb-4 d-flex justify-content-center">
@@ -102,10 +104,8 @@ export default function AboutPage() {
               Founder
             </h2>
             <p className="mb-4 text-center">
-              Upgrowplan is a solo-founder project based in Haifa, Israel. Its founder has seen
-              business plans from both sides of the table — for 10 years as a bank credit officer
-              who reviewed them, and then as the author of 230+ plans — and builds the product
-              together with AI agents.
+              Upgrowplan is a solo-founder project based in Haifa, Israel: the founder builds the
+              product together with AI agents.
             </p>
 
             <div className="row justify-content-center">
@@ -122,17 +122,23 @@ export default function AboutPage() {
         <div className="row">
           <Card>
             <h2 className="text-center" style={{ color: "#1e6078" }}>
-              What we do
+              Why Upgrowplan exists
             </h2>
             <p>
-              We build tools that help launch and grow businesses. Upgrowplan
-              delivers personalized solutions and digital services combining
-              business expertise with modern technologies. We automate
-              calculations, visualize data, advise on next steps, and help make
-              informed decisions.
+              For 10 years I worked as a credit officer at Sberbank. I read
+              business plans from the bank&apos;s side and checked collateral in
+              person — once 40 tons of frozen herring in a cold store. Then I
+              started writing plans myself, for clients in different countries.
             </p>
             <p>
-              <em>Based on experience. Improves together with you.</em>
+              On both sides of the table the weak spot was the same: numbers
+              nobody could trace — a market size from nowhere, a competitor&apos;s
+              price from another city. Upgrowplan exists so that every key
+              figure has a page behind it, and weak evidence is named instead of
+              hidden.
+            </p>
+            <p>
+              <em>— Denis Naletov, founder</em>
             </p>
           </Card>
 
@@ -142,62 +148,19 @@ export default function AboutPage() {
             </h2>
             <ul>
               <li>
-                Practice over theory. Everything is based on real client needs.
+                Honest about gaps. An estimate is labelled as an estimate, and a
+                weak case gets a cautious verdict.
               </li>
               <li>
-                Economics + technology. We combine classic consulting with
-                automation, visualization and analytics.
+                Better a warning than an illusion. We would rather point out a
+                possible loss than paint a profit that the data does not support.
               </li>
               <li>
-                AI for a purpose. We use LLMs, APIs, RAG and parameter tuning.
-                We prepare data, fine-tune models and embed them into real
-                workflows so they actually help.
-              </li>
-              <li>
-                Results matter. We test, improve and keep what works. If it
-                doesn't help — we remove it.
+                Keep what works. We test on real markets and remove what does not
+                help.
               </li>
             </ul>
           </Card>
-        </div>
-
-        {/* "At a glance" — full-width block */}
-        <div className="row justify-content-center">
-          <FullWidthCard>
-            <h2 className="text-center" style={{ color: "#1e6078" }}>
-              At a glance
-            </h2>
-            <div className="table-responsive">
-              <table className="table table-striped">
-                <tbody>
-                  <tr>
-                    <td>Business plans</td>
-                    <td>230+</td>
-                  </tr>
-                  <tr>
-                    <td>Financial models</td>
-                    <td>35+</td>
-                  </tr>
-                  <tr>
-                    <td>Market studies</td>
-                    <td>28</td>
-                  </tr>
-                  <tr>
-                    <td>Funds & loans raised</td>
-                    <td>$2.45M+</td>
-                  </tr>
-                  <tr>
-                    <td>Experience in business & tech</td>
-                    <td>15+ years</td>
-                  </tr>
-                  <tr>
-                    <td>AI integration</td>
-                    <td>LLM + RAG + API + Custom datasets</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </FullWidthCard>
         </div>
 
         <div className="row">
@@ -213,6 +176,7 @@ export default function AboutPage() {
               <li>Manufacturing companies — 5 projects</li>
               <li>Tech & service startups — 6 projects</li>
               <li>Other areas — from agritourism to international logistics</li>
+              <li>Also: 35+ financial models and 28 market studies</li>
             </ul>
           </Card>
 
@@ -243,7 +207,6 @@ export default function AboutPage() {
               <li>PlanMaster AI — business plan generator built on MarketSense data (in development)</li>
               <li>Business Pulse Workspace — AI department for market and competitor monitoring</li>
               <li>Synth Focus Lab — virtual focus groups; returning after a quality check</li>
-              <li>GEO Visibility — tracking brand presence in AI-generated answers</li>
               <li>Unified dashboard — centralized access to all tools and reports</li>
             </ul>
           </Card>
@@ -271,33 +234,7 @@ export default function AboutPage() {
               Frequently Asked Questions
             </h2>
             <div className="accordion" id="aboutFaqEn">
-              {[
-                {
-                  id: "faqe1",
-                  q: "What is Upgrowplan?",
-                  a: "Upgrowplan is an AI business planning platform. Instead of generic templates, it collects live market and competitor data, runs the financial math in deterministic Python, and stress-tests assumptions with a built-in Skeptic Agent. Its first module, MarketSense AI market research, is in free beta by invitation; the full planner, PlanMaster, is in development. Founded in 2024 in Haifa, Israel, as a bootstrapped solo-founder project by Denis Naletov.",
-                },
-                {
-                  id: "faqe2",
-                  q: "How is Upgrowplan different from ChatGPT?",
-                  a: "ChatGPT is fast and often gives a useful overview, but it can state a price or market size with no page behind it. Upgrowplan collects the data first — competitors, their prices, published market figures — calculates the numbers in code and shows where each figure comes from. Where data is missing, the report marks the figure as an estimate. A built-in Skeptic Agent limits the verdict when the evidence is weak.",
-                },
-                {
-                  id: "faqe3",
-                  q: "What methodologies are used in the business plans?",
-                  a: "Expert business plans and the PlanMaster generator (in development) follow the UNIDO and EBRD structure — the frameworks used by development banks and international investors. Calculations are done by deterministic code, not by a language model.",
-                },
-                {
-                  id: "faqe4",
-                  q: "Who is Upgrowplan for?",
-                  a: "Founders who want to check a market before investing; small business owners entering a new city or niche; consultants and analysts who need competitors, prices and market size with sources they can show to a client.",
-                },
-                {
-                  id: "faqe5",
-                  q: "How much does Upgrowplan cost?",
-                  a: "MarketSense AI market research is free in beta, by invitation. FinPilot and the Relocation Service are free. PlanMaster and Business Pulse are in development; Synth Focus Lab is temporarily unavailable. Consulting (business plans, research, financial models) is priced on the Consulting page.",
-                },
-              ].map(({ id, q, a }, i) => (
+              {aboutFaqItems.en.map((item, n) => ({ id: `faqe${n + 1}`, ...item })).map(({ id, q, a }, i) => (
                 <div className="accordion-item border-0 mb-2" key={id} style={{ borderRadius: "8px", overflow: "hidden" }}>
                   <h3 className="accordion-header">
                     <button
@@ -339,6 +276,17 @@ export default function AboutPage() {
               If you want to propose an idea, test beta features or just talk —{" "}
               <Link href="/contacts">leave a request</Link> or write to us
               directly.
+            </p>
+            <p className="text-center mb-0">
+              <a href="mailto:info@upgrowplan.com">info@upgrowplan.com</a>
+              {" · "}
+              <a href="https://www.linkedin.com/company/upgrowplan" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              {" · "}
+              <a href="https://t.me/upgrowplan" target="_blank" rel="noopener noreferrer">Telegram</a>
+              {" · "}
+              <a href="https://www.trustpilot.com/review/upgrowplan.com" target="_blank" rel="noopener noreferrer">
+                Leave a review on Trustpilot
+              </a>
             </p>
           </FullWidthCard>
         </div>
