@@ -125,10 +125,12 @@ export default function AboutPage() {
               Why Upgrowplan exists
             </h2>
             <p>
-              For 10 years I worked as a credit officer at Sberbank. I read
+              For 10 years I worked as a credit officer at Sberbank: I reviewed
               business plans from the bank&apos;s side and checked collateral in
-              person — once 40 tons of frozen herring in a cold store. Then I
-              started writing plans myself, for clients in different countries.
+              person — from a luxury yacht to 40 tons of frozen herring in a cold
+              store. Then I prepared business plans for companies and
+              entrepreneurs in different countries, including contract work for
+              an entrepreneur support centre.
             </p>
             <p>
               On both sides of the table the weak spot was the same: numbers
