@@ -215,12 +215,12 @@ export const pageMeta = {
   },
   marketResearch: {
     title: {
-      en: "AI Market Research from 50+ Sources in 15 Min",
-      ru: "ИИ-исследование рынка из 50+ источников",
+      en: "AI Market Research: Competitors, Prices, Market Size",
+      ru: "ИИ-исследование рынка: конкуренты, цены, объём",
     },
     description: {
-      en: "MarketSense AI: live web search + RAG + Skeptic Agent. Competitor mapping, market sizing, pricing and entry barriers from 50+ sources — in 15 minutes.",
-      ru: "MarketSense AI: живой поиск + RAG + Skeptic Agent. Карта конкурентов, объём рынка, цены и барьеры входа из 50+ источников — за 15 минут.",
+      en: "MarketSense AI: real competitors and their prices with source pages, market size with source, year and method — in 8–15 minutes. Free beta.",
+      ru: "MarketSense AI: реальные конкуренты и их цены со страницами-источниками, объём рынка с источником, годом и методом — за 8–15 минут. Бесплатная бета.",
     },
     enPath: "/solutions/marketResearch",
     ruPath: "/ru/solutions/marketResearch",

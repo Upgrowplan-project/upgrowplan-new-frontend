@@ -118,7 +118,7 @@ All providers are bound by strict confidentiality agreements.
 4. Data Retention
 
 We retain your personal data for as long as necessary to provide the Service:
-• Generated business plans: Stored for 12 months after subscription expiry
+• Research reports and generated plans: stored while your account is active, or until you ask us to delete them (info@upgrowplan.com)
 • Account data: Retained while your account is active + 30 days after deletion
 • Technical logs: Kept for 90 days for debugging purposes
 
@@ -143,7 +143,7 @@ However, no method of transmission over the Internet is 100% secure.
 
 7. International Data Transfers
 
-Your data may be processed on servers located outside your country of residence, including in jurisdictions with different data protection laws.
+Your data is stored and processed on servers outside your country of residence: the Service runs on Hetzner servers in Germany, and the website is hosted by Vercel. Requests are processed by AI providers, as described in section 3.
 
 8. Children's Privacy
 
@@ -244,23 +244,17 @@ Cookies are small text files stored on your device when you visit our website. T
 2. Types of Cookies We Use
 
 Essential Cookies (Always Active)
-• Required for basic site functionality
-• Enable user authentication and security
-• Cannot be disabled
+• NEXT_LOCALE — remembers your language (English or Russian); stored for 1 year
+• Your sign-in session and your cookie choice are kept in your browser's local storage, not in cookies
 
-Analytical Cookies (Optional)
-• Google Analytics - traffic analysis
-• Hotjar - user behavior insights
-• Help us improve the Service
-
-Marketing Cookies (Optional)
-• Facebook Pixel - advertising optimization
-• Track conversions and ad performance
+Analytical and Marketing Cookies
+• We do not currently use any analytics or advertising cookies: Google Analytics, Hotjar, Facebook Pixel and Yandex Metrica are not connected
+• Page views are counted by our own service on the server, without cookies
+• If we connect such services in the future, they will run only after your consent in the cookie banner, and this policy will be updated first
 
 3. Cookie Duration
 
-• Session cookies: Deleted when you close your browser
-• Persistent cookies: Stored for up to 365 days
+• NEXT_LOCALE: 1 year
 
 4. Managing Cookies
 
@@ -273,11 +267,7 @@ Note: Disabling essential cookies may affect site functionality.
 
 5. Third-Party Cookies
 
-We use cookies from:
-• Google Analytics (analytics)
-• Facebook (advertising)
-
-These services have their own privacy policies.
+We do not currently set any third-party cookies.
 
 6. Your Consent
 

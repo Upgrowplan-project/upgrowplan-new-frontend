@@ -6,6 +6,7 @@ import Link from "next/link";
 import Header from "../../components/Header";
 import dynamic from "next/dynamic";
 import { sendContactRequest, CONTACT_FAIL } from "@/lib/contact";
+import { pageFaqs } from "@/lib/seo/jsonld";
 const IntelligenceLabV3En = dynamic(
   () => import("../solutions/planMaster/descriptionPage/IntelligenceLab-v3.en"),
   { ssr: false, loading: () => <div style={{ height: "420px", background: "#f8fafc", borderRadius: "1rem" }} /> }
@@ -19,13 +20,13 @@ const INFO_TABS = [
     icon: "🔍",
     label: "How the service works",
     title: "How the service works",
-    text: "Creates a business plan in the approved format. Uses classic planning methodology, marketing and economic analysis. Full research and document delivery takes about 5–10 minutes.",
+    text: "PlanMaster is in development. It will create a business plan in the approved format using classic planning methodology, marketing and economic analysis. The market part — competitors, prices, market size — already works today in MarketSense AI (8–15 minutes).",
     bullets: [
-      "Analyzes the idea, business format, city, funding sources and all project inputs.",
-      "Collects market and competitor data to justify key metrics such as average ticket and demand. Provides a detailed competitor analysis and research on the target audience. Proposes a marketing strategy based on current data. Pulls fresh data on rent, salaries and taxes in your region.",
-      "Builds a realistic financial model: revenue forecast, expenses, profit, taxes, profitability and payback period.",
-      "If the project is not profitable enough, the service stops, informs you about the critical metric and suggests adjusting key business indicators.",
-      "Produces the final document with sections, sources and a conclusion ready for submission.",
+      "Will analyze the idea, business format, city, funding sources and all project inputs.",
+      "Will collect market and competitor data to justify key metrics such as the average check and demand (this part already works in MarketSense), and propose a marketing strategy based on current data.",
+      "Will build a financial model in code: revenue forecast, expenses, profit, taxes, profitability and payback period.",
+      "If the project is not profitable enough, it will stop, name the critical metric and suggest what to adjust.",
+      "Will produce the final document with sections, sources and a conclusion ready for submission.",
     ],
     tags: ["Deep Research", "Competitor Scan", "Financial Model", "Validation Filter"],
   },
@@ -48,7 +49,7 @@ const INFO_TABS = [
     icon: "📬",
     label: "What you get",
     title: "What you get",
-    text: "You receive a ready business plan and transparent calculation logic.",
+    text: "You will receive a ready business plan and transparent calculation logic.",
     bullets: [
       "Project summary with key metrics: investment, profit, profitability, taxes and payback.",
       "Sections on market, competitors, target audience, organization, production and financial plan.",
@@ -75,37 +76,29 @@ const PRODUCTS = [
     title: "Social Contract 2026",
     subtitle: "Local version (Russia)",
     description:
-      "Business plan in the approved format for social contract submission. Built-in government support criteria and section consistency checks aligned with Ministry of Labour expectations. Generation time — 5–10 minutes.",
+      "Business plan in the approved format for social contract submission. Built-in government support criteria and section consistency checks aligned with Ministry of Labour expectations.",
     status: "pending" as const,
   },
 ];
 
-const faqs = [
-  { q: "What does an AI business plan generator produce?", a: "PlanMaster AI generates a complete investor-ready business plan: executive summary, market analysis with competitor mapping, financial model (P&L, cash flow, break-even, 3-year projections), marketing strategy, operational plan, and risk assessment — as a Word (.docx) file plus a pitch deck." },
-  { q: "How long does it take?", a: "10–20 minutes. The system needs time to collect live data from 50+ verified sources, run deterministic Python financial calculations, and pass each section through Skeptic Agent validation." },
-  { q: "How is this different from ChatGPT or a template?", a: "Templates are static — they don't include your market data. ChatGPT generates plausible-sounding but often inaccurate numbers from training data. PlanMaster collects live market data, runs real calculations, and validates every figure through Skeptic Agent." },
-  { q: "Does the plan follow UNIDO or EBRD standards?", a: "Yes. Plans follow UNIDO (UN Industrial Development Organization) and EBRD (European Bank for Reconstruction and Development) frameworks — the standards used by development banks and investment funds worldwide." },
-  { q: "Is a pitch deck included?", a: "Yes. In addition to the Word document, PlanMaster generates a pitch deck with the investment thesis, market opportunity, financials, and competitive positioning." },
-  { q: "Which countries and industries are supported?", a: "All. You specify the country, city, currency, and business type (B2B / B2C / B2B2C). The system automatically adapts tax assumptions, market context, and financial benchmarks." },
-  { q: "How do I write a business plan with AI?", a: "With PlanMaster AI: describe your business idea and target market, set the country and business type — the system collects live market data, builds a financial model using Python calculations, validates every figure through Skeptic Agent, and delivers a complete Word document with pitch deck in 10–20 minutes." },
-  { q: "What is the best AI tool for writing a business plan?", a: "The best AI business plan tool collects live market data (not training-data guesses), runs real financial calculations, and validates output before delivery. PlanMaster AI does all three: RAG-based live search, deterministic Python financial modelling, and Skeptic Agent validation — following UNIDO/EBRD international standards." },
-];
+// [22.12 · owner «1 да»] one FAQ source with the FAQPage schema (lib/seo/jsonld.ts → pageFaqs.aiBizPlanGenerator)
+const faqs = pageFaqs.aiBizPlanGenerator.en.map(({ question, answer }) => ({ q: question, a: answer }));
 
 const deliverables = [
   { icon: "📄", title: "Executive summary", text: "Key metrics, investment, profit, margin, payback — on one page for the investor." },
   { icon: "📊", title: "Market analysis", text: "TAM/SAM/SOM, competitor map (up to 20 players), customer segments, demand trends and pricing benchmarks." },
   { icon: "💰", title: "Financial model", text: "P&L, cash flow, break-even, 3-year revenue and expense forecast. Python calculations — no AI guesswork." },
   { icon: "🎯", title: "Marketing strategy", text: "Positioning, acquisition channels, key messages — based on real market and competitor data." },
-  { icon: "📑", title: "Word document (.docx)", text: "Full-format business plan with data sources. Ready to submit to a bank, grant committee, or investor." },
+  { icon: "📑", title: "Word document (.docx)", text: "Full-format business plan with data sources, for a bank, grant committee or investor." },
   { icon: "🚀", title: "Pitch deck", text: "Structured presentation with investment thesis, market opportunity, financials, and competitive positioning." },
 ];
 
 const steps = [
-  { num: "01", title: "Describe your idea", text: "Enter your product or service, key differentiator, target audience, and country. The more detail, the more relevant the market analysis." },
-  { num: "02", title: "Set the parameters", text: "Choose business type (B2B/B2C/B2B2C), scale, industry, and currency. PlanMaster supports any country and adapts context automatically." },
-  { num: "03", title: "AI agents collect live data", text: "The Search Agent scans 50+ live sources: competitor prices, market size, demand trends, local rental and salary benchmarks." },
-  { num: "04", title: "Skeptic Agent validates every figure", text: "The built-in sceptic agent cross-checks all key metrics against live sources. Unrealistic assumptions are flagged and corrected before finalisation." },
-  { num: "05", title: "Download Word + pitch deck", text: "The formatted business plan (.docx) and pitch deck are ready to download — no additional editing needed." },
+  { num: "01", title: "Describe your idea", text: "You will enter your product or service, key differentiator, target audience and country. The more detail, the more relevant the market analysis." },
+  { num: "02", title: "Set the parameters", text: "Business type (B2B/B2C/B2B2C), scale, industry and currency; the plan is built for the country and city you choose." },
+  { num: "03", title: "AI agents collect live data", text: "Already works today in MarketSense: real competitors, their prices with source pages and the market size with source, year and method." },
+  { num: "04", title: "Skeptic Agent checks the figures", text: "The Skeptic Agent will check key figures against the collected data and flag unrealistic assumptions before the document is finalised." },
+  { num: "05", title: "Download Word + pitch deck", text: "You will download the business plan (.docx) and a pitch deck." },
 ];
 
 function BetaForm() {
@@ -215,20 +208,21 @@ export default function AiBizPlanGeneratorEn() {
               AI Business Plan Generator for Investor-Ready Startup Plans
             </h1>
             <p style={{ fontSize: "1.1rem", color: "#171717", maxWidth: 640, margin: "0 auto 0.75rem", lineHeight: 1.65 }}>
-              Upgrowplan is an AI-powered business plan generator that helps founders validate demand, run live market research, build financial models, and generate investor-ready plans compliant with UNIDO and EBRD standards.
+              PlanMaster is the Upgrowplan business plan generator in development: it will check demand on live market data, calculate the financial model in code and produce investor-ready plans in the UNIDO / EBRD structure.
             </p>
             <p style={{ fontSize: "1rem", color: "#1e6078", fontWeight: 600, marginBottom: "2rem" }}>
-              UNIDO / EBRD Standard · Skeptic Agent · 10–20 min · Word + Pitch Deck
+              UNIDO / EBRD structure · Skeptic Agent · Word + pitch deck · In development
             </p>
             <p style={{ fontSize: "0.87rem", color: "#64748b", marginBottom: "1.5rem" }}>
-              ⏳ Product in development. The first module, MarketSense AI market research, is available in beta.
+              ⏳ Product in development. The first module, MarketSense AI market research, is available in beta. Need a plan today?{" "}
+              <Link href="/products">Consulting</Link>
             </p>
             <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
               <a href="#beta-form" style={{ background: "#0683f5", color: "#fff", padding: "0.85rem 2rem", borderRadius: 8, textDecoration: "none", fontWeight: 700, fontSize: "1rem" }}>
                 Reserve a spot
               </a>
-              <Link href="/why-upgrowplan" style={{ background: "transparent", color: "#1e6078", padding: "0.85rem 2rem", borderRadius: 8, textDecoration: "none", fontWeight: 600, fontSize: "1rem", border: "2px solid #1e6078" }}>
-                Why not ChatGPT?
+              <Link href="/solutions/marketResearch/descriptionPage" style={{ background: "transparent", color: "#1e6078", padding: "0.85rem 2rem", borderRadius: 8, textDecoration: "none", fontWeight: 600, fontSize: "1rem", border: "2px solid #1e6078" }}>
+                Check your market now
               </Link>
             </div>
           </div>
@@ -238,7 +232,7 @@ export default function AiBizPlanGeneratorEn() {
         <section style={{ padding: "3.5rem 1rem", background: "#ffffff" }}>
           <div style={{ maxWidth: 900, margin: "0 auto" }}>
             <h2 style={{ fontSize: "clamp(1.7rem, 2.4vw, 2.3rem)", fontWeight: 700, color: "#01346e", marginBottom: "2rem", textAlign: "center" }}>
-              What's included in the business plan
+              What the business plan will include
             </h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "1.2rem" }}>
               {deliverables.map((d) => (
@@ -257,8 +251,8 @@ export default function AiBizPlanGeneratorEn() {
           <div style={{ maxWidth: 820, margin: "0 auto", display: "flex", flexWrap: "wrap", gap: "2rem", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
             {[
               { label: "Methodology", value: "UNIDO / EBRD" },
-              { label: "Data sources", value: "50+" },
-              { label: "Generation time", value: "10–20 min" },
+              { label: "Market data", value: "MarketSense" },
+              { label: "Status", value: "In development" },
               { label: "Data validation", value: "Skeptic Agent" },
             ].map((item) => (
               <div key={item.label}>
@@ -276,7 +270,7 @@ export default function AiBizPlanGeneratorEn() {
         <section style={{ padding: "3.5rem 1rem", background: "#f7fbff" }}>
           <div style={{ maxWidth: 900, margin: "0 auto" }}>
             <h2 style={{ fontSize: "clamp(1.7rem, 2.4vw, 2.3rem)", fontWeight: 700, color: "#01346e", marginBottom: "2.5rem", textAlign: "center" }}>
-              How the generation works
+              How it will work
             </h2>
             <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               {steps.map((step) => (
@@ -376,10 +370,10 @@ export default function AiBizPlanGeneratorEn() {
                 Skeptic Agent — the built-in quality controller
               </h2>
               <p style={{ fontSize: "1.05rem", color: "#171717", lineHeight: 1.7, marginBottom: "1rem" }}>
-                Every business plan is reviewed by Skeptic Agent — an AI agent that cross-checks all key figures against live data sources. If a metric looks unrealistic — 90% market share, 300% margins, 2-month payback — the agent flags the section and requires correction before the document is finalised.
+                In PlanMaster every business plan will be reviewed by the Skeptic Agent. If a metric looks unrealistic — 90% market share, 300% margins, 2-month payback — it will flag the section before the document is finalised. In MarketSense it already works: in the Berlin pizza example it capped the verdict at «pilot» because the number of customers was modelled, not given.
               </p>
               <p style={{ fontSize: "1.05rem", color: "#171717", lineHeight: 1.7, margin: 0 }}>
-                This eliminates the most common problem with AI-generated plans: numbers that look convincing but don't survive due diligence.
+                The goal: no numbers that look convincing but don't survive due diligence.
               </p>
             </div>
           </div>
@@ -390,7 +384,7 @@ export default function AiBizPlanGeneratorEn() {
           <div className="container">
             <h2 className="fw-bold mb-2" style={{ color: "#0f172a", fontSize: "1.45rem" }}>Our products</h2>
             <p className="mb-4" style={{ color: "#475569", fontSize: "0.95rem", maxWidth: 640, lineHeight: 1.6 }}>
-              Products are available on request or with a personal tester code.
+              Both versions are in development. Leave your email in the form below — we will invite you when testing starts.
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               {PRODUCTS.map((p) => (
@@ -443,7 +437,7 @@ export default function AiBizPlanGeneratorEn() {
             </h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem" }}>
               {[
-                { href: "/solutions/synthetic-customer-research", icon: "👥", title: "Synth Focus Lab", desc: "Test your business idea on virtual buyers in 15 minutes — no focus group recruiting needed." },
+                { href: "/solutions/synthetic-customer-research", icon: "👥", title: "Synth Focus Lab", desc: "Virtual buyers to test an idea — temporarily unavailable, returning after a quality check." },
                 { href: "/solutions/marketResearch/descriptionPage", icon: "🔍", title: "MarketSense AI", desc: "AI agent for full market research with source verification and data analysis." },
                 { href: "/why-upgrowplan", icon: "⚡", title: "Why not ChatGPT?", desc: "How Upgrowplan differs from ChatGPT, consultants, and templates — a direct comparison." },
               ].map((tool) => (

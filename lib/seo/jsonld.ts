@@ -1030,73 +1030,59 @@ export const pageFaqs = {
       },
     ],
   },
+  // [22.12 · owner «1 да»] PlanMaster is in development: answers in the future tense, with what works today. One source
+  // for the visible FAQ on /ai-business-plan-generator and its FAQPage schema.
   aiBizPlanGenerator: {
     en: [
       {
-        question: "What does an AI business plan generator produce?",
-        answer: "Upgrowplan's PlanMaster AI generates a complete investor-ready business plan: executive summary, market analysis with competitor mapping, financial model (P&L, cash flow, break-even, 3-year projections), marketing strategy, operational plan, and risk assessment — delivered as a Word (.docx) file plus a pitch deck.",
+        question: "Is PlanMaster available now?",
+        answer: "Not yet — PlanMaster, the Upgrowplan business plan generator, is in development. Its market part already works today in MarketSense AI (free beta by invitation): competitors, their prices and market size with sources in 8–15 minutes. If you need a business plan now, the founder prepares it by hand — see Consulting.",
       },
       {
-        question: "How long does it take to generate a business plan with AI?",
-        answer: "The full process takes 10–20 minutes. The AI needs time to collect live data from 50+ verified sources, run Python-based financial calculations, and pass each section through Skeptic Agent validation before producing the final document.",
+        question: "What will the AI business plan generator produce?",
+        answer: "A business plan in the UNIDO / EBRD structure: executive summary, market analysis with real competitors and prices, financial model (P&L, cash flow, break-even, 3-year forecast) calculated in code, marketing strategy, organisation and risks — as a Word (.docx) file plus a pitch deck.",
       },
       {
-        question: "What makes this different from ChatGPT or a business plan template?",
-        answer: "Templates are static — they don't include your actual market data. ChatGPT generates text from training data and can hallucinate numbers. PlanMaster uses RAG architecture: a search agent collects live competitor prices, market size, and industry data; Python scripts run deterministic financial calculations; and a Skeptic Agent cross-checks every figure before the document is produced.",
+        question: "How will it differ from ChatGPT or a template?",
+        answer: "A template does not know your market, and ChatGPT can write a price or market size with no page behind it. PlanMaster will build the plan on data collected by MarketSense, calculate the numbers in code and let the Skeptic Agent limit the verdict when the evidence is weak — every key figure with its source.",
       },
       {
-        question: "Does the AI business plan follow UNIDO or EBRD standards?",
-        answer: "Yes. PlanMaster generates plans following UNIDO (UN Industrial Development Organization) and EBRD (European Bank for Reconstruction and Development) frameworks — the international standards used by development banks and institutional investors. This structure is accepted by banks, grant committees, and investment funds.",
+        question: "Will the plan follow UNIDO or EBRD standards?",
+        answer: "Yes. The structure follows UNIDO (UN Industrial Development Organization) and EBRD (European Bank for Reconstruction and Development) frameworks used by development banks and investors. The founder spent 10 years as a bank credit officer assessing such plans and has written 230+ of them.",
       },
       {
-        question: "Can I get a pitch deck as well as the business plan?",
-        answer: "Yes. In addition to the Word business plan document, PlanMaster generates a pitch deck summarising the key investment thesis, market opportunity, financials, and competitive positioning.",
+        question: "Which countries and industries will be supported?",
+        answer: "The plan is built for the country and city you choose, in the local currency. MarketSense already works for businesses in different countries; for each business type the form shows whether it has passed the beta quality check.",
       },
       {
-        question: "Which countries and industries does the AI business plan generator support?",
-        answer: "PlanMaster supports any country and industry. You specify the country, city, currency, and business type (B2B, B2C, B2B2C). The system adapts tax assumptions, market context, and financial benchmarks automatically.",
-      },
-      {
-        question: "How do I write a business plan with AI?",
-        answer: "With PlanMaster AI: describe your business idea and target market, set the country and business type, and the system automatically collects live market data, builds a financial model using Python calculations, validates every figure through Skeptic Agent, and delivers a complete Word document with pitch deck in 10–20 minutes.",
-      },
-      {
-        question: "What is the best AI tool for writing a business plan?",
-        answer: "The best AI business plan tool collects live market data (not training-data guesses), runs real financial calculations, and validates output before delivery. PlanMaster AI does all three: RAG-based live search, deterministic Python financial modelling, and Skeptic Agent validation — following UNIDO/EBRD international standards.",
+        question: "How do I get access when it launches?",
+        answer: "Leave your email in the form on this page — we will invite you when testing starts. Meanwhile you can check your market with MarketSense.",
       },
     ],
     ru: [
       {
-        question: "Что выдаёт ИИ-генератор бизнес-планов?",
-        answer: "PlanMaster AI от Upgrowplan генерирует полноценный бизнес-план для инвесторов: резюме, анализ рынка с картой конкурентов, финансовая модель (P&L, денежный поток, точка безубыточности, прогноз на 3 года), маркетинговая стратегия, операционный план и оценка рисков — в формате Word (.docx) плюс питч-презентация.",
+        question: "PlanMaster уже доступен?",
+        answer: "Пока нет — PlanMaster, генератор бизнес-планов Upgrowplan, в разработке. Его рыночная часть уже работает в MarketSense AI (бесплатная бета по приглашению): конкуренты, их цены и объём рынка с источниками за 8–15 минут. Если бизнес-план нужен сейчас, его вручную готовит основатель — см. «Консалтинг».",
       },
       {
-        question: "Сколько времени занимает генерация бизнес-плана с ИИ?",
-        answer: "Полный процесс занимает 10–20 минут. ИИ собирает живые данные из 50+ верифицированных источников, выполняет финансовые расчёты на Python и проверяет каждый раздел через Skeptic Agent перед выдачей документа.",
+        question: "Что будет выдавать ИИ-генератор бизнес-планов?",
+        answer: "Бизнес-план по структуре ЮНИДО / ЕБРР: резюме, анализ рынка с реальными конкурентами и ценами, финансовую модель (P&L, денежный поток, точка безубыточности, прогноз на 3 года), посчитанную кодом, маркетинговую стратегию, организацию и риски — в формате Word (.docx) плюс питч-презентацию.",
       },
       {
-        question: "Чем это отличается от ChatGPT или шаблона бизнес-плана?",
-        answer: "Шаблоны статичны — в них нет ваших реальных рыночных данных. ChatGPT генерирует текст на основе обучающих данных и может галлюцинировать. PlanMaster использует RAG-архитектуру: агент поиска собирает живые данные о конкурентах и рынке, Python-скрипты выполняют детерминированные расчёты, а Skeptic Agent проверяет каждую цифру.",
+        question: "Чем он будет отличаться от ChatGPT или шаблона?",
+        answer: "Шаблон не знает ваш рынок, а ChatGPT может назвать цену или объём рынка без страницы-источника. PlanMaster будет строить план на данных, собранных MarketSense, считать цифры кодом, а агент-скептик ограничит вердикт, если доказательств мало, — у каждой ключевой цифры будет источник.",
       },
       {
-        question: "Соответствует ли бизнес-план стандартам ЮНИДО или ЕБРР?",
-        answer: "Да. PlanMaster генерирует планы по стандартам ЮНИДО (Организация ООН по промышленному развитию) и ЕБРР (Европейский банк реконструкции и развития) — международным стандартам, которые используют банки развития и институциональные инвесторы. Такая структура принимается банками, грантовыми комитетами и инвестиционными фондами.",
+        question: "План будет соответствовать стандартам ЮНИДО / ЕБРР?",
+        answer: "Да. Структура следует методологиям ЮНИДО и ЕБРР, которые используют банки развития и инвесторы. Основатель 10 лет оценивал такие планы как кредитный специалист банка и написал 230+ планов сам.",
       },
       {
-        question: "Можно ли получить питч-презентацию вместе с бизнес-планом?",
-        answer: "Да. Помимо Word-документа, PlanMaster генерирует питч-презентацию с ключевым инвестиционным тезисом, анализом рынка, финансами и конкурентным позиционированием.",
+        question: "Для каких стран и отраслей он будет работать?",
+        answer: "План строится для выбранной страны и города, в местной валюте. MarketSense уже работает для бизнеса в разных странах; для каждого типа бизнеса форма показывает, прошёл ли он проверку качества беты.",
       },
       {
-        question: "Какие страны и отрасли поддерживает генератор?",
-        answer: "PlanMaster поддерживает любую страну и отрасль. Вы указываете страну, город, валюту и тип бизнеса (B2B, B2C, B2B2C). Система автоматически адаптирует налоговые допущения, рыночный контекст и финансовые бенчмарки.",
-      },
-      {
-        question: "Как написать бизнес-план с помощью ИИ?",
-        answer: "С PlanMaster AI: опишите бизнес-идею и целевой рынок, укажите страну и тип бизнеса — система автоматически соберёт живые рыночные данные, построит финансовую модель на Python-расчётах, проверит каждую цифру через Skeptic Agent и выдаст готовый Word-документ с питч-презентацией за 10–20 минут.",
-      },
-      {
-        question: "Какой ИИ лучше всего подходит для написания бизнес-плана?",
-        answer: "Лучший ИИ для бизнес-плана собирает живые рыночные данные (не угадывает из обучающей выборки), выполняет реальные финансовые расчёты и валидирует результат перед выдачей. PlanMaster AI делает всё три: RAG-поиск живых данных, детерминированное финансовое моделирование на Python и проверка Skeptic Agent — по стандартам ЮНИДО/ЕБРР.",
+        question: "Как получить доступ, когда он заработает?",
+        answer: "Оставьте email в форме на этой странице — пригласим, когда начнётся тестирование. А пока можно проверить свой рынок в MarketSense.",
       },
     ],
   },
@@ -1147,85 +1133,67 @@ export const pageFaqs = {
       },
     ],
   },
+  // [22.12 · owner «1 да»] Synth Focus Lab is temporarily unavailable: status first, no unsourced accuracy figures
+  // (was «85–92%»). One source for the visible FAQ and the FAQPage schema. The pricing answer is the owner's 18.12 text.
   syntheticCustomerResearch: {
     en: [
       {
-        question: "What are synthetic respondents?",
-        answer:
-          "Synthetic respondents are AI personas with defined demographics, income level, age, lifestyle, and behaviour patterns. They simulate how real buyers would react to your product, price, or message — without recruiting actual participants.",
+        question: "Is Synth Focus Lab available now?",
+        answer: "Not at the moment — Synth Focus Lab is temporarily unavailable while we check its quality. Leave your email in the form on this page and we will let you know when it is back.",
       },
       {
-        question: "How accurate are synthetic respondents compared to real focus groups?",
-        answer:
-          "Research comparing AI synthetic panels to traditional focus groups shows 85–92% alignment in purchase intent and sentiment direction. Synthetic respondents are best for early-stage validation, concept testing, and comparing price variants — where speed and cost matter most.",
+        question: "What are synthetic respondents?",
+        answer: "Synthetic respondents are AI personas with defined demographics, income level, age, lifestyle, and behaviour patterns. They simulate how real buyers would react to your product, price, or message — without recruiting actual participants.",
+      },
+      {
+        question: "How accurate are synthetic respondents?",
+        answer: "There is no single accuracy figure we can stand behind. A synthetic panel is useful for early direction — comparing concepts, messages and price variants — but it does not replace interviews with real customers. When Synth Focus Lab returns, each report will say what still needs to be checked with real people.",
       },
       {
         question: "How is this different from a traditional focus group?",
-        answer:
-          "Traditional focus groups take 2–4 weeks to recruit, cost $3,000–$10,000 per session, and are limited by geography. Synthetic respondents are available in minutes, cost a fraction of the price, and can be configured for any demographic or geography instantly.",
+        answer: "No recruiting and no geographic limits, and results come in minutes rather than weeks. A real focus group still gives first-hand reactions that a synthetic panel cannot.",
       },
       {
-        question: "Can I test pricing sensitivity with synthetic respondents?",
-        answer:
-          "Yes, as a comparison. Show the panel 3–5 price variants and the report shows which price is perceived better and why. This is a direction, not an exact price: a synthetic panel does not determine a price threshold — that requires a survey of real people.",
+        question: "Can I test pricing sensitivity?",
+        answer: "Yes, as a comparison. Show the panel 3–5 price variants and the report shows which price is perceived better and why. This is a direction, not an exact price: a synthetic panel does not determine a price threshold — that requires a survey of real people.",
       },
       {
-        question: "Which tool does Upgrowplan use for synthetic respondent research?",
-        answer:
-          "Upgrowplan's Synth Focus Lab creates virtual focus groups with AI synthetic respondents. You define your audience, describe the concept, and receive structured feedback — purchase intent, objections, sentiment, and actionable insights.",
+        question: "What types of research will I be able to run?",
+        answer: "Concept testing, product-market fit, price-variant comparison, brand perception, ad copy testing, and UX feedback — with a configurable panel of AI personas.",
       },
       {
-        question: "What types of research can I run?",
-        answer:
-          "Concept testing, product-market fit validation, pricing sensitivity, brand perception, ad copy testing, UX feedback, and competitive positioning — all with a configurable audience of 5 to 50+ AI personas.",
-      },
-      {
-        question: "How do I validate a business idea without real surveys?",
-        answer: "Use synthetic respondents. Configure an AI panel matching your target audience — age, income, lifestyle, purchase behaviour — describe your concept or product, and receive structured feedback: purchase intent score, top objections, sentiment direction, and pricing insights. No recruiting, no scheduling, no waiting. Results in 15 minutes.",
-      },
-      {
-        question: "What is the fastest way to test a business idea before launch?",
-        answer: "Synth Focus Lab lets you test a business idea on a virtual buyer panel in 15 minutes. AI synthetic respondents simulate how your target segment reacts to your concept, pricing, and messaging — giving you 85–92% accurate feedback compared to real focus groups, at a fraction of the cost and time.",
+        question: "How do I check a business idea while Synth Focus Lab is unavailable?",
+        answer: "Start with the market: MarketSense AI shows your real competitors, their prices and what customers complain about in their reviews — free beta by invitation.",
       },
     ],
     ru: [
       {
-        question: "Что такое синтетические респонденты?",
-        answer:
-          "Синтетические респонденты — это ИИ-персоны с заданными демографией, уровнем дохода, возрастом, образом жизни и поведенческими паттернами. Они симулируют реакцию реальных покупателей на ваш продукт, цену или сообщение — без рекрутинга живых участников.",
+        question: "Synth Focus Lab сейчас доступен?",
+        answer: "Сейчас нет — Synth Focus Lab временно недоступен: мы проверяем качество. Оставьте email в форме на этой странице — сообщим, когда он вернётся.",
       },
       {
-        question: "Насколько точны синтетические респонденты по сравнению с реальными фокус-группами?",
-        answer:
-          "Исследования, сравнивающие ИИ-панели с традиционными фокус-группами, показывают 85–92% совпадение по намерению купить и направлению настроений. Синтетические респонденты лучше всего работают для валидации на ранних этапах, тестирования концепций и сравнения вариантов цены.",
+        question: "Что такое синтетические респонденты?",
+        answer: "Синтетические респонденты — это ИИ-персоны с заданными демографией, доходом, возрастом и поведенческими паттернами. Они симулируют реакцию реальных покупателей на ваш продукт, цену или сообщение — без рекрутинга живых участников.",
+      },
+      {
+        question: "Насколько точны синтетические респонденты?",
+        answer: "Единой цифры точности, за которую мы готовы отвечать, нет. Синтетическая панель полезна для раннего направления — сравнить концепции, сообщения и варианты цены, — но не заменяет интервью с реальными клиентами. Когда Synth Focus Lab вернётся, каждый отчёт будет называть, что ещё нужно проверить на живых людях.",
       },
       {
         question: "Чем это отличается от традиционной фокус-группы?",
-        answer:
-          "Традиционные фокус-группы занимают 2–4 недели на рекрутинг, стоят от 150 000 до 500 000 рублей за сессию и ограничены географией. Синтетические респонденты доступны за минуты, стоят кратно меньше и настраиваются под любую демографию мгновенно.",
+        answer: "Без рекрутинга и географических ограничений, результат — за минуты, а не за недели. Живая фокус-группа по-прежнему даёт реакции из первых рук, которых синтетическая панель не даёт.",
       },
       {
-        question: "Можно ли тестировать ценовую чувствительность с синтетическими респондентами?",
-        answer:
-          "Да, в виде сравнения. Покажите панели 3–5 вариантов цены — отчёт покажет, какая цена воспринимается лучше и почему. Это направление, а не точная цена: ценовой порог в рублях синтетическая панель не определяет — для него нужен опрос живых людей.",
+        question: "Можно ли тестировать цену?",
+        answer: "Да, в виде сравнения. Покажите панели 3–5 вариантов цены — отчёт покажет, какая цена воспринимается лучше и почему. Это направление, а не точная цена: ценовой порог в рублях синтетическая панель не определяет — для него нужен опрос живых людей.",
       },
       {
-        question: "Какой инструмент Upgrowplan использует для исследования с синтетическими респондентами?",
-        answer:
-          "Synth Focus Lab от Upgrowplan создаёт виртуальные фокус-группы с ИИ-синтетическими респондентами. Вы задаёте аудиторию, описываете концепцию и получаете структурированную обратную связь: намерение купить, возражения, настроения и практические инсайты.",
+        question: "Для каких задач он будет подходить?",
+        answer: "Тестирование концепций, product-market fit, сравнение вариантов цены, восприятие бренда, тест рекламных текстов и UX — с настраиваемой панелью ИИ-персон.",
       },
       {
-        question: "Какие виды исследований можно проводить?",
-        answer:
-          "Тестирование концепций, валидация product-market fit, ценовая чувствительность, восприятие бренда, тестирование рекламных текстов, UX-обратная связь и конкурентное позиционирование — всё с настраиваемой аудиторией от 5 до 50+ ИИ-персон.",
-      },
-      {
-        question: "Как проверить бизнес-идею без опроса реальных людей?",
-        answer: "Используйте синтетических респондентов. Настройте ИИ-панель под свою целевую аудиторию — возраст, доход, образ жизни, поведение при покупке — опишите концепцию и получите структурированную обратную связь: оценку намерения купить, основные возражения, направление настроений и ценовые инсайты. Без рекрутинга и ожидания — за 15 минут.",
-      },
-      {
-        question: "Как быстро протестировать бизнес-идею перед запуском?",
-        answer: "Synth Focus Lab позволяет протестировать бизнес-идею на виртуальной панели покупателей за 15 минут. ИИ-синтетические респонденты симулируют реакцию вашего целевого сегмента на концепцию, цену и сообщение — с точностью 85–92% по сравнению с реальными фокус-группами, в разы дешевле и быстрее.",
+        question: "Как проверить бизнес-идею, пока Synth Focus Lab недоступен?",
+        answer: "Начните с рынка: MarketSense AI покажет ваших реальных конкурентов, их цены и на что жалуются клиенты в отзывах — бесплатная бета по приглашению.",
       },
     ],
   },
@@ -1631,7 +1599,7 @@ export const howToSteps = {
     en: {
       name: "How to Run AI Synthetic Customer Research with Synth Focus Lab",
       description:
-        "Test your business idea on virtual buyers in 15 minutes — no focus group recruiting needed.",
+        "Test a business idea on virtual buyers without recruiting a focus group (Synth Focus Lab is temporarily unavailable).",
       totalTime: "PT15M",
       url: `${SITE_URL}/solutions/synthetic-customer-research`,
       steps: [
@@ -1649,14 +1617,14 @@ export const howToSteps = {
         },
         {
           name: "Receive a structured insight report",
-          text: "Get a full analysis: purchase intent score, top objections, which price variant is perceived better, product strengths and weaknesses — all within 15 minutes.",
+          text: "Get a full analysis: purchase intent score, top objections, which price variant is perceived better, product strengths and weaknesses.",
         },
       ],
     },
     ru: {
       name: "Как провести ИИ-исследование покупателей с Synth Focus Lab",
       description:
-        "Проверьте бизнес-идею на виртуальных покупателях за 15 минут — без рекрутинга фокус-группы.",
+        "Проверка бизнес-идеи на виртуальных покупателях без рекрутинга фокус-группы (Synth Focus Lab временно недоступен).",
       totalTime: "PT15M",
       url: `${SITE_URL}/ru/solutions/synthetic-customer-research`,
       steps: [
@@ -1674,7 +1642,7 @@ export const howToSteps = {
         },
         {
           name: "Получите структурированный отчёт с инсайтами",
-          text: "Полный анализ: индекс намерения купить, топ-возражения, какой вариант цены воспринимается лучше, сильные и слабые стороны продукта — за 15 минут.",
+          text: "Полный анализ: индекс намерения купить, топ-возражения, какой вариант цены воспринимается лучше, сильные и слабые стороны продукта.",
         },
       ],
     },

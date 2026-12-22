@@ -2,45 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { pageFaqs } from "@/lib/seo/jsonld";
 import Header from "../../../components/Header";
 import { sendContactRequest, CONTACT_FAIL } from "@/lib/contact";
 
 const FONT = '"Inter", "SF Pro Display", "Segoe UI", Arial, sans-serif';
 
-const faqs = [
-  {
-    q: "What are synthetic respondents?",
-    a: "Synthetic respondents are AI personas with defined demographics, income level, age, lifestyle, and behaviour patterns. They simulate how real buyers would react to your product, price, or message — without recruiting actual participants.",
-  },
-  {
-    q: "How accurate are synthetic respondents compared to real focus groups?",
-    a: "Research comparing AI synthetic panels to traditional focus groups shows 85–92% alignment in purchase intent and sentiment direction. Best used for early-stage concept testing and pricing research where speed matters.",
-  },
-  {
-    q: "How is this different from a traditional focus group?",
-    a: "Traditional focus groups take 2–4 weeks to recruit and cost $3,000–$10,000 per session. Synthetic respondents are ready in 15 minutes, cost a fraction of the price, and have no geographic limits.",
-  },
-  {
-    q: "Can I test pricing sensitivity?",
-    a: "Yes, as a comparison. Show the panel 3–5 price variants and the report shows which price is perceived better and why. This is a direction, not an exact price: a synthetic panel does not determine a price threshold — that requires a survey of real people.",
-  },
-  {
-    q: "What types of research can I run?",
-    a: "Concept testing, product-market fit, price-variant comparison, brand perception, ad copy testing, and UX feedback — with a configurable panel of 5 to 50+ AI personas.",
-  },
-  {
-    q: "How do I get started?",
-    a: "Open Synth Focus Lab, describe your idea and target audience. The AI builds personas and runs the session — results in 15 minutes.",
-  },
-  {
-    q: "How do I validate a business idea without real surveys?",
-    a: "Use synthetic respondents. Configure an AI panel matching your target audience — age, income, lifestyle — describe your concept, and receive purchase intent score, top objections, and a comparison of price variants in 15 minutes. No recruiting, no scheduling costs.",
-  },
-  {
-    q: "What is the fastest way to test a business idea before launch?",
-    a: "Synth Focus Lab lets you test a business idea on a virtual buyer panel in 15 minutes — with 85–92% accuracy compared to real focus groups. Enter your concept, price, and audience — and get a structured insight report.",
-  },
-];
+// [22.12 · owner «1 да»] one FAQ source with the FAQPage schema (lib/seo/jsonld.ts → pageFaqs.syntheticCustomerResearch)
+const faqs = pageFaqs.syntheticCustomerResearch.en.map(({ question, answer }) => ({ q: question, a: answer }));
 
 const steps = [
   {
@@ -66,12 +35,12 @@ const steps = [
 ];
 
 const comparison = [
-  { param: "Time", traditional: "2–4 weeks", synthetic: "15 minutes" },
-  { param: "Cost", traditional: "$3,000 – $10,000", synthetic: "Fraction of the cost" },
+  { param: "Time", traditional: "Weeks", synthetic: "Minutes" },
+  { param: "Cost", traditional: "Recruiting, venue, moderator", synthetic: "No recruiting costs" },
   { param: "Recruiting", traditional: "Required", synthetic: "Not needed" },
   { param: "Geographic limits", traditional: "Yes", synthetic: "None" },
   { param: "Repeat test", traditional: "Expensive", synthetic: "Instant" },
-  { param: "Purchase intent accuracy", traditional: "High", synthetic: "85–92%" },
+  { param: "First-hand reactions", traditional: "Yes", synthetic: "No — a direction to check with real people" },
 ];
 
 const useCases = [
@@ -128,7 +97,7 @@ export default function SyntheticCustomerResearchEn() {
                 fontFamily: FONT,
               }}
             >
-              Upgrowplan runs AI synthetic customer research with virtual buyers built from real market patterns, helping teams test demand, pricing, objections, and messaging in minutes without recruiting participants.
+              Temporarily unavailable — we are checking quality before reopening; leave your email to be notified. Synth Focus Lab runs AI synthetic customer research with virtual buyers built from real market patterns: demand, price variants, objections and messaging, without recruiting participants.
             </p>
             <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
               <Link
@@ -144,7 +113,7 @@ export default function SyntheticCustomerResearchEn() {
                   fontFamily: FONT,
                 }}
               >
-                Start research
+                Notify me when it's back
               </Link>
               <Link
                 href="#how-it-works"
@@ -187,7 +156,7 @@ export default function SyntheticCustomerResearchEn() {
               When you test a product, these personas react the way a real buyer from your target audience would. They ask questions, express doubts, and react to different price options.
             </p>
             <p style={{ fontSize: "1.1rem", color: "#171717", lineHeight: 1.7, fontFamily: FONT }}>
-              For early-stage validation, offer testing, or comparing price options — synthetic respondents give you a reliable signal in 15 minutes instead of 3 weeks.
+              For early-stage validation, offer testing, or comparing price options — synthetic respondents give you a direction in minutes, which you then check with real customers.
             </p>
           </div>
         </section>
@@ -262,8 +231,8 @@ export default function SyntheticCustomerResearchEn() {
                   text: "The service analyses the socio-demographic and cultural context of the location. A respondent in Tel Aviv answers with local business norms in mind; in countries with specific cultural values, the system accounts for those automatically.",
                 },
                 {
-                  label: "400+ interviews per cycle",
-                  text: "Each respondent is asked dozens of deep questions. Response coherence reaches 80%+. The full cycle takes 15–30 minutes — necessary time to collect, verify data and apply cultural context.",
+                  label: "Dozens of questions per respondent",
+                  text: "Each respondent is asked dozens of questions, and the answers are checked for consistency. The cycle takes time — to collect and verify the data and apply the cultural context.",
                 },
               ].map((item) => (
                 <div
@@ -319,7 +288,7 @@ export default function SyntheticCustomerResearchEn() {
                 <ul style={{ paddingLeft: "1.2rem", margin: 0, display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                   {[
                     "Persona profiles with motivations and behavioural patterns",
-                    "Results of 400+ virtual interviews with response analysis",
+                    "Results of the virtual interviews with response analysis",
                     "Positioning and messaging recommendations",
                     "A final report ready for investor presentation",
                   ].map((item) => (
@@ -455,10 +424,10 @@ export default function SyntheticCustomerResearchEn() {
                 fontFamily: FONT,
               }}
             >
-              Test your idea right now
+              Get notified when it's back
             </h2>
             <p style={{ fontSize: "1.1rem", color: "#d9ebf5", marginBottom: "2rem", lineHeight: 1.65, fontFamily: FONT }}>
-              Synth Focus Lab is Upgrowplan's virtual focus group tool. Describe your idea, configure the audience, get a report in 15 minutes.
+              Synth Focus Lab is Upgrowplan's virtual focus group tool. It is temporarily unavailable while we check its quality — leave your email and we will invite you when it reopens.
             </p>
             <Link
               href="#beta-form"
@@ -474,7 +443,7 @@ export default function SyntheticCustomerResearchEn() {
                 fontFamily: FONT,
               }}
             >
-              Open Synth Focus Lab
+              Notify me
             </Link>
           </div>
         </section>
