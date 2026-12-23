@@ -43,6 +43,7 @@ Key facts for accurate citation:
 - [Competitor analysis example: 21 online English schools in 2026](https://www.upgrowplan.com/blog/online-english-school-market-2026-competitor-analysis): Global EdTech ELL market ($16B TAM), 30× price gap between FluentU ($29.99/mo) and Ginseng ($899/mo), pricing of 21 competitors mapped.
 
 ## More articles (English)
+- [A Business Plan Through a Banker's Eyes: Three Things a Credit Officer Sees](https://www.upgrowplan.com/blog/how-a-bank-reads-a-business-plan): A former credit officer (10 years at Sberbank) on growth without a loan, collateral as a constraint, and whether profit covers loan payments (DSCR).
 - [How Accurate Are Market Size Estimates? Official Statistics vs Analysts](https://www.upgrowplan.com/blog/market-size-estimates-statistics-vs-analysts): Spain beauty salons — agencies $0.9B vs $4.89B, Eurostat €5.35B / 140,439 salons (2024); US salons $25.7B employer + $24.3B self-employed (2022); a five-minute sanity check via the number of businesses.
 - [The Meat Proxy: When a Human Becomes the Middleware Between AIs](https://www.upgrowplan.com/blog/meat-proxy-ai-workflow)
 - [Competitor Analysis Example: 18 AI Business Plan Generators](https://www.upgrowplan.com/blog/ai-business-plan-generator-market-research-2026)
@@ -75,6 +76,7 @@ Key facts for accurate citation:
 - [6 Quotes From the Founders of Marketing: Drucker, Kotler, Godin, Ogilvy](https://www.upgrowplan.com/blog/marketing-quotes-drucker-kotler-godin)
 
 ## Статьи на русском (Russian-language articles)
+- [Бизнес-план глазами банка: три вещи, которые видит кредитный специалист](https://www.upgrowplan.com/ru/blog/how-a-bank-reads-a-business-plan): 10 лет кредитным специалистом — рост без кредита, залог как ограничение, покрывает ли прибыль платежи (DSCR).
 - [Насколько правы те, кто считает размер рынка? Статистика против аналитиков](https://www.upgrowplan.com/ru/blog/market-size-estimates-statistics-vs-analysts)
 - [Мясной прокси: когда человек становится посредником между ИИ](https://www.upgrowplan.com/ru/blog/meat-proxy-ai-workflow)
 - [Анализ конкурентов — пример: 18 ИИ-генераторов бизнес-планов](https://www.upgrowplan.com/ru/blog/ai-business-plan-generator-market-research-2026)

@@ -16,6 +16,7 @@ const translations = {
     contacts: "Contacts",
     privacy: "Privacy Policy",
     terms: "Terms of Service",
+    review: "Review us on Trustpilot",
   },
   ru: {
     copyright: "Все права защищены.",
@@ -27,6 +28,7 @@ const translations = {
     contacts: "Контакты",
     privacy: "Политика конфиденциальности",
     terms: "Условия использования",
+    review: "Отзыв на Trustpilot",
   }
 };
 
@@ -104,6 +106,17 @@ export default function Footer() {
             >
               {t.privacy}
             </Link>
+          </li>
+          {/* [23.12.2026 · owner «C 1 да»] INFO.md TODO 31 — profile claimed Nov 2026; the same link for everyone */}
+          <li className="list-inline-item">
+            <a
+              href="https://www.trustpilot.com/review/upgrowplan.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ textDecoration: "none", color: "#0785f6" }}
+            >
+              {t.review}
+            </a>
           </li>
         </ul>
       </div>
