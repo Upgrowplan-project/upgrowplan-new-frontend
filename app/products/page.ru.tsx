@@ -52,14 +52,7 @@ export default function ProductsPage() {
       time: "Срок выполнения 1–2 месяца",
       stats: "Привлечено более 2,45 млн $ инвестиций",
     },
-    {
-      title: "StartUp Zoom. Консультация",
-      description:
-        "Онлайн консультация: знакомство, обсуждение задачи, выбор формата сотрудничества, условий и сроков.",
-      price: "бесплатно",
-      time: "30 минут",
-      stats: "Более 50 успешных консультаций",
-    },
+    // [24.12.2026 · owner «зум пока нет»] StartUp Zoom (free 30-minute call) removed for now
     {
       title: "Smart Numbers. Финансовый расчет",
       description:

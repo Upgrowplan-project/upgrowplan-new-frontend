@@ -52,14 +52,7 @@ export default function ProductsPage() {
       time: "Lead time 1–2 months",
       stats: "Raised over $2.45M in investments",
     },
-    {
-      title: "StartUp Zoom. Consultation",
-      description:
-        "Online consultation: introduction, task discussion, choosing collaboration format, terms and schedule.",
-      price: "free",
-      time: "30 minutes",
-      stats: "50+ successful consultations",
-    },
+    // [24.12.2026 · owner «зум пока нет»] StartUp Zoom (free 30-minute call) removed for now
     {
       title: "Smart Numbers. Financial calculations",
       description:
