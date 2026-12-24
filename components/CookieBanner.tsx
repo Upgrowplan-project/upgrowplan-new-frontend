@@ -14,7 +14,8 @@ const translations = {
     gdpr: {
       title: "We value your privacy",
       description:
-        "We use cookies to analyze site traffic, personalize content, and provide social media features. By clicking 'Accept All', you consent to our use of cookies.",
+        // [24.12.2026 · owner «да, исправить про куки»] the banner says what the site really stores (same as the cookie policy)
+        "We use one cookie to remember your language and count page views anonymously — no names, no ad trackers, no social media pixels. Details are in our",
       acceptAll: "Accept All",
       rejectAll: "Reject All",
       settings: "Cookie Settings",
@@ -24,8 +25,9 @@ const translations = {
   ru: {
     simple: {
       description:
-        "Мы используем файлы cookie для работы сайта и сбора статистики. Продолжая использовать наш сайт, вы соглашаетесь с",
-      privacyPolicy: "Политикой конфиденциальности",
+        // [24.12.2026 · owner «да, исправить про куки»] то же, что в политике cookie
+        "Мы используем одну cookie — чтобы помнить язык сайта — и анонимно считаем просмотры страниц: без имён, рекламных трекеров и пикселей соцсетей. Подробнее — в",
+      privacyPolicy: "Политике конфиденциальности",
       accept: "Понятно",
       details: "Подробнее",
     },
@@ -110,6 +112,7 @@ export default function CookieBanner({ locale }: CookieBannerProps) {
                 >
                   {t.privacyPolicy}
                 </Link>
+                .
               </p>
             </div>
 

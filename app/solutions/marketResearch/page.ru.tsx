@@ -5,6 +5,7 @@ import { PLANNED_MAINTENANCE } from "@/lib/backendStatus";
 import { useState, useEffect, useRef } from "react";
 import Header from "../../../components/Header";
 import Grade from "../../../components/Grade";
+import PriceQuestion from "../../../components/PriceQuestion";
 import styles from "./marketResearch.module.css";
 import { marketResearchFetch } from "./apiFetch";
 import { ACCOUNT_AFTER_MIN, minutesSince } from "./reportAge";
@@ -4128,6 +4129,8 @@ export default function MarketResearchPage() {
         {isCompletedView && researchId && (
           <div ref={gradeRef}>
             <Grade sessionId={researchId} />
+            {/* [24.12.2026 · owner «pricing — 2 + 1»] separate from the rating: price question, sent as its own event */}
+            <PriceQuestion locale="ru" researchId={researchId} />
           </div>
         )}
 

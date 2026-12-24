@@ -726,3 +726,21 @@ button:focus-visible {
     padding-bottom: calc(80px + env(safe-area-inset-bottom));
   }
 }
+
+/* [24.12.2026 · owner «меню при наведении прыгает влево — вместо/поверх глобуса появлялось ru/en»]
+   language switch: the other language's code replaces the globe on the same spot (Header.tsx) */
+.lang-switch .lang-switch-globe,
+.lang-switch .lang-switch-code {
+  transition: opacity 0.15s ease;
+}
+.lang-switch .lang-switch-code {
+  opacity: 0;
+}
+.lang-switch:hover .lang-switch-globe,
+.lang-switch:focus-visible .lang-switch-globe {
+  opacity: 0;
+}
+.lang-switch:hover .lang-switch-code,
+.lang-switch:focus-visible .lang-switch-code {
+  opacity: 1;
+}

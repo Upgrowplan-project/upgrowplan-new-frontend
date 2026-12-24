@@ -255,7 +255,7 @@ Essential Cookies (Always Active)
 
 Analytical and Marketing Cookies
 • We do not currently use any analytics or advertising cookies: Google Analytics, Hotjar, Facebook Pixel and Yandex Metrica are not connected
-• Page views are counted by our own service on the server, without cookies
+• Page views are counted by our own service on the server, without cookies. So that one visit is not counted twice, your browser's local storage keeps a random anonymous number (up_vid) — it is not linked to your name, email or account
 • If we connect such services in the future, they will run only after your consent in the cookie banner, and this policy will be updated first
 
 3. Cookie Duration

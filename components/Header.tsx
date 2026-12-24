@@ -79,7 +79,6 @@ function HeaderContent() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   // [24.10] пункт «Мониторинг» — только админу; одна проверка с мобильным меню (useIsAdmin)
   const isAdmin = useIsAdmin();
-  const [languageHover, setLanguageHover] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
 
   const router = useRouter();
@@ -396,56 +395,58 @@ function HeaderContent() {
                 <PersonIcon filled={isLoggedIn} />
               </Link>
             </li>
-            {/* [24.12.2026 · owner «событие мышки на глобусе — появляется другой язык, нажатие переключает»]
-                hover (or keyboard focus) shows the other language next to the globe; a click switches at once */}
+            {/* [24.12.2026 · owner «событие мышки на глобусе — появляется другой язык, нажатие переключает»;
+                «меню при наведении прыгает влево — вместо/поверх глобуса появлялось ru/en»]
+                the button keeps a fixed size; on hover (or keyboard focus) the globe fades out and the other
+                language's code fades in on the same spot — nothing next to it moves; a click switches at once.
+                Hover is pure CSS (.lang-switch in globals.css), so it works even before the page is hydrated */}
             <li
               className="nav-item d-flex align-items-center ms-2"
-              style={{ position: "relative" }}
-              onMouseEnter={() => setLanguageHover(true)}
-              onMouseLeave={() => setLanguageHover(false)}
             >
               <button
                 type="button"
+                className="lang-switch"
                 onClick={() => switchLocale(otherLocale)}
-                onFocus={() => setLanguageHover(true)}
-                onBlur={() => setLanguageHover(false)}
                 style={{
+                  position: "relative",
+                  width: "34px",
+                  height: "34px",
                   background: "none",
                   border: "none",
                   color: "#0785f6",
                   cursor: "pointer",
-                  padding: "0.25rem 0.5rem",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.35rem",
+                  padding: 0,
                 }}
                 aria-label={otherLocale === "ru" ? "Переключить на русский" : "Switch to English"}
                 title={otherLocale === "ru" ? "Переключить на русский" : "Switch to English"}
               >
-                <GlobeIcon />
                 <span
                   aria-hidden="true"
+                  className="lang-switch-globe"
                   style={{
-                    display: "inline-flex",
+                    position: "absolute",
+                    inset: 0,
+                    display: "flex",
                     alignItems: "center",
-                    gap: "0.3rem",
-                    fontSize: "0.9rem",
-                    fontWeight: 600,
-                    textTransform: "uppercase",
-                    overflow: "hidden",
-                    whiteSpace: "nowrap",
-                    maxWidth: languageHover ? "60px" : "0px",
-                    opacity: languageHover ? 1 : 0,
-                    transition: "max-width 0.2s ease, opacity 0.2s ease",
+                    justifyContent: "center",
                   }}
                 >
-                  <Image
-                    src={otherLocale === "ru" ? "/icons/ru-icon.png" : "/icons/en-icon.png"}
-                    alt=""
-                    width={18}
-                    height={18}
-                    style={{ borderRadius: "50%" }}
-                  />
+                  <GlobeIcon />
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="lang-switch-code"
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "0.95rem",
+                    fontWeight: 700,
+                    textTransform: "uppercase",
+                  }}
+                >
                   {otherLocale}
                 </span>
               </button>

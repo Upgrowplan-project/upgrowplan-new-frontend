@@ -5,14 +5,18 @@ import { Card, Modal } from "react-bootstrap";
 import { FaClock, FaDollarSign, FaChartLine } from "react-icons/fa";
 import Header from "../../components/Header";
 import ContactForm from "../../components/ContactForm";
+import ConsultingIntro from "../../components/ConsultingIntro";
 
 export default function ProductsPage() {
   const [showContactModal, setShowContactModal] = useState(false);
   const [selectedProductTitle, setSelectedProductTitle] = useState("");
+  // [24.12.2026] the intro block (free review / self-check) passes its own message to the same form
+  const [customMessage, setCustomMessage] = useState("");
 
   const closeContactModal = () => {
     setShowContactModal(false);
     setSelectedProductTitle("");
+    setCustomMessage("");
   };
 
   const products = [
@@ -100,6 +104,14 @@ export default function ProductsPage() {
         <p className="text-primary fw-semibold">
           Business plans, market research and financial models prepared personally by the founder — an economist with 230+ business plans in 15 countries and 10 years as a bank credit officer. Your data and ideas stay confidential.
         </p>
+        <ConsultingIntro
+          locale="en"
+          onRequest={(title, message) => {
+            setSelectedProductTitle(title);
+            setCustomMessage(message);
+            setShowContactModal(true);
+          }}
+        />
         <div className="row g-4">
           {products.map((product, index) => (
             <div className="col-12 col-sm-6 col-lg-4" key={index}>
@@ -176,7 +188,9 @@ export default function ProductsPage() {
             locale="en"
             className="border p-3 rounded bg-light shadow-sm"
             initialMessage={
-              selectedProductTitle
+              customMessage
+                ? customMessage
+                : selectedProductTitle
                 ? `Interested in product: ${selectedProductTitle}`
                 : ""
             }
