@@ -1,12 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "../../components/Header";
 
 type TabType = "privacy" | "terms" | "cookies" | "disclaimer";
 
 export default function PrivacyPageEn() {
   const [activeTab, setActiveTab] = useState<TabType>("privacy");
+
+  // [24.12.2026] the footer links to #terms / #cookies / #disclaimer — open that tab on arrival
+  useEffect(() => {
+    const id = window.location.hash.replace("#", "") as TabType;
+    if (["privacy", "terms", "cookies", "disclaimer"].includes(id)) setActiveTab(id);
+  }, []);
 
   const tabs = [
     { id: "privacy" as TabType, label: "Privacy Policy" },

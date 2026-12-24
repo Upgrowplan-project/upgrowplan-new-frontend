@@ -18,7 +18,6 @@ const menuItems = {
     { label: "Решения", href: "/solutions" },
     { label: "Блог", href: "/blog" },
     { label: "О нас", href: "/about" },
-    { label: "Контакты", href: "/contacts" },
   ],
   en: [
     { label: "Home", href: "/" },
@@ -26,7 +25,6 @@ const menuItems = {
     { label: "Solutions", href: "/solutions" },
     { label: "Blog", href: "/blog" },
     { label: "About", href: "/about" },
-    { label: "Contacts", href: "/contacts" },
   ],
 };
 

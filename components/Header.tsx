@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect, Suspense, type MouseEvent as ReactMouseEvent } from "react";
+import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
@@ -66,12 +66,20 @@ const GlobeIcon = () => (
   </svg>
 );
 
+// Head-and-shoulders icon for the account link; filled when signed in
+const PersonIcon = ({ filled }: { filled: boolean }) => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.8" fill={filled ? "currentColor" : "none"} />
+    <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill={filled ? "currentColor" : "none"} />
+  </svg>
+);
+
 function HeaderContent() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   // [24.10] пункт «Мониторинг» — только админу; одна проверка с мобильным меню (useIsAdmin)
   const isAdmin = useIsAdmin();
-  const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false);
+  const [languageHover, setLanguageHover] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
 
   const router = useRouter();
@@ -101,9 +109,6 @@ function HeaderContent() {
       const path = event.composedPath() as Element[];
       const inside = (cls: string) =>
         path.some((el) => el instanceof Element && el.classList.contains(cls));
-      if (!inside("language-dropdown-container")) {
-        setLanguageDropdownOpen(false);
-      }
       if (!inside("solutions-dropdown-container")) {
         setSolutionsOpen(false);
       }
@@ -130,11 +135,7 @@ function HeaderContent() {
   };
 
   const homeLink = locale === "en" ? "/" : "/ru";
-  const toggleLanguageDropdown = (event: ReactMouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-    event.stopPropagation();
-    setLanguageDropdownOpen((prev) => !prev);
-  };
+  const otherLocale = locale === "en" ? "ru" : "en";
   return (
     <header style={{ position: "sticky", top: 0, zIndex: 5000, margin: 0, overflow: "visible" }}>
       <nav
@@ -364,15 +365,6 @@ function HeaderContent() {
                 {t.about}
               </Link>
             </li>
-            <li className="nav-item">
-              <Link
-                href={locale === "en" ? "/contacts" : "/ru/contacts"}
-                className="nav-link"
-                style={{ color: "#0785f6" }}
-              >
-                {t.contact}
-              </Link>
-            </li>
             {isAdmin && (
               <li className="nav-item">
                 <Link
@@ -384,7 +376,8 @@ function HeaderContent() {
                 </Link>
               </li>
             )}
-            <li className="nav-item">
+            {/* [24.12.2026 · owner «вместо аккаунт иконка головы»] one icon for both states; the text stays as tooltip + aria-label */}
+            <li className="nav-item d-flex align-items-center">
               <Link
                 href={
                   isLoggedIn
@@ -395,223 +388,67 @@ function HeaderContent() {
                       ? "/auth"
                       : "/ru/auth"
                 }
-                className="nav-link"
+                className="nav-link d-flex align-items-center"
                 style={{ color: "#0785f6" }}
+                title={isLoggedIn ? t.account : t.login}
+                aria-label={isLoggedIn ? t.account : t.login}
               >
-                {isLoggedIn ? t.account : t.login}
+                <PersonIcon filled={isLoggedIn} />
               </Link>
             </li>
+            {/* [24.12.2026 · owner «событие мышки на глобусе — появляется другой язык, нажатие переключает»]
+                hover (or keyboard focus) shows the other language next to the globe; a click switches at once */}
             <li
-              className="nav-item d-flex align-items-center ms-3 language-dropdown-container"
+              className="nav-item d-flex align-items-center ms-2"
               style={{ position: "relative" }}
+              onMouseEnter={() => setLanguageHover(true)}
+              onMouseLeave={() => setLanguageHover(false)}
             >
-              {/* Desktop: Language switcher with dropdown */}
               <button
                 type="button"
-                onClick={toggleLanguageDropdown}
+                onClick={() => switchLocale(otherLocale)}
+                onFocus={() => setLanguageHover(true)}
+                onBlur={() => setLanguageHover(false)}
                 style={{
                   background: "none",
                   border: "none",
                   color: "#0785f6",
-                  fontSize: "1.2rem",
                   cursor: "pointer",
                   padding: "0.25rem 0.5rem",
-                  marginTop: "-0.2rem",
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "center",
-                  position: "relative",
-                  zIndex: 5001,
+                  gap: "0.35rem",
                 }}
-                aria-label="Switch language"
-                title={locale === "en" ? "Переключить язык" : "Switch language"}
+                aria-label={otherLocale === "ru" ? "Переключить на русский" : "Switch to English"}
+                title={otherLocale === "ru" ? "Переключить на русский" : "Switch to English"}
               >
                 <GlobeIcon />
-              </button>
-
-              {/* Language dropdown menu */}
-              {languageDropdownOpen && (
-                <div
+                <span
+                  aria-hidden="true"
                   style={{
-                    position: "absolute",
-                    top: "100%",
-                    right: 0,
-                    backgroundColor: "#ffffff",
-                    border: "1px solid #d0d0d0",
-                    borderRadius: "8px",
-                    boxShadow: "0 8px 16px rgba(0, 0, 0, 0.15)",
-                    zIndex: 5002,
-                    width: "auto",
-                    minWidth: "110px",
-                    marginTop: "0.5rem",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.3rem",
+                    fontSize: "0.9rem",
+                    fontWeight: 600,
+                    textTransform: "uppercase",
+                    overflow: "hidden",
+                    whiteSpace: "nowrap",
+                    maxWidth: languageHover ? "60px" : "0px",
+                    opacity: languageHover ? 1 : 0,
+                    transition: "max-width 0.2s ease, opacity 0.2s ease",
                   }}
                 >
-                  {/* Show languages in reverse order based on current locale */}
-                  {locale === "ru" ? (
-                    // If RU is current: EN first, RU second
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          switchLocale("en");
-                          setLanguageDropdownOpen(false);
-                        }}
-                        style={{
-                          width: "100%",
-                          padding: "0.6rem 0.8rem",
-                          border: "none",
-                          background: "none",
-                          textAlign: "left",
-                          cursor: "pointer",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "flex-start",
-                          gap: "0.6rem",
-                          color: "#0785f6",
-                          fontSize: "0.95rem",
-                          borderBottom: "1px solid #f0f0f0",
-                          transition: "background-color 0.2s",
-                        }}
-                        onMouseEnter={(e) =>
-                          (e.currentTarget.style.backgroundColor = "#f5f5f5")
-                        }
-                        onMouseLeave={(e) =>
-                          (e.currentTarget.style.backgroundColor =
-                            "transparent")
-                        }
-                      >
-                        <Image
-                          src="/icons/en-icon.png"
-                          alt="English"
-                          width={20}
-                          height={20}
-                          style={{ borderRadius: "50%" }}
-                        />
-                        <span>en</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          switchLocale("ru");
-                          setLanguageDropdownOpen(false);
-                        }}
-                        style={{
-                          width: "100%",
-                          padding: "0.6rem 0.8rem",
-                          border: "none",
-                          background: "none",
-                          textAlign: "left",
-                          cursor: "pointer",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "flex-start",
-                          gap: "0.6rem",
-                          color: "#0785f6",
-                          fontSize: "0.95rem",
-                          transition: "background-color 0.2s",
-                        }}
-                        onMouseEnter={(e) =>
-                          (e.currentTarget.style.backgroundColor = "#f5f5f5")
-                        }
-                        onMouseLeave={(e) =>
-                          (e.currentTarget.style.backgroundColor =
-                            "transparent")
-                        }
-                      >
-                        <Image
-                          src="/icons/ru-icon.png"
-                          alt="Русский"
-                          width={20}
-                          height={20}
-                          style={{ borderRadius: "50%" }}
-                        />
-                        <span>ru</span>
-                      </button>
-                    </>
-                  ) : (
-                    // If EN is current: RU first, EN second
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          switchLocale("ru");
-                          setLanguageDropdownOpen(false);
-                        }}
-                        style={{
-                          width: "100%",
-                          padding: "0.6rem 0.8rem",
-                          border: "none",
-                          background: "none",
-                          textAlign: "left",
-                          cursor: "pointer",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "flex-start",
-                          gap: "0.6rem",
-                          color: "#0785f6",
-                          fontSize: "0.95rem",
-                          borderBottom: "1px solid #f0f0f0",
-                          transition: "background-color 0.2s",
-                        }}
-                        onMouseEnter={(e) =>
-                          (e.currentTarget.style.backgroundColor = "#f5f5f5")
-                        }
-                        onMouseLeave={(e) =>
-                          (e.currentTarget.style.backgroundColor =
-                            "transparent")
-                        }
-                      >
-                        <Image
-                          src="/icons/ru-icon.png"
-                          alt="Русский"
-                          width={20}
-                          height={20}
-                          style={{ borderRadius: "50%" }}
-                        />
-                        <span>ru</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          switchLocale("en");
-                          setLanguageDropdownOpen(false);
-                        }}
-                        style={{
-                          width: "100%",
-                          padding: "0.6rem 0.8rem",
-                          border: "none",
-                          background: "none",
-                          textAlign: "left",
-                          cursor: "pointer",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "flex-start",
-                          gap: "0.6rem",
-                          color: "#0785f6",
-                          fontSize: "0.95rem",
-                          transition: "background-color 0.2s",
-                        }}
-                        onMouseEnter={(e) =>
-                          (e.currentTarget.style.backgroundColor = "#f5f5f5")
-                        }
-                        onMouseLeave={(e) =>
-                          (e.currentTarget.style.backgroundColor =
-                            "transparent")
-                        }
-                      >
-                        <Image
-                          src="/icons/en-icon.png"
-                          alt="English"
-                          width={20}
-                          height={20}
-                          style={{ borderRadius: "50%" }}
-                        />
-                        <span>en</span>
-                      </button>
-                    </>
-                  )}
-                </div>
-              )}
+                  <Image
+                    src={otherLocale === "ru" ? "/icons/ru-icon.png" : "/icons/en-icon.png"}
+                    alt=""
+                    width={18}
+                    height={18}
+                    style={{ borderRadius: "50%" }}
+                  />
+                  {otherLocale}
+                </span>
+              </button>
             </li>
           </ul>
         </div>

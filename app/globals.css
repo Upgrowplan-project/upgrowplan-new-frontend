@@ -719,3 +719,10 @@ button:focus-visible {
     transform: translateY(0);
   }
 }
+
+/* [24.12.2026] the big footer sits under the fixed mobile tab bar — keep its last row above the bar */
+@media (max-width: 767px) {
+  .site-footer {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}

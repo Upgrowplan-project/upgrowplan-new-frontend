@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Header from "../../components/Header";
-import Footer from "../../components/Footer";
 import { pageFaqs } from "@/lib/seo/jsonld";
 
 const FONT = '"Inter", "SF Pro Display", "Segoe UI", Arial, sans-serif';
@@ -162,7 +161,7 @@ export default function WhyUpgrowplanRu() {
         </section>
 
       </main>
-      <Footer />
+      {/* [24.12.2026] the footer comes from app/layout.tsx — a second one here was rendered twice */}
     </div>
   );
 }
