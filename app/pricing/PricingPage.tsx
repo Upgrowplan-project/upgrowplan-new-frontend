@@ -9,7 +9,8 @@ import { sendContactRequest, CONTACT_FAIL } from "../../lib/contact";
 
 // [24.12.2026 · owner «pricing — 2+1»; «3 тарифа: Начальный — 2 ресёрча в месяц, Продвинутый — 6, Профессиональный — 20»;
 // «по нажатию — Хорошие новости: сервис сейчас бесплатный, мы пришлём бета-приглашение, оставьте почту»;
-// «это на обсуждение и проверку гипотез»; prices chosen «$19 / $39 / $99», yearly «−20%»]
+// «это на обсуждение и проверку гипотез»; prices chosen «$19 / $39 / $99», yearly «−20%»;
+// names «Б»: Старт / Launch — Рост / Growth — Агентство / Agency (readers: business owner / beginner and marketer / agency)]
 // Hypothesis-test page: which tier and which billing people pick. Measured as events (lib/trackEvent → monitoring):
 //   pricing_billing  "monthly" | "yearly"                       — the toggle
 //   pricing_click    "tier=<id>;billing=<b>;price=<usd per month>" — a tier button
@@ -19,7 +20,7 @@ import { sendContactRequest, CONTACT_FAIL } from "../../lib/contact";
 
 type Locale = "en" | "ru";
 type Billing = "monthly" | "yearly";
-type TierId = "starter" | "advanced" | "professional";
+type TierId = "launch" | "growth" | "agency";
 
 const YEARLY_DISCOUNT = 0.2;
 
@@ -31,10 +32,42 @@ function ruPlural(n: number, one: string, few: string, many: string): string {
   return many;
 }
 const TIERS: { id: TierId; monthly: number; yearly: number; researches: number; recommended?: boolean }[] = [
-  { id: "starter", monthly: 19, yearly: 15, researches: 2 },
-  { id: "advanced", monthly: 39, yearly: 31, researches: 6, recommended: true },
-  { id: "professional", monthly: 99, yearly: 79, researches: 20 },
+  { id: "launch", monthly: 19, yearly: 15, researches: 2 },
+  { id: "growth", monthly: 39, yearly: 31, researches: 6, recommended: true },
+  { id: "agency", monthly: 99, yearly: 79, researches: 20 },
 ];
+
+// [24.12.2026 · owner «2 как есть», «3 да»] what differs between plans. Status of each promise (for when plans become real):
+//   verdict — in the report today (e.g. Berlin «pilot, not a launch»); repeat check — a new research of the same request;
+//   20% off the express review and the answer times — the founder does them by hand;
+//   report without the Upgrowplan logo — NOT built yet in MarketSense (to build before paid plans start).
+const FEATURES: { tiers: TierId[]; en: string; ru: string }[] = [
+  {
+    tiers: ["launch", "growth", "agency"],
+    en: "A plain-language verdict: launch, pilot first, or not worth it",
+    ru: "Вердикт простыми словами: запускать, сначала пилот или не стоит",
+  },
+  {
+    tiers: ["growth", "agency"],
+    en: "Repeat check of the same market: how competitors' prices changed",
+    ru: "Повторная проверка того же рынка: как изменились цены конкурентов",
+  },
+  {
+    tiers: ["launch", "growth"],
+    en: "20% off an express review of your plan by an expert",
+    ru: "Скидка 20% на экспресс-разбор плана экспертом",
+  },
+  {
+    tiers: ["agency"],
+    en: "Report without the Upgrowplan logo — hand it to your client as your own",
+    ru: "Отчёт без логотипа Upgrowplan — можно отдать клиенту как свой",
+  },
+];
+const SUPPORT: Record<TierId, { en: string; ru: string }> = {
+  launch: { en: "Email answers within 3 business days", ru: "Ответ на вопросы по почте — в течение 3 рабочих дней" },
+  growth: { en: "Email answers within 2 business days", ru: "Ответ на вопросы по почте — в течение 2 рабочих дней" },
+  agency: { en: "Email answers within 1 business day", ru: "Ответ на вопросы по почте — в течение 1 рабочего дня" },
+};
 
 const T = {
   en: {
@@ -49,11 +82,11 @@ const T = {
     billedMonthly: "billed monthly",
     researches: (n: number) => `${n} market researches per month`,
     perResearch: (v: string) => `≈ $${v} per research`,
-    names: { starter: "Starter", advanced: "Advanced", professional: "Professional" } as Record<TierId, string>,
+    names: { launch: "Launch", growth: "Growth", agency: "Agency" } as Record<TierId, string>,
     audience: {
-      starter: "Check one or two business ideas before you invest",
-      advanced: "Compare several locations, formats or price levels",
-      professional: "For consultants and teams who research for clients",
+      launch: "Check one or two business ideas before you invest",
+      growth: "Compare locations, formats and prices — and keep an eye on the market",
+      agency: "For marketers, consultants and agencies who research for clients",
     } as Record<TierId, string>,
     recommended: "Best for most",
     included: [
@@ -86,11 +119,11 @@ const T = {
     billedMonthly: "при помесячной оплате",
     researches: (n: number) => `${n} ${ruPlural(n, "исследование", "исследования", "исследований")} рынка в месяц`,
     perResearch: (v: string) => `≈ $${v} за исследование`,
-    names: { starter: "Начальный", advanced: "Продвинутый", professional: "Профессиональный" } as Record<TierId, string>,
+    names: { launch: "Старт", growth: "Рост", agency: "Агентство" } as Record<TierId, string>,
     audience: {
-      starter: "Проверить одну-две бизнес-идеи до вложений",
-      advanced: "Сравнить несколько локаций, форматов или уровней цен",
-      professional: "Для консультантов и команд, которые делают исследования для клиентов",
+      launch: "Проверить одну-две бизнес-идеи до вложений",
+      growth: "Сравнить локации, форматы и цены — и следить за рынком",
+      agency: "Для маркетологов, консультантов и агентств, которые делают исследования для клиентов",
     } as Record<TierId, string>,
     recommended: "Подходит большинству",
     included: [
@@ -236,10 +269,33 @@ export default function PricingPage({ locale }: { locale: Locale }) {
                   <div className="text-muted" style={{ fontSize: "0.88rem", marginBottom: "1rem" }}>
                     {t.perResearch(fmt(price / tier.researches))}
                   </div>
-                  <ul style={{ paddingLeft: "1.1rem", fontSize: "0.92rem", flexGrow: 1 }}>
+                  <ul className="pricing-features" style={{ listStyle: "none", paddingLeft: 0, fontSize: "0.92rem", flexGrow: 1 }}>
                     {t.included.map((x) => (
-                      <li key={x} style={{ marginBottom: "0.35rem" }}>{x}</li>
+                      <li key={x} style={{ marginBottom: "0.4rem", display: "flex", gap: "0.45rem" }}>
+                        <span aria-hidden="true" style={{ color: "#16a34a", fontWeight: 700 }}>✓</span>
+                        <span>{x}</span>
+                      </li>
                     ))}
+                    {FEATURES.map((f) => {
+                      const on = f.tiers.includes(tier.id);
+                      return (
+                        <li
+                          key={f.en}
+                          className={on ? "feature-on" : "feature-off"}
+                          style={{ marginBottom: "0.4rem", display: "flex", gap: "0.45rem", color: on ? undefined : "#9aa5b1" }}
+                        >
+                          <span aria-hidden="true" style={{ color: on ? "#16a34a" : "#c0c8d0", fontWeight: 700 }}>{on ? "✓" : "—"}</span>
+                          <span>
+                            {f[locale]}
+                            {!on && <span className="visually-hidden">{locale === "ru" ? " (не входит)" : " (not included)"}</span>}
+                          </span>
+                        </li>
+                      );
+                    })}
+                    <li className="feature-on" style={{ marginBottom: "0.4rem", display: "flex", gap: "0.45rem" }}>
+                      <span aria-hidden="true" style={{ color: "#16a34a", fontWeight: 700 }}>✓</span>
+                      <span>{SUPPORT[tier.id][locale]}</span>
+                    </li>
                   </ul>
                   <button
                     type="button"
