@@ -359,6 +359,19 @@ export const pageMeta = {
     enPath: "/ai-business-plan-generator",
     ruPath: "/ru/ai-business-plan-generator",
   },
+  // [24.12.2026] hypothesis-test page, noindex (app/[locale]/pricing/page.tsx)
+  pricing: {
+    title: {
+      en: "Pricing — MarketSense AI market research plans",
+      ru: "Тарифы — исследование рынка MarketSense AI",
+    },
+    description: {
+      en: "MarketSense AI plans after the beta: 2, 6 or 20 market researches a month on live data. The service is free during the beta.",
+      ru: "Тарифы MarketSense AI после беты: 2, 6 или 20 исследований рынка в месяц на живых данных. Во время беты сервис бесплатный.",
+    },
+    enPath: "/pricing",
+    ruPath: "/ru/pricing",
+  },
   whyUpgrowplan: {
     title: {
       en: "Why Upgrowplan vs ChatGPT & Consultants",

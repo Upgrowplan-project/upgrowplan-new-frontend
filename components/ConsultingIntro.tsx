@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 
-// [24.12.2026 · owner «консалтинг — ок (2 + 1), и все верно»]
-// Top of /products: (2) the free 30-minute review as the main action, (1) a 6-question self-check
+// [24.12.2026 · owner «консалтинг — ок (2 + 1), и все верно»; then «уберем 30 минут и бесплатно — на эту работу не хватит
+// пол часа, и это стоит денег» → chose «платный экспресс-разбор + бесплатная оценка» (price from the Pure Analyze card, $50)]
+// Top of /products: (2) the paid express review as the main action + a free estimate of the task, (1) a 6-question self-check
 // "your plan through a bank's eyes" (from the article how-a-bank-reads-a-business-plan) that leads to the same form.
 // Both open the page's existing contact modal (onRequest) — no new data path.
 
@@ -11,18 +12,21 @@ type Locale = "en" | "ru";
 
 const T = {
   en: {
-    offerKicker: "Free · 30 minutes · online",
+    offerKicker: "Express review · from $50 · 1–2 days",
     offerTitle: "I'll read your business plan the way a bank will",
     offerLead:
-      "For 10 years I assessed business plans as a credit officer at Sberbank. In 30 minutes you'll get an honest second look:",
+      "For 10 years I assessed business plans as a credit officer at Sberbank. Send me your plan — in 1–2 days you get a written review:",
     offerPoints: [
       "where the plan doesn't add up in money terms",
       "which questions a bank or investor will ask — and how to answer them",
-      "what to fix first, and which format of help you actually need (maybe none)",
+      "what to fix first",
     ],
-    offerCta: "Book a free review",
+    offerCta: "Order an express review",
+    offerMessage: "Express review of my business plan (from $50)",
+    estimateText: "Not sure what you need? Describe the task — I'll estimate the scope, timeline and price for free.",
+    estimateCta: "Get a free estimate",
+    estimateMessage: "Free estimate: scope, timeline and price for my task",
     offerNote: "Your plan and ideas stay confidential — no one but me sees them.",
-    offerMessage: "Free 30-minute review of my business plan",
     checkTitle: "Check your plan in 2 minutes: 6 questions a bank will ask",
     checkLead: "Tick what is already true for your plan.",
     questions: [
@@ -37,25 +41,28 @@ const T = {
     verdictHigh: "The plan is ready for a talk with the bank. A second look before you apply is still cheaper than a refusal.",
     verdictMid: "There are weak spots a credit officer will notice. Let's go through them before the bank does.",
     verdictLow: "It's worth reworking the plan before going to the bank — the gaps above are the usual reasons for a refusal.",
-    checkCta: "Discuss the gaps — free",
+    checkCta: "Review these gaps with an expert",
     checkMessage: (missing: string[]) =>
       missing.length
-        ? `Free review. Self-check: these points are not covered yet:\n- ${missing.join("\n- ")}`
-        : "Free review. Self-check: all 6 points covered — I'd like a second look before applying.",
+        ? `Express review. Self-check: these points are not covered yet:\n- ${missing.join("\n- ")}`
+        : "Express review. Self-check: all 6 points covered — I'd like a second look before applying.",
   },
   ru: {
-    offerKicker: "Бесплатно · 30 минут · онлайн",
+    offerKicker: "Экспресс-разбор · от $50 · 1–2 дня",
     offerTitle: "Прочитаю ваш бизнес-план так, как его прочитает банк",
     offerLead:
-      "10 лет я оценивал бизнес-планы кредитным специалистом в Сбербанке. За 30 минут вы получите честный взгляд со стороны:",
+      "10 лет я оценивал бизнес-планы кредитным специалистом в Сбербанке. Пришлите план — за 1–2 дня вы получите письменный разбор:",
     offerPoints: [
       "где план не сходится по деньгам",
       "какие вопросы задаст банк или инвестор — и как на них ответить",
-      "что исправить в первую очередь и какой формат помощи вам нужен на самом деле (возможно, никакой)",
+      "что исправить в первую очередь",
     ],
-    offerCta: "Записаться на бесплатный разбор",
+    offerCta: "Заказать экспресс-разбор",
+    offerMessage: "Экспресс-разбор моего бизнес-плана (от $50)",
+    estimateText: "Не знаете, что именно нужно? Опишите задачу — бесплатно оценю объём, сроки и цену.",
+    estimateCta: "Получить бесплатную оценку",
+    estimateMessage: "Бесплатная оценка: объём, сроки и цена моей задачи",
     offerNote: "Ваш план и идеи конфиденциальны — их не увидит никто, кроме меня.",
-    offerMessage: "Бесплатный 30-минутный разбор моего бизнес-плана",
     checkTitle: "Проверьте план за 2 минуты: 6 вопросов, которые задаст банк",
     checkLead: "Отметьте то, что в вашем плане уже есть.",
     questions: [
@@ -70,11 +77,11 @@ const T = {
     verdictHigh: "План готов к разговору с банком. Взгляд со стороны до подачи заявки всё равно дешевле отказа.",
     verdictMid: "Есть слабые места, которые заметит кредитный специалист. Разберём их раньше, чем банк.",
     verdictLow: "До похода в банк план стоит доработать — пробелы выше и есть частые причины отказа.",
-    checkCta: "Обсудить пробелы — бесплатно",
+    checkCta: "Разобрать пробелы с экспертом",
     checkMessage: (missing: string[]) =>
       missing.length
-        ? `Бесплатный разбор. Самопроверка: в плане пока нет:\n- ${missing.join("\n- ")}`
-        : "Бесплатный разбор. Самопроверка: все 6 пунктов есть — хочу взгляд со стороны до подачи заявки.",
+        ? `Экспресс-разбор. Самопроверка: в плане пока нет:\n- ${missing.join("\n- ")}`
+        : "Экспресс-разбор. Самопроверка: все 6 пунктов есть — хочу взгляд со стороны до подачи заявки.",
   },
 };
 
@@ -119,6 +126,15 @@ export default function ConsultingIntro({
           </ul>
           <button type="button" style={button} onClick={() => onRequest(t.offerCta, t.offerMessage)}>
             {t.offerCta}
+          </button>
+          <p style={{ marginTop: "1rem", marginBottom: "0.3rem" }}>{t.estimateText}</p>
+          <button
+            type="button"
+            className="consulting-estimate"
+            onClick={() => onRequest(t.estimateCta, t.estimateMessage)}
+            style={{ background: "none", border: "none", padding: 0, color: "#0785f6", fontWeight: 600, textDecoration: "underline", cursor: "pointer" }}
+          >
+            {t.estimateCta}
           </button>
           <p className="text-muted mt-3 mb-0" style={{ fontSize: "0.88rem" }}>{t.offerNote}</p>
         </div>

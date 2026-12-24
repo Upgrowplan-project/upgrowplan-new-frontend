@@ -11,6 +11,7 @@ import { useIsAdmin } from "./useIsAdmin";
 const translations = {
   en: {
     products: "Consulting",
+    pricing: "Pricing",
     solutions: "Solutions",
     blog: "Blog",
     about: "About",
@@ -24,6 +25,7 @@ const translations = {
   },
   ru: {
     products: "Консалтинг",
+    pricing: "Тарифы",
     solutions: "Решения",
     blog: "Блог",
     about: "О нас",
@@ -344,6 +346,16 @@ function HeaderContent() {
                 style={{ color: "#0785f6" }}
               >
                 {t.products}
+              </Link>
+            </li>
+            {/* [24.12.2026 · owner «ссылка везде»] */}
+            <li className="nav-item">
+              <Link
+                href={locale === "en" ? "/pricing" : "/ru/pricing"}
+                className="nav-link"
+                style={{ color: "#0785f6" }}
+              >
+                {t.pricing}
               </Link>
             </li>
             <li className="nav-item">

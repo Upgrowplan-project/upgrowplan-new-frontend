@@ -15,6 +15,7 @@ const menuItems = {
   ru: [
     { label: "Главная", href: "/" },
     { label: "Консалтинг", href: "/products" },
+    { label: "Тарифы", href: "/pricing" },
     { label: "Решения", href: "/solutions" },
     { label: "Блог", href: "/blog" },
     { label: "О нас", href: "/about" },
@@ -22,6 +23,7 @@ const menuItems = {
   en: [
     { label: "Home", href: "/" },
     { label: "Consulting", href: "/products" },
+    { label: "Pricing", href: "/pricing" },
     { label: "Solutions", href: "/solutions" },
     { label: "Blog", href: "/blog" },
     { label: "About", href: "/about" },

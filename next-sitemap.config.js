@@ -29,6 +29,9 @@ module.exports = {
     "/fin-model/*",
     "/ru/fin-model",
     "/ru/fin-model/*",
+    // [24.12.2026] pricing test page — noindex while MarketSense is a free beta
+    "/pricing",
+    "/ru/pricing",
     // Duplicate slug — finBuddy is duplicate of fin-buddy
     "/solutions/finBuddy",
     "/ru/solutions/finBuddy",
