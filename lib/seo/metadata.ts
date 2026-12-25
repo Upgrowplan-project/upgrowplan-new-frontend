@@ -226,12 +226,14 @@ export const pageMeta = {
     ruPath: "/ru/solutions/marketResearch",
   },
   marketResearchDescription: {
+    // [25.12.2026 · owner «1 да»] Search Console, 28 days to 23.12: this page is shown for «ai market research firm» (19, pos. 49.8),
+    // «automated market research» (9, pos. 53.2), «… platform» / «… software» — none of them in the old title.
     title: {
-      en: "AI Market Research Tool — Live Web Data",
+      en: "Automated AI Market Research Platform",
       ru: "ИИ-инструмент исследования рынка",
     },
     description: {
-      en: "Run AI-powered market research with live web data, competitor mapping, source validation, and market sizing in minutes with MarketSense AI Agent.",
+      en: "Automated AI market research platform: real competitors and their prices with source pages, market size with source and method — in 8–15 minutes.",
       ru: "ИИ-исследование рынка с живыми веб-данными, картой конкурентов, валидацией источников и оценкой объёма за минуты — MarketSense AI Agent.",
     },
     enPath: "/solutions/marketResearch/descriptionPage",

@@ -7,8 +7,18 @@
 export type Locale = "en" | "ru";
 type L = { en: string; ru: string };
 
-export const CHECKED_AT = "2026-11-26";
-export const CHECKED_AT_LABEL: L = { en: "26 Nov 2026", ru: "26.11.2026" };
+// [25.12.2026 · owner «1 да»] every price, trial and refund term of the five tools re-read on their own pages on 25.12
+// (all prices unchanged; LivePlan's 50%-off promotion replaced by «Save 25%» yearly). First check: 26.11.2026.
+export const CHECKED_AT = "2026-12-25";
+export const CHECKED_AT_LABEL: L = { en: "25 Dec 2026", ru: "25.12.2026" };
+// Month shown in the title comes from CHECKED_AT — it was typed by hand («Nov 2026») and went stale in Google results.
+const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS_RU = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
+export function checkedMonth(locale: Locale, iso: string = CHECKED_AT): string {
+  const [y, m] = iso.split("-").map(Number);
+  if (!y || !m || m < 1 || m > 12) throw new Error(`alternatives: bad check date ${iso}`);
+  return `${locale === "ru" ? MONTHS_RU[m - 1] : MONTHS_EN[m - 1]} ${y}`;
+}
 
 export interface Tool {
   id: string;
@@ -68,8 +78,7 @@ export const TOOLS: Record<string, Tool> = {
     free: true,
     fromMonthly: 29,
     fromYearly: null,
-    checkedAt: "2026-12-05",
-    checkedLabel: { en: "5 Dec 2026", ru: "05.12.2026" }, // Pro $39 → $29/month on planarmory.com (price check 05.12)
+    // Pro $39 → $29/month on planarmory.com (price check 05.12); own date removed 25.12 — re-checked with all tools on CHECKED_AT
     whatItIs: {
       en: "AI business plan generator: you answer 14 simple questions and get a 30+ page plan with 9 sections and 5-year financial projections in about 60 seconds. PDF and Word export; the Pro plan adds marketing plans with a content calendar.",
       ru: "ИИ-генератор бизнес-плана: ответы на 14 простых вопросов — и примерно за 60 секунд план на 30+ страниц из 9 разделов с финансовым прогнозом на 5 лет. Выгрузка в PDF и Word; в тарифе Pro — ещё маркетинговый план с календарём публикаций.",
@@ -161,7 +170,7 @@ export const TOOLS: Record<string, Tool> = {
     plans: [
       { en: "Standard — $20/month, or $15/month billed yearly", ru: "Standard — $20 в месяц или $15 в месяц при оплате за год" },
       { en: "Premium — $40/month, or $30/month billed yearly", ru: "Premium — $40 в месяц или $30 в месяц при оплате за год" },
-      { en: "On the check date the site ran a promotion: 50% off the first year when billed yearly", ru: "В день проверки на сайте шла акция: −50% на первый год при оплате за год" },
+      { en: "Paying yearly saves 25% (site wording)", ru: "При оплате за год — экономия 25% (по словам сайта)" },
     ],
     trial: { en: "35-day money-back guarantee", ru: "35 дней на возврат денег" },
     bestFor: {
@@ -248,8 +257,8 @@ export function pageText(slug: AlternativeSlug, locale: Locale) {
   const date = latest ? `${CHECKED_AT_LABEL[locale]} – ${latest.checkedLabel![locale]}` : CHECKED_AT_LABEL[locale];
 
   const title = ru
-    ? `Альтернативы ${target.name}: 5 сервисов и цены (ноябрь 2026)`
-    : `${target.name} Alternatives: 5 Tools & Prices (Nov 2026)`;
+    ? `Альтернативы ${target.name}: 5 сервисов и цены (${checkedMonth("ru")})`
+    : `${target.name} Alternatives: 5 Tools & Prices (${checkedMonth("en")})`;
   const description = ru
     ? `Чем заменить ${target.name}: ${alts.map((t) => t.name).join(", ")} и Upgrowplan — что делает каждый и цены с их сайтов (${date}).`
     : `Alternatives to ${target.name}: ${alts.map((t) => t.name).join(", ")} and Upgrowplan — what each does and prices checked on their sites (${date}).`;
