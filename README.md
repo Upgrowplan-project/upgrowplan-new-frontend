@@ -1,10 +1,12 @@
 # Upgrowplan Frontend
 
-Upgrowplan is a comprehensive platform for business planning, financial modeling, and market analytics. Built with Next.js and TypeScript.
+Upgrowplan is an AI business planning platform. Instead of generic templates, it collects live market and competitor data, runs the financial math in deterministic Python, and stress-tests assumptions with a built-in Skeptic Agent. Its first module, MarketSense AI market research, is in free beta by invitation; the full planner, PlanMaster, is in development.
+
+This repository is the website, https://www.upgrowplan.com (Next.js, TypeScript).
 
 ## Features
 
-- **Solutions Pages**: OpenAbroad (business relocation), PlanMaster AI (business plan generation)
+- **Solutions Pages**: MarketSense AI market research (free beta by invitation), PlanMaster business plan generator (in development), Business Pulse (in development), Synth Focus Lab (temporarily unavailable), FinPilot and Relocation / OpenAbroad (free)
 - **Click Analytics**: Integrated user interaction tracking
 - **Responsive Design**: Mobile-first approach with Bootstrap
 - **Real-time Updates**: Connected to backend APIs for dynamic content
