@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "crypto";
 import { postBatch, pushEvent, queueConfigured } from "@/lib/eventQueue";
+import { trackSkipReason } from "@/lib/trackFilter";
 
 // [25.11 · владелец «давай (а)»] Просмотр страницы с этого же сайта (components/AnalyticsBeacon.tsx) → копилка
 // (lib/eventQueue.ts), в мониторинг — пачкой раз в сутки. Страна, браузер и отпечаток IP считаются здесь — той же формулой,
@@ -40,6 +41,14 @@ export async function POST(req: NextRequest) {
   data.country = req.headers.get("x-vercel-ip-country") || null;
   data.user_agent = (req.headers.get("user-agent") || "").slice(0, 1000);
   data.created_at = new Date().toISOString();
+
+  // [25.12 · TODO п.22] our own checks (laptop server, browser without a window) are not visitors — lib/trackFilter.ts
+  const skip = trackSkipReason(
+    { VERCEL: process.env.VERCEL, EVENT_QUEUE_KEY: process.env.EVENT_QUEUE_KEY },
+    req.headers.get("x-vercel-id"),
+    String(data.user_agent),
+  );
+  if (skip) return new NextResponse(null, { status: 204, headers: { "x-track-skipped": skip } });
 
   try {
     if (queueConfigured()) await pushEvent({ kind: "pageview", data });
