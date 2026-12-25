@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- [25.12.2026 · TODO п.16] No <lastmod> here: it stood at 2026-05-21 for both maps while both kept changing (pages
+     2026-12-25, blog 2026-12-23). The dates that matter are per page inside each map (sitemap-0.xml — kept by
+     tools/sitemap_lastmod.py; blog-sitemap.xml — the last edit of each language version); <lastmod> of an index entry
+     is optional (sitemaps.org) and a frozen one is false. Search Console reads all three maps (24.12: 0 errors). -->
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://www.upgrowplan.com/sitemap-0.xml</loc>
-    <lastmod>2026-05-21</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://www.upgrowplan.com/blog-sitemap.xml</loc>
-    <lastmod>2026-05-21</lastmod>
   </sitemap>
 </sitemapindex>
