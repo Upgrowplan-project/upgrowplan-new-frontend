@@ -814,7 +814,7 @@ The core idea: isolate the AI from forming the context. And I do this at the alg
 
 The technology is called RAG — Retrieval-Augmented Generation.
 
-Right now I'm finishing a cycle of tests across different business types. One archetype takes 30–60 cycles: test generation → error handling → optimization. I hope to have a beta version ready this spring. Though it's already spring 🤦‍♂️
+Right now I'm finishing a cycle of tests across different business types. One archetype takes 30–60 cycles: test generation → error handling → optimization. Beta testing is planned.
 
 Have a great one — for those of you whose Telegram is working!
 
